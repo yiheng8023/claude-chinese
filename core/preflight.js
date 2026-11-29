@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getClaudeInstallation } = require('./msix-detector');
-const { isClaudeRunning, closeClaude } = require('./patcher');
+const { isClaudeRunning, closeClaude, linuxAsarExecutable } = require('./patcher');
 const { canWriteDirectory } = require('./permissions');
 const { assertReadableArchives } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
@@ -62,7 +62,9 @@ function runPreflightCheck(options = {}) {
   const isRunning = installPassed && isClaudeRunning(info);
   let processDetail = '已就绪 (未运行，无文件锁占用)';
   if (isRunning) {
-    if (options.autoClose === true) {
+    if (linuxAsarExecutable(info.resourcesPath)) {
+      processDetail = '正在运行 (请手动退出客户端)';
+    } else if (options.autoClose === true) {
       const closed = closeClaude(info);
       processDetail = closed ? '已就绪 (检测到正在运行，已安全退出释放文件占用)' : '正在运行 (请手动退出客户端)';
     } else {

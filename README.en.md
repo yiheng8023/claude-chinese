@@ -39,7 +39,7 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The
 
 This project localizes the client UI through four layers: native Shell menus, Ion/Web UI, dynamic model descriptions and foldable long documents. Third-party inference settings are in scope for translation; routing, credential management and account features remain with the client and existing tools such as CC Switch.
 
-This release supports the official Windows **6.28899.6** Squirrel client. Existing loose-resource layouts on macOS/Linux remain supported.
+This release supports the official Windows **6.28899.6** Squirrel client and the ASAR layout in Anthropic's Linux x64 `.deb` packages. Existing loose-resource layouts on macOS/Linux remain supported.
 
 ---
 
@@ -48,7 +48,7 @@ This release supports the official Windows **6.28899.6** Squirrel client. Existi
 1. **Supported Operating Systems**:
    - **Windows**: Windows 10 / 11 (x64). Localization supports Squirrel installations, compatible loose layouts, and independent test copies.
    - **macOS**: macOS 12+ (Apple Silicon M-series & Intel chips)
-   - **Linux**: Major distributions (Ubuntu, Debian, Fedora, Arch, etc., x64 / ARM64)
+   - **Linux**. Supports the extracted ASAR layout from official `.deb` packages and compatible loose-resource layouts. Official `.deb` testing covers x64. See Anthropic's instructions for system requirements and downloads. [Install Claude Desktop on Linux](https://support.claude.com/en/articles/10065433-install-claude-desktop)
 2. **Node.js Runtime Environment**:
    - **Node.js (Recommended >= 22.12.0 LTS, Minimum Compatible >= 20.x)** with `npm`.
    - Run `node -v` to verify. If not installed, download the LTS release from [Node.js Official Website](https://nodejs.org/).
@@ -88,8 +88,19 @@ Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and
 3. Open Claude from the Start menu or a shortcut. Optionally run `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` to create a shortcut pointing to the official Squirrel launcher. Run the localization installer again after Claude updates.
 
 #### macOS / Linux
-- **Install Patch**: Run `./install.sh` in terminal
-- **Restore English**: Run `./uninstall.sh` in terminal
+- **Install Patch**: Run `bash ./install.sh` in the terminal
+- **Restore English**: Run `bash ./uninstall.sh` in the terminal
+
+For portable or manually unpacked installations, pass the actual `resources` directory with `--path`. Use the same path for installation and restoration, and quote paths that contain spaces.
+
+```bash
+bash ./install.sh --path "/path/to/Claude Desktop/resources"
+bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
+```
+
+On Linux, the resource directory in an extracted official `.deb` is usually `<extraction directory>/usr/lib/claude-desktop/resources`. Keep the `claude-desktop` executable alongside `resources` and make sure the target directory is writable. Quit the target client before running the install or restore script. For everyday use, launch `claude-desktop` from the parent of `resources`. The patch backs up and modifies `app.asar` and `ion-dist.asar`. The Linux executable stays intact. Run `node cli.js status --path "/path/to/Claude Desktop/resources"` to check the selected path and patch status.
+
+On Ubuntu (WSL 2), the official x64 `.deb` packages **5.11492.5** and **6.28899.6** passed patch installation, native window startup, and byte-for-byte restoration. The main window stayed blank in this environment, so Chinese UI rendering remains unverified.
 
 ---
 

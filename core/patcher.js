@@ -159,9 +159,46 @@ function targetWindowsProcesses(info, action) {
   }).trim();
 }
 
+function linuxAsarExecutable(resources) {
+  if (process.platform !== 'linux' || !resources ||
+      !fs.existsSync(path.join(resources, 'ion-dist.asar')) ||
+      fs.existsSync(path.join(path.dirname(resources), 'claude.exe'))) return null;
+  return path.join(path.dirname(resources), 'claude-desktop');
+}
+
+function isLinuxExecutable(file) {
+  try {
+    fs.accessSync(file, fs.constants.X_OK);
+    if (!fs.statSync(file).isFile()) return false;
+    const fd = fs.openSync(file, 'r');
+    try {
+      const signature = Buffer.alloc(4);
+      return fs.readSync(fd, signature, 0, signature.length, 0) === signature.length &&
+        signature.equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46]));
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return false;
+  }
+}
+
 function isClaudeRunning(info) {
   const platform = process.platform;
   try {
+    const linuxExe = linuxAsarExecutable(info?.resourcesPath);
+    if (linuxExe && fs.existsSync(linuxExe)) {
+      const target = fs.realpathSync(linuxExe);
+      return fs.readdirSync('/proc').some(pid => {
+        if (!/^\d+$/.test(pid)) return false;
+        try {
+          const executable = fs.readlinkSync(`/proc/${pid}/exe`);
+          return executable === target || executable === `${target} (deleted)`;
+        } catch {
+          return false;
+        }
+      });
+    }
     if (platform === 'win32') {
       if (info?.resourcesPath) return targetWindowsProcesses(info, 'Select-Object -ExpandProperty Id').length > 0;
       const stdout = execSync('tasklist /FI "IMAGENAME eq Claude.exe" /NH', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
@@ -189,6 +226,8 @@ function isProtectedEnvironment() {
 }
 
 function closeClaude(info) {
+  // Close this layout manually. A name-only pkill could also stop unrelated sessions.
+  if (linuxAsarExecutable(info?.resourcesPath)) return false;
   if (isProtectedEnvironment()) {
     console.log('🛡️ [安全保护拦截] 检测到当前运行于智能体会话或受保护环境中，已严正拦截强杀宿主进程，防止会话与客户端崩溃！');
     return false;
@@ -674,11 +713,19 @@ function applyPatchUnlocked(options) {
   const info = getClaudeInstallation(options.customPath);
   const targetError = localizationTargetError(info);
   if (targetError) return { success: false, code: 'PROTECTED_INSTALLATION', error: targetError };
-  if (info.resourcesPath && (info.platform === 'win32' || !options.customPath) && isClaudeRunning(info)) {
+  const linuxExe = linuxAsarExecutable(info.resourcesPath);
+  if (info.resourcesPath && (info.platform === 'win32' || linuxExe || !options.customPath) && isClaudeRunning(info)) {
     if (!options.autoClose || !closeClaude(info) || isClaudeRunning(info)) return { success: false, error: '目标客户端仍在运行，请保存工作并退出后重试。' };
   }
   if (info.resourcesPath && fs.existsSync(path.join(info.resourcesPath, 'ion-dist.asar')) && !info.hasNativeChinese) {
-    if (!fs.existsSync(path.join(path.dirname(info.resourcesPath), 'claude.exe'))) return { success: false, error: '此 ASAR 布局缺少可验证的 Windows 主程序，暂不支持注入；其他平台仅保留散装资源布局支持。' };
+    const winExe = path.join(path.dirname(info.resourcesPath), 'claude.exe');
+    if (linuxExe) {
+      if (!isLinuxExecutable(linuxExe) || !fs.existsSync(path.join(info.resourcesPath, 'app.asar'))) {
+        return { success: false, error: 'Linux ASAR 布局需要同目录下的 claude-desktop 主程序及 resources 内的 app.asar、ion-dist.asar。' };
+      }
+    } else if (!fs.existsSync(winExe)) {
+      return { success: false, error: '此 ASAR 布局缺少可验证的 Windows 主程序，暂不支持注入。' };
+    }
     if (!canWriteDirectory(info.resourcesPath) || !canWriteDirectory(path.dirname(info.resourcesPath))) {
       if (options.allowElevation === false) return { success: false, code: 'WRITE_PERMISSION_REQUIRED', error: '目录写权限不足，请以管理员身份运行安装脚本。' };
       if (!grantPermissions(info.resourcesPath)) return { success: false, error: '目录写权限不足，请以管理员身份运行安装脚本。' };
@@ -1122,7 +1169,7 @@ function restorePatchUnlocked(options) {
   const info = getClaudeInstallation(options.customPath);
   const targetError = localizationTargetError(info);
   if (targetError) return { success: false, code: 'PROTECTED_INSTALLATION', error: targetError };
-  if (info.resourcesPath && (info.platform === 'win32' || !options.customPath) && isClaudeRunning(info)) {
+  if (info.resourcesPath && (info.platform === 'win32' || linuxAsarExecutable(info.resourcesPath) || !options.customPath) && isClaudeRunning(info)) {
     if (!options.autoClose || !closeClaude(info) || isClaudeRunning(info)) return { success: false, error: '目标客户端仍在运行，请保存工作并退出后重试。' };
   }
 
@@ -1276,6 +1323,7 @@ module.exports = {
   restorePatch,
   isClaudeRunning,
   closeClaude,
+  linuxAsarExecutable,
   isProtectedEnvironment,
   JS_LITERAL_PATCHES,
   safeTest,

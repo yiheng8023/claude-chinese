@@ -4,7 +4,7 @@
  * claude-chinese 一体化命令行入口 (CLI)
  */
 const { getClaudeInstallation } = require('./core/msix-detector');
-const { applyPatch, restorePatch, isClaudeRunning, closeClaude } = require('./core/patcher');
+const { applyPatch, restorePatch, isClaudeRunning, closeClaude, linuxAsarExecutable } = require('./core/patcher');
 const { runPreflightCheck } = require('./core/preflight');
 const { localizationTargetError } = require('./core/localization-target');
 const { runDriftDetection } = require('./tools/drift-detector');
@@ -19,7 +19,12 @@ if (args.includes('--path') && (!args[args.indexOf('--path') + 1] || args[args.i
   process.exit(2);
 }
 
-function confirmCloseClient(appName = 'Claude') {
+function confirmCloseClient(info) {
+  if (linuxAsarExecutable(info.resourcesPath)) {
+    console.error('\n⚠️ 请保存工作并手动退出目标 Claude 客户端后重试。');
+    return false;
+  }
+  const appName = 'Claude';
   if (args.includes('--force') || args.includes('-f') || args.includes('-y') || args.includes('--yes')) {
     return true;
   }
@@ -49,7 +54,7 @@ function confirmCloseClient(appName = 'Claude') {
 function getCustomPath() {
   const pathIdx = args.indexOf('--path');
   if (pathIdx !== -1 && args[pathIdx + 1]) {
-    return args[pathIdx + 1];
+    return path.resolve(args[pathIdx + 1]);
   }
   return null;
 }
@@ -154,7 +159,7 @@ function handleInstall() {
 
   const info = preflight.info;
   if (isClaudeRunning(info)) {
-    const shouldClose = confirmCloseClient('Claude');
+    const shouldClose = confirmCloseClient(info);
     if (!shouldClose) {
       console.log('\nℹ️ 已安全取消安装。请在保存工作并退出 Claude 客户端后重新执行。');
       process.exitCode = 1;
@@ -208,7 +213,7 @@ function handleRestore() {
   }
 
   if (isClaudeRunning(installation)) {
-    const shouldClose = confirmCloseClient('Claude');
+    const shouldClose = confirmCloseClient(installation);
     if (!shouldClose) {
       console.log('\nℹ️ 已安全取消还原。请在保存工作并退出 Claude 客户端后重新执行。');
       process.exitCode = 1;

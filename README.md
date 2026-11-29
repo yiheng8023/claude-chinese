@@ -40,7 +40,7 @@
 
 本项目专注客户端界面汉化。四层资源分别是 Shell 原生菜单、Ion/Web UI、动态模型说明与折叠长文档。第三方推理配置页面属于汉化范围；模型路由、凭据管理和账号功能继续由客户端及 CC Switch 等原有工具负责。
 
-本轮适配官网 Squirrel 版 Windows **6.28899.6**。macOS/Linux 沿用既有散装资源布局。
+本轮适配官网 Squirrel 版 Windows **6.28899.6** 和官方 Linux x64 `.deb` 的 ASAR 布局。macOS/Linux 继续支持既有散装资源布局。
 
 ---
 
@@ -49,7 +49,7 @@
 1. **操作系统支持**：
    - **Windows**：Windows 10 / 11 (x64)。汉化支持 Squirrel 安装、兼容的散装布局和独立测试副本。
    - **macOS**：macOS 12+（Apple Silicon M 系列及 Intel 芯片）
-   - **Linux**：主流发行版（x64 / ARM64）
+   - **Linux**：支持官方 `.deb` 解包后的 ASAR 布局和兼容的散装资源布局。官方 `.deb` 验证覆盖 x64。上游系统要求和下载方式见 [Anthropic 的 Linux 安装说明](https://support.claude.com/en/articles/10065433-install-claude-desktop)。
 2. **Node.js 基础运行环境**：
    - 系统中需安装 **Node.js (推荐 >= 22.12.0 LTS，最低兼容 >= 20.x)** 及附带的 **npm**。
    - 验证方式：在终端运行 `node -v`。若未安装，请前往 [Node.js 官方网站](https://nodejs.org/) 下载安装 LTS 版本。
@@ -89,8 +89,19 @@ Code 的 `Routines` 是 `Scheduled tasks` 的旧名，同一功能的标题、�
 3. 平时通过开始菜单或快捷方式启动。可选命令 `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` 会创建一个指向 Squirrel 官方启动入口的快捷方式。Claude 更新后，重新运行汉化安装脚本即可。
 
 #### macOS / Linux
-* **一键安装**：在终端运行 `./install.sh`
-* **恢复英文**：在终端运行 `./uninstall.sh`
+* **一键安装**：在终端运行 `bash ./install.sh`
+* **恢复英文**：在终端运行 `bash ./uninstall.sh`
+
+便携安装或手动解包时，将实际的 `resources` 目录作为 `--path` 传入。安装和还原请使用同一路径，路径中有空格时保留引号。
+
+```bash
+bash ./install.sh --path "/path/to/Claude Desktop/resources"
+bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
+```
+
+在 Linux 上，官方 `.deb` 解包后的资源目录通常为 `<解包目录>/usr/lib/claude-desktop/resources`。请保留同级的 `claude-desktop` 主程序，并确认目标目录可写。先退出目标客户端，再运行安装或还原脚本。平时通过 `resources` 上一级的 `claude-desktop` 启动。补丁会备份并修改 `app.asar` 和 `ion-dist.asar`，Linux 主程序保持原样。可用 `node cli.js status --path "/path/to/Claude Desktop/resources"` 检查目标路径及汉化状态。
+
+已在 Ubuntu（WSL 2）上用官方 x64 `.deb` **5.11492.5** 和 **6.28899.6** 验证补丁安装、原生窗口启动和逐字节还原。该环境中主窗口停在空白页，中文界面渲染仍待验证。
 
 ---
 

@@ -137,6 +137,38 @@ try {
   const missing = path.join(root, 'does-not-exist');
   assert.equal(getClaudeInstallation(missing).resourcesPath, null);
   assert.equal(applyPatch({ customPath: missing }).success, false);
+
+  if (process.platform === 'linux') {
+    const portable = path.join(root, 'Claude Desktop');
+    const resources = path.join(portable, 'resources');
+    const executable = path.join(portable, 'claude-desktop');
+    const archives = ['app.asar', 'ion-dist.asar'];
+    fs.mkdirSync(resources, { recursive: true });
+    for (const name of archives) fs.copyFileSync(path.join(res, name), path.join(resources, name));
+    fs.cpSync(path.join(res, 'app.asar.unpacked'), path.join(resources, 'app.asar.unpacked'), { recursive: true });
+    const archiveHashes = () => archives.map(name => hashFile(path.join(resources, name)));
+    const originalArchives = archiveHashes();
+    assert.equal(applyPatch({ customPath: resources }).success, false);
+    assert.deepEqual(archiveHashes(), originalArchives);
+
+    fs.copyFileSync(process.execPath, executable);
+    const originalExecutable = hashFile(executable);
+    for (const [script, patched] of [['install.sh', true], ['uninstall.sh', false]]) {
+      const command = spawnSync('bash', [path.join(__dirname, '..', script), '--path', path.relative(root, resources)], {
+        cwd: root,
+        encoding: 'utf8',
+        env: { ...process.env, PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH}` }
+      });
+      assert.equal(command.status, 0, `${command.stdout}\n${command.stderr}`);
+      assert.equal(getClaudeInstallation(resources).isPatched, patched);
+      assert.equal(hashFile(executable), originalExecutable);
+      assert.equal(fs.existsSync(`${executable}.orig.bak`), false);
+      assert.equal(fs.existsSync(path.join(resources, '.claude_chinese_transaction.json')), false);
+      if (patched) assert.notDeepEqual(archiveHashes(), originalArchives);
+    }
+    assert.deepEqual(archiveHashes(), originalArchives);
+    for (const name of archives) assert.equal(fs.existsSync(path.join(resources, `${name}.orig.bak`)), false);
+  }
   console.log('PASS: complete ASAR transaction, rollback, upgrade, restore, fallback and unpacked assets');
 } finally {
   fs.rmSync(root, { recursive: true, force: true });
