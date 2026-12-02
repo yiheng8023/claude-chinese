@@ -1,0 +1,4528 @@
+{
+  "clientVersion": "18.19841.1",
+  "sourceFiles": [
+    {
+      "file": "assets/v1/c043883f6-BGd0Fi0o.js",
+      "sha256": "4b828b96be54dd2fc3533e0b62d872923fd8a288a5f91d1fd2cc335dc50d760f",
+      "idsFrom": "assets/v1/c043883f6-Ymyd62UH.js"
+    },
+    {
+      "file": "assets/v1/c04850347-DgZXt9J0.js",
+      "sha256": "5eb9680bab01636e045cbac259b28250bcc9a88d55afc5764f402ecf6055652f",
+      "ids": [
+        "/BHf6muvcS",
+        "/dk65J5QxC",
+        "/FHJxnHMzx",
+        "/Glsg+l7xY",
+        "/m0q/Dre6A",
+        "/rSXNssyBP",
+        "/W3cPxf2WL",
+        "/ycva1zNM1",
+        "+1D9PmkI/P",
+        "+AQagzW8cG",
+        "+dnCH+grvm",
+        "+gMUFwmEsr",
+        "+NzNTWIBXT",
+        "+SPgA688Uu",
+        "+Tbqekiezr",
+        "+YHW1AG5Cv",
+        "+zZ6KeQPTP",
+        "0/w13aoHrd",
+        "0+SxO7VnWG",
+        "05sWumUU1+",
+        "0Bxf6IW4LV",
+        "0DhMVtlmyQ",
+        "0I38l/TM7C",
+        "0i9ZBFuuO5",
+        "0QsHlMb8HD",
+        "1e9zwhbnvk",
+        "1em+a5r9E3",
+        "1fy7qkmmCd",
+        "1h3TR2uKST",
+        "1kpojvJngw",
+        "1n7XzAvpL6",
+        "1nusnvxyyS",
+        "1Pa3+GE6rT",
+        "1r8dFJPLbj",
+        "1rcuxrU9zZ",
+        "1ryvWkMj1I",
+        "26QTfokZ0r",
+        "2jTljHN8KP",
+        "2KWnCZReVP",
+        "2mMJRvsAg1",
+        "2MU/tGijkn",
+        "2nHFGm/iG8",
+        "2vy4CUhxac",
+        "37UJOuBgJP",
+        "3b6nGnLx6b",
+        "3dSlpHs3f5",
+        "3L0vk+vIbJ",
+        "3lg1cVoMQs",
+        "3ms1AS6ene",
+        "3O+fRjXvM7",
+        "3oHy56FyP2",
+        "3Pm9sCaKFE",
+        "47aHGyWFid",
+        "47tKCzGFe4",
+        "49ZP5UHIw+",
+        "4bQvdfyQZm",
+        "4LLVnD3dq2",
+        "4MengK4xQ/",
+        "4plwjQ81ZL",
+        "5NKcetkOVN",
+        "5oTa1gWQsk",
+        "5SJ4ZG3Kp2",
+        "5Vqv2b7UlY",
+        "618Z+kXwWH",
+        "65VccsvHqv",
+        "6Dm7PdJDZF",
+        "6LvLNMF2+5",
+        "6NZkSBIdW+",
+        "6TgDeF8iRs",
+        "6UNHhs2yZ3",
+        "6WqHWinf44",
+        "76uuu0T6N9",
+        "7g+QzoOZmY",
+        "7ggZl2ktCS",
+        "7hl+uHY28d",
+        "7ScoLIBh18",
+        "7ScVhwxKcv",
+        "7u3XPmglhp",
+        "7U5OZwbVj5",
+        "7WoIWGx7lm",
+        "7ydLXZn2rx",
+        "83LZiOFNRG",
+        "8ljY9OUixl",
+        "8SscF6CJAT",
+        "8TQoLRh7Ea",
+        "94H0hll7CE",
+        "9a9+wwWy4u",
+        "9AQtkAxEZO",
+        "9NT1dFMNaG",
+        "9r42aeGjLQ",
+        "A/z9Ko1sje",
+        "A5vVxv0akI",
+        "ABAQyoD6zr",
+        "Ad9Gcynipw",
+        "ae+sNvqJZe",
+        "aH4De2Y20k",
+        "AllowOptionalClientAuthHint",
+        "AllowOptionalClientAuthTitle",
+        "aMvBK/MALH",
+        "Amxb69AvfR",
+        "APv7ZBo/jY",
+        "aRuqK/KXrl",
+        "aWZKA+VlIw",
+        "ay/qM0tfxL",
+        "aY13r4rFUe",
+        "aybHCNr4ux",
+        "B/iAs+tICD",
+        "B0Lfb6yoXC",
+        "b5vp589cFX",
+        "b6/n7wQhfO",
+        "Ba3MtjwP5h",
+        "BcwtcpU/GS",
+        "BL96rTO3n9",
+        "BootstrapHdrKeyPh",
+        "BootstrapHdrValPh",
+        "BootstrapHeadersHelperHint",
+        "BootstrapHeadersHelperPh",
+        "BootstrapHeadersHelperTitle",
+        "BootstrapHeadersHint",
+        "BootstrapHeadersTitle",
+        "Bp27sNTOzp",
+        "bU34Yscprn",
+        "bvl2aThda4",
+        "bVyIGHGLru",
+        "bWjdfaXOzU",
+        "C44c1RsfeV",
+        "c4gImpAuto",
+        "c4gImpBnr0",
+        "c4gImpCli0",
+        "c4gImpEgrs",
+        "c4gImpEnbl",
+        "c4gImpIss0",
+        "c4gImpTitl",
+        "c4gImpUrl0",
+        "c5ZxuAc8ic",
+        "c6A33z9+pG",
+        "C9p5uzGfdJ",
+        "CCUxBOb3va",
+        "cDGoOjcr2/",
+        "CfjnxDHBjN",
+        "CH0VFBBjjp",
+        "CIeOvXouGu",
+        "Cl4E6tcBJ6",
+        "ClaudeCodeProcessWrapperEnabledTitle",
+        "CMansqNBPw",
+        "CNx2r3iWDH",
+        "ConfigRecheckIntervalMinutesShort",
+        "ConfigRecheckIntervalMinutesSuffix",
+        "ConfigRecheckIntervalMinutesTitle",
+        "CQoonTELsP",
+        "cvL2AQEtZ4",
+        "CVTIvVPOtg",
+        "DaWf3R2K+g",
+        "DbdAdVkjqR",
+        "DBgGffBdpV",
+        "DC+lIM7C8k",
+        "developerModeEnabledShort",
+        "developerModeEnabledTitle",
+        "DHdnIxD7G9",
+        "DisableLocalConfigCacheTitle",
+        "Dk3pnI8vXq",
+        "dPcLKaTJMk",
+        "DpHm4YbvWC",
+        "dplDsNmHnt",
+        "dplDsNmTtl",
+        "dplDsSbHn2",
+        "dplDsSbTtl",
+        "dplIdntGrp",
+        "dRsQ1NgKdo",
+        "Dt4A+S9duA",
+        "dVIH5Gg6O5",
+        "dygVc3qcYr",
+        "E7zJ/trntg",
+        "eAFodo0D+1",
+        "EAMuxWqUjl",
+        "EATQrlttOw",
+        "eBp9bbMvGi",
+        "EDIB8iBNXW",
+        "EEVtUsSNVQ",
+        "ek/rdG0G9V",
+        "enduserAttrTtl",
+        "enn6AdQzxk",
+        "eRbuFTEU0f",
+        "ERRP/7Z11f",
+        "eW5eoWkxy3",
+        "ew9JLHcRe6",
+        "eXwx/L4TgM",
+        "EyTHIkKlC8",
+        "F1dBfFw8nc",
+        "F8dd6JjEQu",
+        "FBVXHR/l6g",
+        "FI6a4TDQC3",
+        "FINX2rtBKs",
+        "FmVPBfS7fR",
+        "Fn/Hf7p69g",
+        "fnFK3iQSf/",
+        "fnI5DeiSBi",
+        "Fo2tzWOJzu",
+        "FOdAMFMAGK",
+        "FQzOgmWpx1",
+        "fSkrRIi7KG",
+        "FSSdLEPvqZ",
+        "fyV0ICo1oA",
+        "G6FRisqWwN",
+        "GADnAiZGPH",
+        "gavzJ/Bj/8",
+        "gEMkZKldI9",
+        "gEZtv5HI7i",
+        "GFuPQjhogW",
+        "gGmub230VH",
+        "GHmCVlgEYg",
+        "GN7DWX7qFg",
+        "GQcz7jZwiL",
+        "Gqm6SFn9I2",
+        "GQrrmfzD4R",
+        "GVkVQAl/Q1",
+        "GXMHY2UvCF",
+        "h0jmjmroNu",
+        "h0psYvXgya",
+        "h2vipunVVd",
+        "H3SKnBW98K",
+        "H9KtTNxTT1",
+        "HA2UIzGsaT",
+        "HAlOn1ZsuY",
+        "HardwareBuddyEnabled",
+        "HardwareBuddyHint",
+        "HBNmbeIm/m",
+        "hEl6BL2MxW",
+        "hesC0E8eFo",
+        "hFaw5XYgDV",
+        "hhKxQ3MtxT",
+        "Hmki3R+SSb",
+        "HmvpF4kGz7",
+        "hnH9BhZfMz",
+        "hPVthk75/t",
+        "Hq5ufzc/Sb",
+        "HRj7N5sXc9",
+        "hRUZyeJNlT",
+        "htvX+Z11l+",
+        "HuIg1+BeMP",
+        "hZIhDCs5FP",
+        "hzIXh+zWXq",
+        "hzmswIqs+i",
+        "IBdsVeIXWe",
+        "ID0DXKuI4l",
+        "if0OYPM+NI",
+        "iGPHC9Tm20",
+        "IHENczwSR2",
+        "il2qeFDuRY",
+        "IlFhcUmX/A",
+        "itOI+H+YoF",
+        "iWsdjy5ywS",
+        "IxbsWX4wj4",
+        "jGi3Y4Pu/z",
+        "JHTnwZf+m3",
+        "JJModm5Je5",
+        "Jk2REIJ1A3",
+        "jLPicqWvEC",
+        "Jno9aeMAe8",
+        "JOAbbF0g3m",
+        "JOFb1Tb7WF",
+        "JvQbFIPQj2",
+        "JWDj9FZ3tB",
+        "k6LuirhTrN",
+        "K7kuIZkkhY",
+        "kdP+L7560A",
+        "keepAwakeEnabledTitle",
+        "kgqT50kiPY",
+        "khSR5zbIrA",
+        "KHWonN3qfv",
+        "KIovXmK7Ub",
+        "kjqTjJbwtK",
+        "KJUtBZq0P7",
+        "ko4KhGaz+7",
+        "kP48eSenGw",
+        "kpCOjtwfPF",
+        "KPX9ZPLQ0O",
+        "KtZV9pULgo",
+        "KWvoOhFLml",
+        "kZcqo0BVvK",
+        "l+SXsXiKEx",
+        "L6H9dgloVV",
+        "LDB0HWL01K",
+        "LFXZ04BggI",
+        "llv7kGDXLZ",
+        "Lr6uqxDz5A",
+        "LsFoKe0byQ",
+        "LVgbWJo83E",
+        "LwzUv8vxpA",
+        "lzI+c+hYcq",
+        "m+AMoNSRSD",
+        "MCz52F7Kue",
+        "MdEs38x1uM",
+        "mdvoDuAMkh",
+        "MDyYGpjTEh",
+        "Mm7TNf2YCM",
+        "mmeEJMuPlq",
+        "mMxRbpUjV1",
+        "MnY3b2QO9t",
+        "moOg2Nlekb",
+        "MPdK0gXvRA",
+        "mrfBEAwZfL",
+        "mrhLSS9HzZ",
+        "mSO6yy5YIY",
+        "mY0Q67IcVI",
+        "N/3DZILFD+",
+        "n+Wpgmi+s4",
+        "N0mmi7Llpp",
+        "N2lNsOXNuF",
+        "N7F4vyXQCm",
+        "n8pR7uBR/o",
+        "n9x8d4X6Pn",
+        "ndBAhchBay",
+        "NJGpN24jdm",
+        "NK6HVUyJl6",
+        "nl9g2tAUbB",
+        "nMY0d1w2Cq",
+        "nNohigULem",
+        "NO+gLVhZo3",
+        "nPO4yiRNO5",
+        "Nr5dUDhGPJ",
+        "nszBdkwhYh",
+        "nW433rXtC5",
+        "nx3dts6smx",
+        "Nx4jyZLd5Q",
+        "NZ5aGaFTar",
+        "nzJHXYhHcG",
+        "NZjWRlXAf8",
+        "nZmPQiUhiY",
+        "O0ZnuGJMGh",
+        "O8UHRh5Oyo",
+        "oacXfhjLew",
+        "OajO5Byeg+",
+        "Oh5fojFhGE",
+        "oLyWeya+EQ",
+        "oMlAGooIZG",
+        "OmQqCV/O12",
+        "OmYeoLaNKf",
+        "oo4Av05fBn",
+        "oqBUnTcd78",
+        "oQHRcbxMqq",
+        "OqRO5NHy0c",
+        "oT3AdLMVZK",
+        "ouC1HdX3sx",
+        "OWX99Kh08w",
+        "P3a+4xY9Hb",
+        "P5NAipuPId",
+        "P6LP7JosNq",
+        "pcNPpyq4F7",
+        "PdLyXsrBUp",
+        "Pg4f1biQuM",
+        "pKIPpVK5D8",
+        "pOeEMxHCXp",
+        "PoOVebsHhG",
+        "projectsEnabledTitle",
+        "PsIizNqk5Y",
+        "pSUrtgRxYB",
+        "PvrgEDaxck",
+        "Pzy8Q9OzN1",
+        "q2PtfeOums",
+        "q3TlGsQ/DF",
+        "q3VdR8mZpL",
+        "Q6M73CMjXz",
+        "Q6zr1vGzlF",
+        "Q8Qw5BZ1VA",
+        "Q90IY9SGu1",
+        "QfLmtnmWcB",
+        "qg0hZsga3q",
+        "qG1dycOz+K",
+        "QjCp+5pd3a",
+        "qjMZL1XFnR",
+        "QJZ9eQ3fBa",
+        "QKY/9Ra51f",
+        "qlcuNQfSS0",
+        "Qmc45WB3Fw",
+        "QQpUrtO7kr",
+        "qtnuIY8eJt",
+        "QwBsi3fRvA",
+        "QXLQhkglbx",
+        "QY4MSAQcPH",
+        "qYSrEYqrpG",
+        "QZU+3lgD2t",
+        "R+qghmFTGT",
+        "R3omCKo8Lq",
+        "rb2eaOsJrr",
+        "rboeyvdcNy",
+        "rdKIIOydC8",
+        "RelaunchEnforcementHoursTitle",
+        "Rio+Mmk17s",
+        "rmzxEylFOn",
+        "ruFvKwQ1V2",
+        "RyA8yzgAlp",
+        "rzAlGJKdO5",
+        "scheduledTasksEnabledTitle",
+        "SelfHostedGroup",
+        "SelfHostedToken",
+        "SelfHostedUrlHint",
+        "SelfHostedUrlPlaceholder",
+        "SelfHostedUrlTitle",
+        "SGy+tTWXO4",
+        "siH7CsC6D4",
+        "SJe9CMcSx9",
+        "skillScanningEnabledTitle",
+        "sqfi+II5M9",
+        "SyVfZ0jYvT",
+        "T+wQwVjegZ",
+        "T1n7+cFPvH",
+        "t2ElSZR3Hy",
+        "t3bCdW8rqF",
+        "T7Ry38Q973",
+        "TbpbNkwC5w",
+        "TDrunp5flH",
+        "tDXq7JgGEc",
+        "tevwj/1wDb",
+        "tFB6xfvwBv",
+        "TGazyxBLFu",
+        "tiPQFLKANW",
+        "tJF62KpQGK",
+        "TJr43dt4qx",
+        "tkige7T8dm",
+        "tnEMvwSDlT",
+        "tOeKbswj1/",
+        "tPcHf1gxCo",
+        "tQLBe0W6Km",
+        "tQVvCrCxZY",
+        "tRGSD/EAu0",
+        "tslx0g2oK7",
+        "tUQQ2GOXCS",
+        "tuXwbe7v6X",
+        "txZHiqgK/+",
+        "ty8GMeVWjR",
+        "U/4N/PPV2d",
+        "U30K8WFXrW",
+        "U33GUexxR6",
+        "u9d+KfwnkL",
+        "ubJyHUdp5H",
+        "ucrUrlEgrs",
+        "ucrUrlTitle",
+        "ui6EQvL97l",
+        "UoPPb2U8EW",
+        "UQLzOZq7h3",
+        "userFileUploadsEnabledTitle",
+        "uV9hr3Je0U",
+        "uxEutFufYJ",
+        "Uyi/utQTNU",
+        "uzHc2mY3jw",
+        "uzu+PILVl5",
+        "v2GKYTjwD3",
+        "vE07r4SbiS",
+        "vhQU2OPxjH",
+        "Vl05MTrjFL",
+        "VMdt1UEaUc",
+        "VqXLSwOvWD",
+        "vRHCNG9xkY",
+        "vUSpcWJDNG",
+        "vwxVnf67AA",
+        "WbM+LbvT9p",
+        "wBXtXPS9Vd",
+        "wER6775GSj",
+        "werBOgN6G+",
+        "wF3XRBJOtl",
+        "Wfk3Mut5XF",
+        "WH8abxWGs9",
+        "wINKSkPY0k",
+        "wL7VAE/fRX",
+        "wmyg6tmQmw",
+        "woQCAJuygo",
+        "WpkucDWuLT",
+        "wQRUBw9rk7",
+        "Wuvb552qzU",
+        "Ww2ludiPUO",
+        "wwA2NzN0nb",
+        "x5/AQUZjIb",
+        "x7AG7nw4s/",
+        "xg5Va4c/VJ",
+        "XJaBx9nnsi",
+        "xo+sK6sNg4",
+        "XqcQvvyzT5",
+        "xu881cYExS",
+        "xx3WBOll5L",
+        "XX6zi7GmwV",
+        "xYQH6wkk4a",
+        "xzvlXPk6PO",
+        "y/bmsG8rnv",
+        "y21MM8aMFb",
+        "y3gym+4SMI",
+        "y486fMBVj/",
+        "y4dl3eyfcO",
+        "Y56UYKMB6F",
+        "Y8E/r5TxDq",
+        "yfZOCQ8bcU",
+        "YH3h27gmVj",
+        "YIm8r9KgW7",
+        "YKl6sxhgrC",
+        "YOPSwdInV6",
+        "yqgGAUV4YP",
+        "ys7wTsYFgP",
+        "zAv/I/TpBs",
+        "zBlDyCDcw+",
+        "zehF/eYZAF",
+        "zS5yI0rzXy",
+        "ZtU0cytpHR",
+        "ZuDbPp/Csn",
+        "ZZIEBL8LVE",
+        "ZzkEgXEHje"
+      ]
+    },
+    {
+      "file": "assets/v1/c090820a6-CVwY5qbT.js",
+      "sha256": "b9ed0bc3f21630a31ea0ece719715ef533f428b6ac192c5d9ccffb34451b24eb",
+      "idsFrom": "assets/v1/c090820a6-BwOsVWON.js"
+    },
+    {
+      "file": "assets/v1/c18ab0d94-B40FyWxf.js",
+      "sha256": "5a5f20eeb80a621578d48be8b11f07a780f339a055c541ca5fb91ce6309adfdf",
+      "idsFrom": "assets/v1/c18ab0d94-TFbc7WUY.js"
+    },
+    {
+      "file": "assets/v1/c1c39e2cd-ClL0Y1MT.js",
+      "sha256": "c06bdd8887da937c7d84382c170f89693ca3049bd6139186d0f2abf81dee9511",
+      "idsFrom": "assets/v1/c1c39e2cd-CmpX_RcR.js"
+    },
+    {
+      "file": "assets/v1/c2b3e8506-D66sIDb2.js",
+      "sha256": "d649f0f151a9a92d32cceee99774a2b400e3f458fea015f9e02987a86337b878",
+      "ids": [
+        "2HvOgfu+gN",
+        "47FYwba+bI",
+        "4iBasmCCzp",
+        "4WosAJhkMe",
+        "5DwcWFzd7B",
+        "5GtfkgA6Kt",
+        "7Aqe2/LqFL",
+        "8ILyTUAKTa",
+        "94EBYJJHoA",
+        "96GJ5wSQam",
+        "A8GDlh2QW4",
+        "acrOozm08x",
+        "adzQtYNEFH",
+        "axjlmjG7D8",
+        "bGi+HWN9QB",
+        "BXPH+XA/TM",
+        "C1IFDydllb",
+        "CPq3A/vUJC",
+        "dUCA4Khx0S",
+        "e6G9JxS3ne",
+        "haeb1azTW4",
+        "HAlOn1ZsuY",
+        "JWZG3Uf9Nv",
+        "jyqEyQ4qSu",
+        "K7AkdLoAj6",
+        "lhYeghbH/7",
+        "lr3QX/nctD",
+        "NhY6yQh7x4",
+        "pUw3V25bbE",
+        "TKow6oooWR",
+        "TqmgGJ+28h",
+        "ua1r0z/qwn",
+        "UJxDlySCTy",
+        "UUv4h15eKo",
+        "UzaI/12mvX",
+        "V3UhnzboW0",
+        "vZpnjXZ5aQ",
+        "XH2/OEz6th",
+        "xVS5KdLa2U",
+        "y/bmsG8rnv",
+        "YjjTU9NztP",
+        "z+Zrlndc2U",
+        "z9dRCCzyuv",
+        "ZRLnx2Phqf"
+      ]
+    },
+    {
+      "file": "assets/v1/c3105a4b3-DaVjUKMg.js",
+      "sha256": "6339c5288a9c033cd93af3746b7c63e0bfa7962cca83ab3d60acb16f92c33ec2",
+      "ids": [
+        "OJF24soC/F"
+      ]
+    },
+    {
+      "file": "assets/v1/c3fde7009-C_ggSiQL.js",
+      "sha256": "59247cecc147ae0fef2d0606833bb61ad9d506a9a92b88d0dc8c11b88d076706",
+      "ids": [
+        "63HiMSGnxu",
+        "BkXm6rb2UB",
+        "IihMOdKStZ",
+        "Lv0zJuL1jH",
+        "nxBFs8wNC/",
+        "phbGs52Siv",
+        "s3I/j8aIr0",
+        "TM7OHizaif",
+        "uFrs93rRxr"
+      ]
+    },
+    {
+      "file": "assets/v1/c41507aab-D846Gd1_.js",
+      "sha256": "e05a6fe7b92382109b39ada2317c263727862de147298798db3d27a3baee44a4",
+      "ids": [
+        "477I0ggSYe",
+        "4Zkm5mSVWS",
+        "AxMhQrcUDC",
+        "EucS2pAMVS",
+        "FnKhqMbHN5",
+        "kDEj60CmLq",
+        "ovJ26CKo4Q",
+        "P6CCNWiwI3",
+        "PCrwsn5Duz",
+        "vWw9vwL+Z/"
+      ]
+    },
+    {
+      "file": "assets/v1/c47a58ae1-BiD17-ab.js",
+      "sha256": "6d190069fe3fa46a5565ff0288d395fdc62ff703a23986570eb60da2ed837072",
+      "idsFrom": "assets/v1/c47a58ae1-CFjlkfqA.js"
+    },
+    {
+      "file": "assets/v1/c4b3b7b1e-CZ4YwMkn.js",
+      "sha256": "d7d9231c5f78b941578e0869aec5c01abae11fffed6375de98fc4bc320b95067",
+      "idsFrom": "assets/v1/c4b3b7b1e-BtilJ21X.js"
+    },
+    {
+      "file": "assets/v1/c5fe795fb-5qYjnLCy.js",
+      "sha256": "e2b2feea2caf3992e5b98cb6a9542dec9b15ee921372effb5e9a4c1917ed374f",
+      "idsFrom": "assets/v1/c5fe795fb-BUztL9Rq.js"
+    },
+    {
+      "file": "assets/v1/c7184c632-DcfyVdHP.js",
+      "sha256": "a4f4cf738e8f999312fe570803d7c35575a939fa7f634850afa5156908d27069",
+      "idsFrom": "assets/v1/c7184c632-BadTu-pz.js"
+    },
+    {
+      "file": "assets/v1/c71860c77-BK9ZJFm8.js",
+      "sha256": "8289bfb93c759574d8e00f3ef2ce357ad2e12cbf6de609dcbd7e2c239d0c9d28",
+      "ids": [
+        "3kJE8Gegin",
+        "acrOozm08x",
+        "jdJhOLwFfi",
+        "N2IrpMDHDB",
+        "oY74ec7WAh",
+        "Rs1CKVp3vx",
+        "scfgdMgq4h",
+        "zvbn/aOHpa"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-BOl8W-yo.js",
+      "sha256": "3c2e65fdb532da1ec3f71903daa7bac8b0e15672d5a17216d75b40a73a810d32",
+      "idsFrom": "assets/v1/c71860c77-IGCdSrFl.js"
+    },
+    {
+      "file": "assets/v1/c71860c77-BYt9pSo9.js",
+      "sha256": "00d61f79b71fb33f9d3d50763c648ff13450b23d972f801f2ce8f0533edce98e",
+      "ids": [
+        "1iEPTMDqmi",
+        "2BCWLDNflj",
+        "bt3s1+Lh25",
+        "GrnZDNX+lX",
+        "iHN12uxiqf",
+        "LXZYJNEJtl",
+        "qGzyQ5ZD/s",
+        "UkUOGs0VdV",
+        "UTx4422Liq",
+        "VFZmWiM2AU"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-ByBI7MWO.js",
+      "sha256": "def4cd54180fbfb5fe3ba6beb792f438a24698dfe634524e987f6600feb3336d",
+      "idsFrom": "assets/v1/c71860c77-BsUfDt9S.js"
+    },
+    {
+      "file": "assets/v1/c71860c77-C0sW3m5C.js",
+      "sha256": "500702442e3fb34c5e1f5cad98765faf777a7bfc92c5eacd8d4621353a0e612d",
+      "ids": [
+        "HYMuuTRikU",
+        "IEKkNF4wP+",
+        "OU/ivjm0n1"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-CVhphq5Q.js",
+      "sha256": "044b89b37a719f42823f6321812f8c2c416303b3e7f4ae9990d9f9bb7512ffab",
+      "ids": [
+        "01hrY0u9+L",
+        "1iEPTMDqmi",
+        "2BCWLDNflj",
+        "2ZUgKbbno+",
+        "3dgy02jMxX",
+        "56IA9HG2Ti",
+        "5jLKNYHDrw",
+        "7Aqe2/LqFL",
+        "7QT7WO8Wtz",
+        "8d02nFV5gj",
+        "9CrhUOPyTg",
+        "9l9fdUQIxK",
+        "aFHd28+UOI",
+        "at7iEsdIDf",
+        "aYx4SYITpH",
+        "BNPaMPP7rM",
+        "bt3s1+Lh25",
+        "cHNRuHGmZW",
+        "D//SYwBKeb",
+        "Dbc6XaCcol",
+        "e8m8jVY98f",
+        "GrnZDNX+lX",
+        "HAlOn1ZsuY",
+        "HVGqb9mZDg",
+        "iHN12uxiqf",
+        "jvo0vs3nF0",
+        "LMnZXc2/Il",
+        "mcw9laRjmZ",
+        "mHep2Rvyc7",
+        "mp06pwXLDy",
+        "Mw/OzM+QaO",
+        "p4EbQIBbXg",
+        "qGzyQ5ZD/s",
+        "qXG5L83MPy",
+        "SP+krVyr8e",
+        "sy7vzf+1SO",
+        "TLf7jJBotW",
+        "Tv3m7Je5Dy",
+        "tzMNF3jWoU",
+        "UkUOGs0VdV",
+        "UTx4422Liq",
+        "VFZmWiM2AU",
+        "X2VFM9Y7uH",
+        "ZHYuk2K1MZ",
+        "zIbJeZZ7RD",
+        "ZwhpI2w5cz"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-DS5muPDi.js",
+      "sha256": "383fcb20d276c173a87a724b06fe6deb41c86bf68c67d5ceb95d66117024ba23",
+      "ids": [
+        "8xb1JWzQOI",
+        "iFsDVRnIHW"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-Dh4PnLsN.js",
+      "sha256": "bf6595f87b50564a5b2679822a4c98fb84866539ef2bbac75bc2b8b5c2dedad9",
+      "ids": [
+        "8Ee1glP/V9",
+        "AFp66aU837",
+        "azlIzM1tM+",
+        "FazwRldA7z",
+        "gjBiyjshwX"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-TmwPx1rG.js",
+      "sha256": "d77faa32e1ad5f3eb663f872b551ba09b746e1c54b7ef3f9d08281930fa71f34",
+      "ids": [
+        "2mMJRvsAg1",
+        "gshbVTjZni"
+      ]
+    },
+    {
+      "file": "assets/v1/c71860c77-wRGlyuLS.js",
+      "sha256": "a15f1f47d3e587edd0519042b8a33d439e8f92dda597e162284ed6833df6d9cc",
+      "ids": [
+        "xtNPaNIMLT"
+      ]
+    },
+    {
+      "file": "assets/v1/c736c866c-Df3bfh6Z.js",
+      "sha256": "4955ffaf317cdca912f1f3f7e747b85bb28f71c6489b7bce00e013490b79c7b7",
+      "idsFrom": "assets/v1/c736c866c-DbzREmti.js"
+    },
+    {
+      "file": "assets/v1/c85887d38-DZkCCss0.js",
+      "sha256": "9410c71190d5ceeb20c5e3ce3e5af039be1d2bf9d82f3ec53f8d453b34b411bb",
+      "idsFrom": "assets/v1/c85887d38-DY4PiDcx.js"
+    },
+    {
+      "file": "assets/v1/c8828a060-DB9O8iFl.js",
+      "sha256": "64801910608fdc060d3888ea1ebf4aceab60ca8927a7214857431766a582d705",
+      "ids": [
+        "/Z1D1eCmBA",
+        "4qP7MjrQfC",
+        "5Hrjkmew04",
+        "7+U8x5o7v9",
+        "cQX5Wv5op+",
+        "CZwl8X2D85",
+        "E4wAMW5Ily",
+        "edWlt+5w83",
+        "GDoDijLG+q",
+        "h2kOgf50w3",
+        "HC0OdPtRvg",
+        "IeexSlMkuP",
+        "J1rj3Exw6V",
+        "L32WRR6NOL",
+        "LUG9VV2VK6",
+        "nDyaq/M7Oj",
+        "PfRJ+/Son7",
+        "pgaCSv2/6H",
+        "TrS+kwadjI",
+        "urCd4k/cE0",
+        "vXCeIi67rj",
+        "yDONwLk37L",
+        "zCIK9K8J4a"
+      ]
+    },
+    {
+      "file": "assets/v1/c8b5a06e1-htRLG55H.js",
+      "sha256": "749f4de12d16cb41326dc5479194a50e206043384beec13450f68372b0fc18a2",
+      "ids": [
+        "DczBUj0ZWX",
+        "MmCWh6jT3C",
+        "ugO0/irMRD"
+      ]
+    },
+    {
+      "file": "assets/v1/c8d529bdd-BtdjVGS2.js",
+      "sha256": "d14c11cde60cf1686e6a3494b0c8f10b54af180db8a34d9398e091c418383f4a",
+      "idsFrom": "assets/v1/c8d529bdd-BS5W6ihm.js"
+    },
+    {
+      "file": "assets/v1/c8dbdda48-RodYKwNg.js",
+      "sha256": "3f6f4889cd73e52bfe5efc45bb3f906fc2f3a530e94dd9a9182d17c4480e53e2",
+      "ids": [
+        "/Fi8l8qJyF",
+        "/jpohGWrkJ",
+        "/m0q/Dre6A",
+        "/VJ631ZQWf",
+        "/vs1W12TA0",
+        "+/yYn89HLV",
+        "+60MWNK9h4",
+        "+aUKGm2IHp",
+        "+gBb3x0fj/",
+        "+iG8JNhLmB",
+        "+Mc2p855y7",
+        "+MH0VdRCHz",
+        "+qP8xVwe5M",
+        "+x+1RE2/ti",
+        "05POWrCLhX",
+        "0Cc9oG2J04",
+        "0cn4nFhSZd",
+        "0FM4csIded",
+        "0oYbT8B2Po",
+        "0yJnYjaXIK",
+        "19vfTFVJFY",
+        "1B9Y1ZwNls",
+        "1gCf5ARH90",
+        "1iTBSY+RcE",
+        "1oztgcYddf",
+        "1QdLfinpa0",
+        "1zaCZqzDhD",
+        "209HKuKUDv",
+        "295mSyLyL7",
+        "2cD0skIoWu",
+        "2pwaqX5iEv",
+        "2vk1Bzn5Ii",
+        "35P0bh+Emr",
+        "3FLCLSsNxv",
+        "3pZ8Ut7zIL",
+        "3RoY+bkhPc",
+        "41ocSQEHAo",
+        "47svuNMHCd",
+        "4JeZzI2g7t",
+        "4MengK4xQ/",
+        "4pttvVX3xs",
+        "4uDJ6bw/la",
+        "4ZsAJlUXHL",
+        "5DqM3LXJBq",
+        "5fWJP5tZx6",
+        "5Ho1RhYUiz",
+        "5M+YdqOWGS",
+        "5MpKN23T7M",
+        "5uUoFcfBNG",
+        "5W9V+DAWXM",
+        "5ykkZh9itH",
+        "5ZymBsxYIf",
+        "63NOuwomJM",
+        "6cacFh6uvE",
+        "6cmRKZgiFv",
+        "6eMQjpT3Y9",
+        "6NwjCQmCZB",
+        "6T78KTXhBM",
+        "6wPhKgqOn6",
+        "7245ZONldc",
+        "725LtLiE2E",
+        "75DleOP1y4",
+        "7CyD7ey2Aw",
+        "7KENh/cIdm",
+        "7QWnJvdV6y",
+        "7sqrf3CZ6B",
+        "7UBO2LbtJ6",
+        "7vTavgWpok",
+        "89fx+i9uoU",
+        "8c6iN3kiDX",
+        "8Jc9WEC0S8",
+        "8TQoLRh7Ea",
+        "8uN+pRpuBV",
+        "9bQZ2JN+mX",
+        "9E1FtAimB3",
+        "9pC9wOnXSh",
+        "a87VTwtQw3",
+        "a9epb+yGXN",
+        "a9Xu+IkaFw",
+        "ady/daA2aj",
+        "aGOycTUbE0",
+        "Ah1hvJZNYr",
+        "Ahe51s8B/N",
+        "atJ10mwgDo",
+        "aTTY7rU6Bh",
+        "auYj3lyf1+",
+        "aYo598sPzr",
+        "b/YbjgdGIX",
+        "b0bXJixVWv",
+        "b7vgLij1HS",
+        "B9l27BNEGU",
+        "BCq+xoiDzP",
+        "BfHrtKLzKn",
+        "bKPAH/MBRZ",
+        "bLvD/3lRxB",
+        "bmP92ZCban",
+        "boVNU4LNt1",
+        "bqOLf0vLQm",
+        "BvuzkKM8Bk",
+        "BwpYj08tvc",
+        "BYLEw5xsMw",
+        "cc4tPynCta",
+        "cc9hc4+0K4",
+        "ChatAdvancedFileAnalysisEnabled",
+        "Ck5uU8xAnb",
+        "CkU2BFhxiC",
+        "CodeRepoBranch",
+        "CodeRepoBranchHint",
+        "CodeRepoName",
+        "CodeRepoNameHint",
+        "CodeReposAdd",
+        "CodeReposHint",
+        "CodeRepoSourceHint",
+        "CodeReposTitle",
+        "CodeRepoUrlHint",
+        "CTRgqE+HSj",
+        "CuSbptYP9V",
+        "CWxAZo6MyF",
+        "D/NaNjPj/0",
+        "DangerousMaxVersion",
+        "DangerousMaxVersionWarn",
+        "DesktopHome",
+        "DesktopHomeNoVm",
+        "DesktopHomeOff",
+        "DesktopHomeSimple",
+        "DesktopHomeStandard",
+        "DictationEnabled",
+        "DisableFeatureDiscoveryTitle",
+        "divimDkmOs",
+        "dKEgofbwpe",
+        "DnXPcFgmqb",
+        "dOQCL8n7dZ",
+        "dpoHgMeiUG",
+        "dqCubkxbYK",
+        "Dr5ZeQOODs",
+        "Du3nEzkuRT",
+        "DXXrJNBGwb",
+        "DY0aw7svrD",
+        "dYlenA3UP7",
+        "EBQHEgxMx3",
+        "eDfzX0szlY",
+        "eFZOzMvynl",
+        "Em5X7PlTGI",
+        "enX5LPVv0g",
+        "EwGUsKPdcG",
+        "ExtIdpKindLabel",
+        "f3clKDyOK/",
+        "f68mUNmj7g",
+        "FC6Rd6B6Wv",
+        "FcISn6aVjf",
+        "fD4YpduZk5",
+        "FeatureAnnouncementsGroup",
+        "fHh9zisMLR",
+        "FhHsMUG/nO",
+        "fio5opLcOZ",
+        "FiXNt10l2f",
+        "fkzH83T+V/",
+        "FRsvXxzyBh",
+        "FSyyISlTnS",
+        "FU57daFwgP",
+        "fVSO74vxG+",
+        "fYaXL+7gST",
+        "fz0z4cb6fQ",
+        "g06VJdp+L7",
+        "g0hQfgtqMP",
+        "g8BMTiGHB6",
+        "g8s4jWgsLf",
+        "gatovXuhBm",
+        "Gk+NyPXeVe",
+        "GNavdhpimR",
+        "gNdoPZiFf/",
+        "go+bdjd1f9",
+        "gV5FfGHMuZ",
+        "GwScopeNoResourceWarn",
+        "GzwfABozww",
+        "h2vipunVVd",
+        "H4dNQxi/+6",
+        "H7UVqVJBgN",
+        "HAlOn1ZsuY",
+        "hD0T/0cTEY",
+        "HdrCredWarnCredentialHelper",
+        "HdrCredWarnHeadersHelper",
+        "hFxGRtoUMl",
+        "HhOWSUTxff",
+        "HIeFQv7Cbr",
+        "hPfYfmy8WV",
+        "hrhyvgzlp8",
+        "htk6CD/vj+",
+        "hv0F38ESRM",
+        "HVEEonaU+y",
+        "Hy0W3kYc6J",
+        "iBNwO6l2zs",
+        "idJaPSX8EP",
+        "IdpScopeNoResourceWarn",
+        "IgqhGGfyr7",
+        "IJXGYyxFSQ",
+        "iLlsz1BLkf",
+        "Ils0g5jxYi",
+        "InfBedrockBearerHint",
+        "InfBedrockProfileHint",
+        "InfFoundryApiKeyHint",
+        "InfFoundryAuthFlow",
+        "InfFoundryAuthFlowPh",
+        "InfFoundryClientIdHint",
+        "InfGatewayApiKeyHint",
+        "InfGatewayOidcAuthFlow",
+        "InfGatewayOidcAuthFlowShort",
+        "InfIdpAuthFlow",
+        "InfIdpAuthFlowShort",
+        "InfIdpOidc",
+        "InfIdpOidcEgress",
+        "InfIdpOidcShort",
+        "InfSessLifetime",
+        "InfVertexProjectIdHint",
+        "InfVertexWifAuthFlow",
+        "InfVertexWifAuthFlowShort",
+        "irDX8qVKwe",
+        "it6Ligcq3B",
+        "IxbsWX4wj4",
+        "jJz20QocAd",
+        "jQ0avgm2H1",
+        "JqaU0qkb9c",
+        "JQs8c3pGcl",
+        "jU4z+3Uk7+",
+        "JUCpMnAOZ/",
+        "jYlgoVUYnj",
+        "K9q4XwLJd2",
+        "kCw4ickz2w",
+        "KER1zNW5fX",
+        "KFeYx/wvQ9",
+        "kgHEpmxl05",
+        "knHnvzpkOf",
+        "Ks6CRErd2/",
+        "kTD7aU+1xd",
+        "KWUwe1EqgP",
+        "kYCYE7jrza",
+        "L+geN0DrtO",
+        "L1uzgaNLUf",
+        "LastSurfaceOptionReason",
+        "LastSurfaceReason",
+        "LpWFX2Ofrj",
+        "M1ekod7Ohm",
+        "M4uIq3kw9y",
+        "M59JhXXku8",
+        "matzhaiItp",
+        "MiULGAn5+H",
+        "MJD5VdAGvD",
+        "mo4V44LMQc",
+        "MPdK0gXvRA",
+        "MPp5ht/Z1p",
+        "n+s51uWZOq",
+        "N8nKVnjFDF",
+        "Na0F8PwYYW",
+        "NA4SBfPMeA",
+        "nb2FlN/G2m",
+        "Nel4J9tzLI",
+        "NHvtv6jJcx",
+        "NHwL+4YYfH",
+        "NPC4I65XQU",
+        "nQMe9gkLHr",
+        "NR+eydI6Jy",
+        "nUT0LvZVOx",
+        "NXI/XLSYwc",
+        "O/BE9/YUNZ",
+        "o15mMSF8We",
+        "o2l+QmZ1ym",
+        "o4NPxFEtI/",
+        "o9MdHULcKp",
+        "oC1x2QC0oY",
+        "OrgShareHint",
+        "OrgShareTitle",
+        "OrgShareUrlPh",
+        "oT3AdLMVZK",
+        "OtlpCollectorAuthCleartext",
+        "OtlpCollectorAuthNoBearer",
+        "OtlpCollectorAuthNone",
+        "OtlpCollectorAuthReuse",
+        "OtlpCollectorAuthTitle",
+        "OtlpHeadersHelperPlaceholder",
+        "OtlpHeadersKeyPh",
+        "OtlpHeadersValuePh",
+        "OtlpProtocolGrpcWarn",
+        "OtlpProtocolHint",
+        "OX1+jdVwLL",
+        "p/4qG0gjyQ",
+        "p6oo8hoZ4V",
+        "p8Z4FQ25gZ",
+        "PHx7oHc7eF",
+        "PjhC2D2FaO",
+        "pl7XHUmb+2",
+        "pmfiVubP9D",
+        "pMktExpNm1",
+        "pMktExpNm3",
+        "pMktInstD1",
+        "pMktMfSha1",
+        "pMktMfSha2",
+        "pMktPathD1",
+        "pMktRefDs1",
+        "PPpd/CRWW+",
+        "pq8krELyA1",
+        "pRQIKI2d3D",
+        "pweIlsEJF7",
+        "pz/AYYggAV",
+        "QBLs5/46LM",
+        "qCKLNhSFcP",
+        "QJmwiLES1J",
+        "QkbhtcTa4t",
+        "QL5gWJ5JBl",
+        "qlcuNQfSS0",
+        "QxWCILUZ/n",
+        "R0nTUNCSi6",
+        "r5djcSLDYh",
+        "r5vv3VwyH+",
+        "R8ga1c+Nk5",
+        "r8UhFrWBXI",
+        "RcMetnFGHz",
+        "recCg9im82",
+        "ReleaseChannel",
+        "ReleaseChannelStable",
+        "ReleaseChannelStaggered",
+        "RemoteComponentsBaseUrlShort",
+        "RemoteComponentsBaseUrlTitle",
+        "RemoteFileDownloadsAll",
+        "RemoteFileDownloadsLimited",
+        "RemoteFileDownloadsNone",
+        "RemoteFileDownloadsTitle",
+        "RFFH1lyEc7",
+        "RtLYfLZ2bT",
+        "rvXzcqnmqx",
+        "SbDWhfly4c",
+        "sCS2J4UOUs",
+        "ShspeAb1sk",
+        "Sijf7QyRi3",
+        "SiQK5/KBQz",
+        "SM396mPAdJ",
+        "SM8Ak39Vjh",
+        "SpSZkRNw0y",
+        "SshHostProgramsPreinstalledTitle",
+        "SshTransportAuto",
+        "SshTransportBuiltin",
+        "SshTransportSystemOpenSsh",
+        "SshTransportTitle",
+        "stPyfhGqvU",
+        "Sv+taooA73",
+        "SYEyDpPjNk",
+        "SzK81JhmQA",
+        "t/LNoeQ72j",
+        "t3bJrMvGzZ",
+        "T5SCPPfeMB",
+        "T5uQ+yjwMz",
+        "T8t7Fu+JhP",
+        "tA53poY9n3",
+        "TAuycZeIjw",
+        "TcONUV0eiZ",
+        "tD/+W35y9g",
+        "tdj4b/xhUV",
+        "tiw5Kg3lNu",
+        "tmwK1KjFte",
+        "TnZHycC4Xk",
+        "TpLDdW3nvS",
+        "TR4NZQsAzg",
+        "tu6zv6r7Is",
+        "TuZCIM/pLT",
+        "tV/UHxu+ec",
+        "tXOR0ljXwd",
+        "u1Y1OE1uGp",
+        "U6yTWIZPMe",
+        "UGEnd0JtKP",
+        "UGoWM49v6Y",
+        "ugQDHjeKi1",
+        "ukDTRniT6U",
+        "ukgzNq4lYN",
+        "uksEExpTuY",
+        "UpdateViaUpdatesHost",
+        "UpdateViaUpdatesHostShort",
+        "Us/KWk8ZwZ",
+        "uV5y1u6H7A",
+        "v/P6I/BbB8",
+        "vgSQNDrmBi",
+        "vO0aZ96/5x",
+        "vr+XA6xjAJ",
+        "VtxWorkforceKind",
+        "VvB3ed3peI",
+        "vVjD8kgAio",
+        "VyqfjIW6Iv",
+        "Vz+jVmeUoR",
+        "vZ6g+h2+rD",
+        "W1DP9pIKoq",
+        "w2ntNEFiBd",
+        "we1m4ZIlaP",
+        "Wl626GK45n",
+        "wOhqd73k8l",
+        "WsT/E/qNoC",
+        "WTrOy36sdu",
+        "WxZNdVT4iL",
+        "X3FS0VamKz",
+        "x8r3+rMaHq",
+        "x99vaHFAHQ",
+        "xAsS6dDuCp",
+        "XAUZEykRSL",
+        "xB8T3nhKPl",
+        "XfOmm8BNBA",
+        "XhBz9JhRHE",
+        "XLMVwXPbz1",
+        "XnoXId29Ua",
+        "XQ/3430M2Q",
+        "xrCC18E0XV",
+        "xUFWSaPP1w",
+        "xUm3tL647e",
+        "XVYTn+sJ/a",
+        "xWiIy0pAlB",
+        "xXr+rGIv+A",
+        "y8c8KzJEws",
+        "y8qYHNqpeo",
+        "Yf9nEKyjot",
+        "YfucG+3eg9",
+        "ypp6va+dz2",
+        "YvJKUek0yj",
+        "yWgQU4eQPw",
+        "Yx/kiytXbg",
+        "Yz6RnPXq2r",
+        "YZl5LT6OZn",
+        "z2x73mCBZ9",
+        "zgBuq0C/rc",
+        "Zhe9UuhccO",
+        "ZHK3DVhcxt",
+        "ZJshJckm1t",
+        "ZON8uMn14w",
+        "zsEXBzoz7D",
+        "Ztk/Zc3utE",
+        "zUO6Ii5EAT",
+        "ZwVjnwhCP8"
+      ]
+    },
+    {
+      "file": "assets/v1/c90ba2a6f-DvT1zgp6.js",
+      "sha256": "92afba6fbd12126e7d675c348851ac36f5b0bb41a84c22fc417071f7ca9f1dc0",
+      "idsFrom": "assets/v1/c90ba2a6f-DnFLp_rw.js"
+    },
+    {
+      "file": "assets/v1/c9de94b11-C_i_Db6I.js",
+      "sha256": "16e1ef0bd27a51637fce39526454ac1f6d30b712d5f6f9ad9e7d2bafb1542ad8",
+      "ids": [
+        "/aLFHsZA+4",
+        "/jC20x2ZDD",
+        "/tZgJ6DjwW",
+        "+Vug/ETTGA",
+        "03A87ql5DH",
+        "159pClRrG6",
+        "1fPbl8sb8U",
+        "1h3eSFXQWm",
+        "3eavQfVJJd",
+        "3gTGVl3A6c",
+        "3p+PBJPMTa",
+        "450Fty8ldn",
+        "4Bom+nABM6",
+        "4hrAYpn2S6",
+        "4kGAWTlM8e",
+        "4wZzQNo190",
+        "59AQ12KdIQ",
+        "74lYBek7sb",
+        "7CyD7ey2Aw",
+        "7lyDghlOiR",
+        "8Myx6tu7QI",
+        "8TQoLRh7Ea",
+        "97Wza/xUot",
+        "9AQtkAxEZO",
+        "9iKi3Fv9eT",
+        "9WyylR0I6U",
+        "a8rtUEBAoL",
+        "A9/lbJqU6I",
+        "a9J3FcWwdk",
+        "ady/daA2aj",
+        "AKD4ZH91nQ",
+        "aUu1zQNPaW",
+        "aZEuarDLlh",
+        "B7p2EChIPJ",
+        "Bc20laBenW",
+        "BeAzXifBDP",
+        "blWvagsLt7",
+        "bWjdfaXOzU",
+        "By8Q/6uCOb",
+        "bzigWDMKGz",
+        "c2ud3LKk3t",
+        "cmHjm+8A22",
+        "CncIVWXmvt",
+        "cyshpty0Ki",
+        "D5w11RCc9z",
+        "DCv1t4qBS8",
+        "dHFF5sr0w5",
+        "dkv7ZXazC0",
+        "DnXPcFgmqb",
+        "DRvgrzwjWm",
+        "ECdFElAw3s",
+        "eFAGgyRLfK",
+        "ErCpG12/4F",
+        "EvwX+qKToR",
+        "eWCA/3rEU6",
+        "FaVXXkc7rj",
+        "fAxbS5n09e",
+        "fSKoqI4XSt",
+        "FWLX0PGi80",
+        "gLeVhHPKMd",
+        "Gs0y99iP0Y",
+        "GsolzpV43N",
+        "GvbH4FD2vl",
+        "H/zM1IFCUA",
+        "H8jfEPcL/x",
+        "HAlOn1ZsuY",
+        "HDDL2Fv17W",
+        "Hf6aQERhbF",
+        "HIjCnaQF93",
+        "HtyK0/oE2w",
+        "IbA8+lwaRZ",
+        "ibpdQR7aAP",
+        "IeOHqi8Fbf",
+        "iFhBHMeCjp",
+        "IK9CqxB+Z9",
+        "iMWhUP6yz2",
+        "JjROJwgJI2",
+        "JJVljnyegG",
+        "joDyyj/N+j",
+        "jvB4W9FV2m",
+        "JZIh/4to9Z",
+        "kk4TVWwJzd",
+        "Kq/aajRMhf",
+        "KwHBKRwf8M",
+        "L4dIq9u0LB",
+        "l8sJgEPNMT",
+        "la+WYl1g5R",
+        "LChYqT/3kH",
+        "ljYP8yiNNh",
+        "lKL06F7LOG",
+        "lzxN3FLfrG",
+        "m0KHWi+2Dw",
+        "m7JsQ4HBVI",
+        "MBqBb4XNI5",
+        "McpBuiltinAzureCloud",
+        "McpBuiltinAzureCloudPh",
+        "McpBuiltinClientId",
+        "McpBuiltinClientIdHint2",
+        "McpBuiltinClientIdReq2",
+        "McpBuiltinGithubClientIdHint",
+        "McpBuiltinGithubHost",
+        "McpBuiltinGithubHostHint",
+        "McpBuiltinGithubHostPh",
+        "McpBuiltinGithubReadOnly",
+        "McpBuiltinGithubReadOnlyHint",
+        "McpBuiltinGithubScope",
+        "McpBuiltinGithubToolsets",
+        "McpBuiltinGithubToolsetsHint",
+        "McpBuiltinGithubToolsetsPh",
+        "McpBuiltinM365Cae",
+        "McpBuiltinM365CaePh",
+        "McpBuiltinM365LabelEffect",
+        "McpBuiltinM365LabelEffectPh",
+        "McpBuiltinM365LabelGuid",
+        "McpBuiltinM365LabelGuidPh",
+        "McpBuiltinM365SensitivityLabels",
+        "McpBuiltinScope",
+        "McpBuiltinServerGithubOpt",
+        "McpBuiltinServerLabel",
+        "McpBuiltinServerM365Opt",
+        "McpBuiltinServerWebSearchOpt",
+        "McpBuiltinTenantId",
+        "McpBuiltinTenantIdHint",
+        "McpBuiltinTenantIdPh",
+        "McpBuiltinTenantIdReq",
+        "McpBuiltinWebSearchCustomUrl",
+        "McpBuiltinWebSearchCustomUrlHint",
+        "McpBuiltinWebSearchProvider",
+        "McpHeadersKeyPh",
+        "McpPolicyOnlyTransportOpt",
+        "micfwa1L0h",
+        "MkaKE+aUUl",
+        "msICdyCWVb",
+        "N5hOiMqiZn",
+        "nc7BrwYVL+",
+        "nF2xfojf7R",
+        "NHDyxXOY2g",
+        "NM2HHnUt8L",
+        "nso3MjkMl+",
+        "nt5Vq+fIlk",
+        "NUASktdfTk",
+        "ny1jaAO8L1",
+        "oqI9IVawAK",
+        "OvzONl52rs",
+        "P+/GQ+gmAe",
+        "PbcmBNPg4G",
+        "PJhe0HJqkm",
+        "PpIx6aCXqj",
+        "pQQw6aWtUt",
+        "q3e4cfMU7E",
+        "QaXxTNS9B2",
+        "Qhgv6SfKH6",
+        "QnF5L0LVAM",
+        "qqZPUhaHMm",
+        "qrGlhlxnhf",
+        "QTOe8MeABg",
+        "RaVP62wW+g",
+        "rbeng6GAdg",
+        "rhPs8UtdHq",
+        "rXMEZQ7FqD",
+        "sBee1uqc2i",
+        "shX8X2aUZU",
+        "SnxeYJYoto",
+        "SsD9TTwUkB",
+        "StnRZmM3Xn",
+        "sxWy/sz/Fr",
+        "SZXkm24sDA",
+        "T9BAZ6HZPj",
+        "TMkJBKoBoR",
+        "TVC7JJ1/zv",
+        "U17Rp+PH5D",
+        "U5+MBCY8VU",
+        "UBXsZZ/YgR",
+        "ucNWHoeFwr",
+        "uiL7XCPiaV",
+        "UkBVDCUMyP",
+        "upZqrYw7AY",
+        "uSQ/bLKBIp",
+        "uTSSg3isX7",
+        "VdfqU5wMCX",
+        "VGQq0Z9nY+",
+        "vsjk1ed9KS",
+        "VTR0eaLalm",
+        "w1+n7xFoYs",
+        "wbCy7GEMfA",
+        "Wm+KUdH7c0",
+        "WtkDPX8usa",
+        "wXeQoQURcX",
+        "x+MG25XWVf",
+        "X6Z09Nqd1Z",
+        "x98sm4KXDW",
+        "xA6eoDvG7E",
+        "xAR5+sMWTp",
+        "xITN0Ytoy5",
+        "xmuFH0zG0s",
+        "XnimdQTczU",
+        "xtIyoIFEkB",
+        "XVLCaBkgOo",
+        "xWvR0pm1jC",
+        "Y3kHXVbSRV",
+        "y4JnQ5QsBK",
+        "yj3vT8BAIa",
+        "ylLsqGVwvO",
+        "ymzVVGWwhS",
+        "YPaNutvlf4",
+        "yu54SkiAHr",
+        "yXfUYTlsTF",
+        "Z9SEbF2UCN",
+        "Zejj2Gw5fy",
+        "Zh+5A6yahu",
+        "ZXap1gQbVL"
+      ]
+    },
+    {
+      "file": "assets/v1/c9e1458cd-DpOa8CKz.js",
+      "sha256": "a3f6656c982c903bd6de0e07338db260a82c1bd6e4622c579a34ce5a4aaac394",
+      "ids": [
+        "+AUEyt7/zN",
+        "62nsdyMyIO",
+        "e22pn9wrrY",
+        "gWt4DMlaS1",
+        "iJQuB40J2h",
+        "NzwFG18Qfx",
+        "phwMzMW3iO",
+        "rI0dCyuer6",
+        "sOWHpEEjCw",
+        "teEGDbgtCZ",
+        "tJkdpReMoK",
+        "UnrklubOKn",
+        "ZTK8vIOPS5",
+        "Zu5P0uugHi"
+      ]
+    },
+    {
+      "file": "assets/v1/ca275bfc4-CVVMMYsg.js",
+      "sha256": "ea5d6f51c02e71ef5827b7f344c9bd59db5ee5659cbff77caa2c9772b0ea7f90",
+      "ids": [
+        "9msrdGvnBi",
+        "uhiTNkWfe3"
+      ]
+    },
+    {
+      "file": "assets/v1/cb63ed069-Dbyt_Isc.js",
+      "sha256": "3df731325224c8a2bfc48c8cb3206528fe9c86bc9b0a221350ebca06fc4e686d",
+      "ids": [
+        "8yjUcIlaPp",
+        "BNEz9MFGbU",
+        "EGsjZ8G4k5",
+        "RGAbslYMBE",
+        "RlffS0HJJO"
+      ]
+    },
+    {
+      "file": "assets/v1/cc183b3ab-D8XCM4qg.js",
+      "sha256": "33fd002d5fa9a16f1259ea4f0ae6320d13d709b8e96767ecd95a015c9a9b7c52",
+      "idsFrom": "assets/v1/cc183b3ab-DxXmOqcR.js"
+    },
+    {
+      "file": "assets/v1/cca4865c3-DFCjcK8P.js",
+      "sha256": "c3ae8678b2a3a7fc45df254f5fe7e2b16dc29f1271d68103387d2b4dfe221f0a",
+      "ids": [
+        "3/NdJiWSWL",
+        "47FYwba+bI",
+        "4JARpzB21M",
+        "4PjoX4rZSt",
+        "7QT7WO8Wtz",
+        "9uOFF3L8kp",
+        "aWpBzjCXKS",
+        "B7ijKzgVHi",
+        "cJvFidQjrP",
+        "CTdrM6D8sJ",
+        "D7t8nvHp8w",
+        "eW5eoWkxy3",
+        "FazwRldA7z",
+        "hQ25so0Oee",
+        "icI5MOXpdr",
+        "iFsDVRnIHW",
+        "IzCVhGdYVc",
+        "jNJRxPKuXP",
+        "jvo0vs3nF0",
+        "KzoNMjYI07",
+        "NhDwgxRh3k",
+        "pGt7k40cik",
+        "QIPPqfcCv0",
+        "QTY4XrXcyt",
+        "qyJtWyZ0yt",
+        "rbrahOGMC3",
+        "RFCwI6lJ1a",
+        "rg4R2kAsyn",
+        "S8/4ZI1Fhf",
+        "SQJto27U8S",
+        "T4VxQNSBvZ",
+        "tB7XUgUthv",
+        "U0GhHwImOf",
+        "vBc85Hqf8I",
+        "ViEXjKwkyZ",
+        "W5lz2CKoEy",
+        "x9kP0cOBF/",
+        "XCsbbw3mw3",
+        "xndcL69sHh",
+        "yhU1etXT1A",
+        "zQvVDJ+j59"
+      ]
+    },
+    {
+      "file": "assets/v1/cd23edaf1-DELF2ubH.js",
+      "sha256": "9b1680207c274d2b7fa6833ddc5b94d9152566f230563a055eef18ec814deb2c",
+      "idsFrom": "assets/v1/cd23edaf1-D6FiTEGe.js"
+    },
+    {
+      "file": "assets/v1/cd2cbf424-D6OAwlkT.js",
+      "sha256": "0438bc614bb256e397b9e972ae57e367c76f47a187bc426a1259849ed8aa1537",
+      "idsFrom": "assets/v1/cd2cbf424-B3bwp_u0.js"
+    },
+    {
+      "file": "assets/v1/cd341162f-DZrqs_GW.js",
+      "sha256": "17af8262406d8ffaa89b83c415b6edd9ae7ef24d2f0f11472b39de187e80e899",
+      "ids": [
+        "u5MEt8Ag0Q",
+        "zbV5gdxtcH"
+      ]
+    },
+    {
+      "file": "assets/v1/ce03dc203-BvwPbCXD.js",
+      "sha256": "e4450cbea722bd281f8f3eea361f3a7658a1d928fd4dd8cdf009a9254d2c64bf",
+      "idsFrom": "assets/v1/ce03dc203-BbJ5lmwQ.js"
+    },
+    {
+      "file": "assets/v1/ce2be2435-pYdAj4Nn.js",
+      "sha256": "6e77792955dc1392e97faae92d58989e8591b556a7f2c786f11c2eda4a064f4c",
+      "idsFrom": "assets/v1/ce2be2435-D54vebKE.js"
+    },
+    {
+      "file": "assets/v1/ce459c687-BCCXEJfa.js",
+      "sha256": "b08c01129bd1943df42838b90375c24bc1b0f3cf1440751df0d43cdac41ad7b4",
+      "ids": [
+        "/Aln2mIqHF",
+        "/eNKr69VwH",
+        "/kaSYf8LkE",
+        "/r1dlmQouE",
+        "0jczPTGgp2",
+        "1dUQ+0ITlX",
+        "1JZMaHtrna",
+        "2gbdtcM81x",
+        "2hsoiXnrxk",
+        "2tMSoo6B83",
+        "5cFOSr9HWF",
+        "62nsdyMyIO",
+        "6RF9InSlhn",
+        "6TgDeF8iRs",
+        "7mNRlW06Qt",
+        "8tJfYE1sr+",
+        "9s1k/OyX4V",
+        "9TQZs+B5Zw",
+        "alWu/MbgXB",
+        "aQJJCK6cs4",
+        "AWWmM+LoL9",
+        "B47405JoP8",
+        "C6aS7HMlY7",
+        "cG09T6tp8G",
+        "CLGAzTq1Mz",
+        "cqtDKyc29T",
+        "CR3hKrmvGy",
+        "CUV9CxJHTh",
+        "dqZvCS4tEv",
+        "Dv/niTtfNO",
+        "EcglP9ZtIw",
+        "eqxOWmCQm/",
+        "F/6VqPBLCE",
+        "fhfSHcFtZ1",
+        "g6t2/AWUyg",
+        "gDnidCSeXf",
+        "gFZBqNIZje",
+        "GufXy52FNI",
+        "h6183GG0Qe",
+        "h6tRhdrzOQ",
+        "HpVU1CVAj8",
+        "hrJRMjrWP7",
+        "HVVecDrnDv",
+        "hxEtvPfhQo",
+        "I0XzdzV1yn",
+        "iMqNPgt4vE",
+        "JLrcr76/LZ",
+        "JlW5B+wbn9",
+        "jnLRcxnYL6",
+        "K7AkdLoAj6",
+        "kAEQyVFWDv",
+        "KGzfLt+9s8",
+        "KJm0ZlJsRQ",
+        "kqOEahxMpR",
+        "kVLQt2i9SW",
+        "KwHBKRwf8M",
+        "lErb/t5fGZ",
+        "lgMEj0UXFI",
+        "lhVhKAUXix",
+        "ll3OMXtx55",
+        "lndzxSxkXy",
+        "LqNYmdMuC+",
+        "LzfsZghLZu",
+        "lzH4Berf20",
+        "M0ukgUOjs6",
+        "mlQu8UNVBV",
+        "o1vbhoU9pV",
+        "ORcS+jTUP7",
+        "p2ASkWwoy9",
+        "p5LNtBKZns",
+        "PkWIVXkCSS",
+        "PvtZylU1JR",
+        "q87c5Fstfm",
+        "qEZWHGxDTZ",
+        "rAiu9CZm6X",
+        "rbrahOGMC3",
+        "rIAJlEKVw9",
+        "Seanpxav9K",
+        "ss6kleQsM3",
+        "ST7O/MGD8w",
+        "TctHNmZ9W+",
+        "TdTXXf940t",
+        "TkA72ubrGt",
+        "u1vrTXK3EB",
+        "U5+MBCY8VU",
+        "u5KHMExsq5",
+        "uL66aeCJzL",
+        "uo8NOTfdry",
+        "V0jXvtyqWJ",
+        "vjKy2zY6Fv",
+        "vx9PyxWrqA",
+        "vXCeIi67rj",
+        "VZOuJsyqUA",
+        "X2sJavpMCo",
+        "X5Q310+ucD",
+        "XghxpOcHfF",
+        "XMxcVy1iAg",
+        "xu6eM89cZx",
+        "YL1v8ytE14",
+        "YSEHO70vKb",
+        "zd6kBu7o9f",
+        "ZZGMGiY/ig"
+      ]
+    },
+    {
+      "file": "assets/v1/ce90fce46-CRkbFxCy.js",
+      "sha256": "8593da987c567f0970662b6f25d41b326e594cb2dbef8daf9d8e6d704b883ebd",
+      "idsFrom": "assets/v1/ce90fce46-DVECIDpl.js"
+    },
+    {
+      "file": "assets/v1/cfb613cf0-D040gpHB.js",
+      "sha256": "a17d277da3ea3c54eb07bde2a9e18bdd55243eac1e83b16ea61d70213ba35432",
+      "ids": [
+        "6481IHKkGV",
+        "6vQC+Sfu0U",
+        "7aYaN12sNp",
+        "MvoKsBkozj",
+        "ppnRGTZCJ1",
+        "qTLHhj8WVO",
+        "SNmOemEkZg",
+        "tLMqOj3ePj",
+        "uLsQOG+uDG",
+        "x5W8xHkbDp"
+      ]
+    },
+    {
+      "file": "assets/v1/cfca6870a-BjeQYy4N.js",
+      "sha256": "1ad36f947876ec9b0685a67e58d8f28a560eeff2c679d72ddaecff393b36bc10",
+      "idsFrom": "assets/v1/cfca6870a-Br5HykpO.js"
+    },
+    {
+      "file": "assets/v1/cdc95db1a-Dw04eD8m.js",
+      "sha256": "f90ac1e28d0c8cbecc86d5a0ef7afc9ba0a050c6d4aa287fb26ff3177b9f0a70",
+      "ids": [
+        "3oR4yh8fyv",
+        "BxVqgx1N4R",
+        "LgkdiZ92a8",
+        "pgZS018Oqj",
+        "rtbNQQ2C8O"
+      ]
+    },
+    {
+      "file": "assets/v1/c99ed1520-D2vqvEkR.js",
+      "sha256": "b864eec2847156b0b93935de9ef534181d58adc6285ad07313fc6d2073732f46",
+      "ids": [
+        "/F+oFGSOr9",
+        "/lwQDxsM2S",
+        "+NKbYUQl7m",
+        "+Wv1iGmUGR",
+        "0e1VZeGJPD",
+        "2/I2SuSV6O",
+        "2BIRY2rJBw",
+        "2DO3/9KI3i",
+        "2mMJRvsAg1",
+        "3uUZCr3t5a",
+        "4+I6qVewOt",
+        "4Eyg6psDkw",
+        "4WosAJhkMe",
+        "4YJHutR26p",
+        "53POpvVKe/",
+        "5YyRKWJvi7",
+        "62nsdyMyIO",
+        "6gT5ZWvI0K",
+        "6ONt+LII3p",
+        "6SL46UblGY",
+        "7OaBnbpdtS",
+        "7UdtAO6Ubf",
+        "9SUDUxrxDf",
+        "9wooBlZIGJ",
+        "A8rWfKl1gY",
+        "aH4De2Y20k",
+        "aME9ORDmiY",
+        "AQcrFRlB8c",
+        "AWSu/f1P2z",
+        "aZ1Z6Z/Fgn",
+        "bEtw/yObf8",
+        "bNhUI95HN/",
+        "c6hB0gqEvO",
+        "ccXLViZC/1",
+        "cDI5qjzuAw",
+        "Cf5Pe5Gr1g",
+        "cyR7KhiuaU",
+        "dC3u7ZxCFj",
+        "deYG68ZmqD",
+        "dP2xU3UiTY",
+        "DtTW4+f603",
+        "E+U2BsD3U/",
+        "eb1zni4pkW",
+        "efpm3UbtJs",
+        "Eg11ZYmdyO",
+        "EgUEciyz8W",
+        "EJSVsOA19u",
+        "F9jVDaQRXs",
+        "FazwRldA7z",
+        "fmPmOHSd9m",
+        "fueDO+Obgb",
+        "Fx/koR/KTo",
+        "G/yZLul6P1",
+        "GBnvl1JpeB",
+        "gFnixcEnOb",
+        "Gqg1vCmoAx",
+        "h0vly4NMga",
+        "ha/FxXM4f7",
+        "hGzAGUy9La",
+        "I/TYy9FgeF",
+        "ie/Tbp2rnv",
+        "iLJfOJSV5c",
+        "IVmEJuskw4",
+        "IZL4XAsgrO",
+        "jGQeMk7NXJ",
+        "JPOKgcB5Xt",
+        "jr1yccMGJv",
+        "js0U6wkilb",
+        "jsH/6thmRR",
+        "jYzulNKPgZ",
+        "K56Dims7Up",
+        "kKTlqLu6WJ",
+        "kNx3sTbPo/",
+        "KSERi+UiYp",
+        "lA6rGWXa9H",
+        "lA9a8fTnnZ",
+        "LftgYRq5hB",
+        "LG1En1367D",
+        "LgOn+eqbzQ",
+        "lNEv5yPUej",
+        "M35TntA/BX",
+        "mf052ziCyF",
+        "MjHu4dYeCQ",
+        "mVvFuFA4PA",
+        "NDx+B0BTac",
+        "nPtEQoL3Ae",
+        "OhKmM9WJAw",
+        "OkmIoiuUJx",
+        "olFpIK4IG+",
+        "omv3fF7apa",
+        "P8VaBs+MJW",
+        "PbcHd3SyQA",
+        "pDlxatiyfH",
+        "PuWnt+KeOh",
+        "qDLLxsKn/m",
+        "Qdow8xfuuP",
+        "qirrenRaoG",
+        "QJAllUAc2k",
+        "quEvpG+W0m",
+        "R7lGMpHRnf",
+        "rEp7WUHaSf",
+        "Req7Vfcy4s",
+        "Rfn90RrThs",
+        "RMIzooUcTb",
+        "RMQ2k+uAzJ",
+        "rtbNQQ2C8O",
+        "RY4n3MNoz9",
+        "SlUJMzpXH0",
+        "smkpiyuAN8",
+        "ThNigTmqaZ",
+        "TPC4CgVGKK",
+        "TsP1Mmz0UA",
+        "TTa1svrgng",
+        "TXVUsh7lv1",
+        "tzMNF3jWoU",
+        "ubmFc8rrea",
+        "uFix8v07vz",
+        "UjUrnOpL2d",
+        "uOLtTPkHWk",
+        "Uu3DS2OciX",
+        "UYlPDbWMZe",
+        "V22724PpOf",
+        "VKTH/GPm9F",
+        "VVKfLhPHLQ",
+        "vvmRpnQLh1",
+        "W7Yr2Na8p/",
+        "wqeYXFSxAA",
+        "WSO19Dy5+B",
+        "X/SKllJnBG",
+        "XB999/Akp4",
+        "XdyHypM9Kr",
+        "xWyp+kI3yq",
+        "ycCbwy44yY",
+        "ycyELdOXjK",
+        "YDAEYXedWv",
+        "yN6WqTT50N",
+        "ZCkvbc2au6",
+        "zQvVDJ+j59"
+      ]
+    },
+    {
+      "file": "assets/v1/cc1aae219-D66Ymc2E.js",
+      "sha256": "a56c38e5c7f0414aafaeb930fc076f3660fcf3ddcb13cada22e08c1a79fb9ac3",
+      "ids": [
+        "/d2IAQa5Iu",
+        "/FAH4vcMiN",
+        "0ALbfGCpyV",
+        "0SIm+asooC",
+        "0UyFC8dR9C",
+        "0x75v+sDBR",
+        "3f1EV+OeQl",
+        "4DHkqcnzeZ",
+        "4l6vz1/eZ5",
+        "4ptaKQbZ8k",
+        "4Z2V/rj5NP",
+        "6g/TuLNQHZ",
+        "7tJmPLpUEM",
+        "8/h2Ko8rmK",
+        "9AQ5FEizIs",
+        "9OKqpdanRw",
+        "AGizoWZ/Rd",
+        "awH/78m9kL",
+        "cFv3U0NOyA",
+        "Cnm0QAkWnp",
+        "cVD81IqhEi",
+        "dxViiuaeW6",
+        "dz3W3oGhje",
+        "evMC/izcXS",
+        "FENuvEepZ4",
+        "fkEfiUjl/t",
+        "ftDYZo4V2C",
+        "G5nL1iBUFq",
+        "gvfxRJfxHV",
+        "IH9myEtwTR",
+        "IzCVhGdYVc",
+        "jeJllqD20B",
+        "JfG49wNHKP",
+        "JivSpeEYQW",
+        "jlfF0c1+Z/",
+        "k2GIdWWHVm",
+        "K3r6DQW7h+",
+        "K8aGtyvP/O",
+        "Ki+AgC/dcd",
+        "L4qz+SaPkg",
+        "lfRU90TbUQ",
+        "LVrzv/R+Be",
+        "m1+k6973m+",
+        "mash/vpxVG",
+        "N0HKBUC+wL",
+        "NOMnBofwOT",
+        "nR6dLhVwqy",
+        "og+ZwcwzYX",
+        "OKhRC6eWRw",
+        "oKkujeDBvD",
+        "p556q3uvbn",
+        "PpIQsaWAR2",
+        "Pvicqhn4WZ",
+        "Q058X+CmLx",
+        "QQBkh1xatc",
+        "qTg9b6XQmq",
+        "Qupc5aHWwF",
+        "QwMHfV0wmg",
+        "qygJ7VTEJ4",
+        "rh2pQtAXIv",
+        "RnjX9qJ/7E",
+        "sgOBUIy0iT",
+        "u+uZ69r3r2",
+        "UkCPjNy84X",
+        "uXMOapRlF7",
+        "VA/Z1SW3vH",
+        "Vjl7poqENu",
+        "vKMj39KhGw",
+        "VMX13zA5+O",
+        "W3e7Z5tuOJ",
+        "WUpPCDbJ8g",
+        "WUV28A6Pf2",
+        "Xk+eTLUja3",
+        "xVZmaVbLZD",
+        "yjbnTWTKqT",
+        "YVHLcPCwH2",
+        "z9hwfZywT7",
+        "ZNUeQ6WccM"
+      ]
+    },
+    {
+      "file": "assets/v1/shared-46-D-P26xXt.js",
+      "sha256": "b82dee677cd7ebb357beea00c129b978b1ecfbfc6b0d4639a66d68380cf6fc73",
+      "ids": [
+        "/8e0dnRw0I",
+        "/na3E29UgN",
+        "/wTSR6iWPl",
+        "+JpRSGdksS",
+        "+Yw0QZgv1B",
+        "01V6ei5m1g",
+        "0kNsW2IlRC",
+        "0lmKIf9uGH",
+        "1o6/+3r1WD",
+        "1PrIc0N1tK",
+        "25aiNZ9aqM",
+        "2hfc4AKs6b",
+        "2Kb3GZ29Bt",
+        "2Ykvw4ElVJ",
+        "3/unvtm/mm",
+        "4djekqk2e1",
+        "4MnTUk2dJz",
+        "4Mv203UPw0",
+        "4PjoX4rZSt",
+        "4u7hBBtxd+",
+        "5K39KCsqlL",
+        "67fBqzpcva",
+        "7Oi+0BD/xe",
+        "7OW8BTDziy",
+        "7R20Ke1MP/",
+        "8+IhosHOib",
+        "8IIMIz6j+R",
+        "8JjaslSBQx",
+        "8lpRnUGfw+",
+        "8mSBmtVOYJ",
+        "8PIpCwu25H",
+        "8pRof/h6yR",
+        "9/WCbRGAHA",
+        "9CTgI0LycD",
+        "9gp3T5hc4O",
+        "9iEpW9Lz2/",
+        "9SUDUxrxDf",
+        "a3pk98Utp6",
+        "AFp66aU837",
+        "aJsrzIYrDA",
+        "APgnMkmvPC",
+        "ARWWkGjlxs",
+        "azQRa7pYOp",
+        "B8DvdutP6y",
+        "bCmvTYWKoj",
+        "BHrZdtzzJI",
+        "bio1xd09zC",
+        "BobP7MV3sG",
+        "buMm6E/EXt",
+        "c1zgtNFdB8",
+        "cc+3C6KB4m",
+        "cE7V7e2rnE",
+        "CkrK9S+Mm1",
+        "Cm+OGj8nZs",
+        "cPwv2cbzf2",
+        "cyR7KhiuaU",
+        "D3idYvSLF9",
+        "Dbc6XaCcol",
+        "dEyZBk0hh5",
+        "dtITWcKCmZ",
+        "DUMY8hlt85",
+        "DZelR8S/rx",
+        "e4M0bJ/pZc",
+        "Eg75dL9bMF",
+        "ejEGdxSUGs",
+        "el3z7kxBS1",
+        "EwRIOmjuqR",
+        "FazwRldA7z",
+        "fdCS5/bISp",
+        "fnihsYMJ3k",
+        "FNsKoeaTyG",
+        "FqgDIVw4jF",
+        "Fx/koR/KTo",
+        "G8sL/plD4Q",
+        "geurOwxEPU",
+        "GKdaNw6TF5",
+        "GsO+rHn8LV",
+        "gw1fLSP4Jx",
+        "GZJpDfFNLG",
+        "GzYno6GBCj",
+        "h0tTkg3iyu",
+        "Hc8cnLDnAP",
+        "HS5y16IC13",
+        "iFsDVRnIHW",
+        "iHN12uxiqf",
+        "IlFhcUmX/A",
+        "imHCowqdam",
+        "JD2pwHEDvm",
+        "jdKVJo/vQ6",
+        "K3r6DQW7h+",
+        "KG7fITub8c",
+        "Ldqv67eAtJ",
+        "LfQF/HbNtU",
+        "LgOn+eqbzQ",
+        "lib0X4F5WT",
+        "m/7Y4kJLsg",
+        "MIchTR1xRO",
+        "NOMnBofwOT",
+        "NXBWjcGhIs",
+        "Nxt9hyc9rx",
+        "oBXvAZERRL",
+        "oPpIkB5SCr",
+        "PEe7iD3GR6",
+        "PlBReUqqzW",
+        "Ppy/7+uyGC",
+        "PwiYqqFrJ5",
+        "Py189GY9df",
+        "qapewxNreP",
+        "QFWvk5Oier",
+        "QJAllUAc2k",
+        "qSEmqaxK/a",
+        "QTY4XrXcyt",
+        "QW7NENqdz2",
+        "qZjfHa3uMI",
+        "R2LbMrbF9I",
+        "R85gsW8HY9",
+        "RIMzIhGiYk",
+        "RLloCeiLx7",
+        "RRpj5QOkbg",
+        "SibFNZQE5W",
+        "st9TW8Im8F",
+        "sxTTUDY6HD",
+        "T4VxQNSBvZ",
+        "TcHpN3hSPm",
+        "tGmr3KeTd5",
+        "U3zfegxB9b",
+        "uCI9ebMNAP",
+        "UxTJRaKagI",
+        "V9is/feFRZ",
+        "vOdm4/A3vP",
+        "vr6pnvzyLT",
+        "vzYPVXl4by",
+        "W3JsJFulvQ",
+        "w738ZUItg2",
+        "wL7VAE/fRX",
+        "WTrOy36sdu",
+        "xXbJsopyfR",
+        "y1Z3orIe9Z",
+        "Y2q5SU8kAQ",
+        "yEPAW4TRyC",
+        "YhaU4B+P3P",
+        "yuQ593vWuV",
+        "zB3RWta96+",
+        "zCkKch+wlZ",
+        "zxdrMhtDFM"
+      ]
+    },
+    {
+      "file": "assets/v1/ce96f5751-ZKELzC-l.js",
+      "sha256": "c92719effa99089a932114e8b34b8a569eccaad3c6c5a77ff85fe6e34ae3daf4",
+      "ids": [
+        "/rHnDpPaRk",
+        "/VnDMl81rh",
+        "+pvfdPZ3UV",
+        "0yywF1GtzI",
+        "4JvX9ZTEQB",
+        "7nRj8nxT0m",
+        "aG22T1eEpE",
+        "bkyoeRV4fO",
+        "Bn9CNVgAE+",
+        "EJSVsOA19u",
+        "GSCabmSClo",
+        "H/KyHROm9O",
+        "hMzcSqn09p",
+        "lqo3V7kMZT",
+        "MTj6ZEXQcD",
+        "nNidY9byx7",
+        "QrhIREWrLd",
+        "t2ElSZR3Hy",
+        "UzOHrWYM/0",
+        "ZWHtrYj7Dl"
+      ]
+    },
+    {
+      "file": "assets/v1/c4db265df-m003_x23.js",
+      "sha256": "7c19c93e695fb34b88fa81d8b9043c201070ae6a7de033a0b686c9b2101717c5",
+      "ids": [
+        "19n0ktLA1H",
+        "1YKgb+MHIT",
+        "b2WfwmtX9G",
+        "b5wi/TtdZW",
+        "C/Ya/wv/xK",
+        "cyR7KhiuaU",
+        "dl/xXn5TbS",
+        "FHVOj3MXmN",
+        "FXJsqTYg1t",
+        "HGKQHGhECW",
+        "hT2GDZlzgA",
+        "iMy+orwnAZ",
+        "J2h5s7px8y",
+        "mhF4aY00zP",
+        "NB2xtbLChO",
+        "ndHh/LVykO",
+        "nmtRcoR09X",
+        "O4xBhB+MC/",
+        "PNpBuzpUOv",
+        "qaMKmJe0qk",
+        "rbrahOGMC3",
+        "RQ4EKT8loQ",
+        "T4VxQNSBvZ",
+        "TuSL+ZooiG",
+        "tZKOdRnw+k",
+        "W/V6+Y+Vy2"
+      ]
+    },
+    {
+      "file": "assets/v1/c2ca5c0fe-CZu21NiH.js",
+      "sha256": "b67f963d6dbde99c0896eae92d690e07bf363c380ce35f59a4b59724958dfb38",
+      "ids": [
+        "/bfzrIxiJT",
+        "3avq+Jy5NP",
+        "8oP1x1o+cF",
+        "GuImVZvHP0",
+        "hEx3popZX8",
+        "NxfsCLc2Pl",
+        "Sjo1P44FYy"
+      ]
+    },
+    {
+      "file": "assets/v1/ce12b3e72-LD2d5eiO.js",
+      "sha256": "8947b40a82c33502cdf18acf46fccdb79c64642c8d877c6abf54af5f86f57d0e",
+      "ids": [
+        "/c0GeY5Wgm",
+        "0ungAlwxa5",
+        "1gQ2+DUAwh",
+        "1nVKBb0w+3",
+        "38jNbToDOm",
+        "4ZFwQlSIGm",
+        "79vSlY+Oci",
+        "7FvDSgeZsL",
+        "7m5V0ss6Wb",
+        "8ChEUc76Ev",
+        "9H+KDLF6Oj",
+        "9R88hRWJT8",
+        "AcHuM9sa1X",
+        "ak1mp5g5M9",
+        "aKBPgmbkFk",
+        "at8dPHQtnT",
+        "c7SBOnQO3F",
+        "CaR4Ym/Z9A",
+        "cR5wHUt0Vs",
+        "d+40en4jX7",
+        "DbN79DWvpd",
+        "dlrY8J5uqQ",
+        "dOeelv0Bvx",
+        "DOH3kEl9yi",
+        "ees3cyWMuK",
+        "eqMQnDK9Pf",
+        "Er16y2WALi",
+        "eXt0hSWazm",
+        "FiXNt10l2f",
+        "fp0/xk2VAL",
+        "fTNH3NC61/",
+        "giiTLX9VYE",
+        "hLvJaSoyCY",
+        "IMwJA2kyrD",
+        "IV/+/51PZA",
+        "JpPkl7awhR",
+        "K3+RRCskiL",
+        "LbikBiYCm3",
+        "lcO4fKdJ6Y",
+        "LUK0jeKCLl",
+        "lzbngN8i0l",
+        "MMbJWeRFbe",
+        "Mt24Y90d08",
+        "mVvFuFA4PA",
+        "mwMaTS5Dph",
+        "nGoCSIf4pM",
+        "nh9hbmLa0k",
+        "nYHYjKS6AB",
+        "o2C/qgBGO9",
+        "p+qAHjCHid",
+        "pDlxatiyfH",
+        "Q7gynlhHJW",
+        "qeaOXTw/kp",
+        "rELDbByu8U",
+        "rWWtFg+3tv",
+        "S8O1UaCzaD",
+        "TeiKUMX9kI",
+        "tiPftD/A5E",
+        "tvA0c2N/+s",
+        "U9gXDvVMIZ",
+        "UfWUHzL0CF",
+        "UxeJFEcsLC",
+        "vaTHRunPcw",
+        "vT3FbHVAZL",
+        "vuTg/99D1y",
+        "wVl7+yA9C3",
+        "wYbSRdvqDF",
+        "xQTqrKAg/Z",
+        "yKiRiVmLd5",
+        "YvyrnMlaS+",
+        "YXyR/Lj486",
+        "z5aOk29Wxb",
+        "zrkUoCCCs4",
+        "ZU8NF+Epvo"
+      ]
+    },
+    {
+      "file": "assets/v1/cf580efe9-CBavZLIQ.js",
+      "sha256": "0540ce8cb797381c795b14d33a3a5ba86b1df6509350ccac0b1b7506a904e9ef",
+      "ids": [
+        "//2jjFtpT+",
+        "/jkMgZaQEi",
+        "/My9/HRRN1",
+        "+ETMhyUfu9",
+        "+F8tiKrg+s",
+        "+IZaBHZHsL",
+        "03Mg3GL80C",
+        "078WAre0KU",
+        "0pb2CmTvre",
+        "162kF7agK1",
+        "1ipj6D8DE2",
+        "1LBny5MvRa",
+        "20mZGxPe9J",
+        "2C7GSQtNJE",
+        "2iXTdAmI/f",
+        "2jcuCs1woB",
+        "2Xfm7IN5gs",
+        "35j2Q7fMHM",
+        "3Igw+aeHSW",
+        "3r6quQWFdB",
+        "3ThupG/Ek/",
+        "3V0sbe74sz",
+        "3xoj/3BvFM",
+        "4f1mcniYtt",
+        "4fGytPLZ4o",
+        "52IllAINX3",
+        "5cvT+sSSOF",
+        "5k2Fl6VKei",
+        "65HrbSXt9Z",
+        "6Csiq5KJyQ",
+        "6vlCIk3+5J",
+        "7QT7WO8Wtz",
+        "8i6rbwuPhl",
+        "9a2ShG0Qn9",
+        "A9O6CCn2kV",
+        "AAY75XgsCH",
+        "ADDrJWzNHT",
+        "ADY0ydM/Fq",
+        "aEWZahIsAa",
+        "afFVjgiVL6",
+        "avLujkblWM",
+        "aWpBzjCXKS",
+        "Awup86Qe5L",
+        "aXgkkyUroK",
+        "azJ+XJT5d9",
+        "BKlGk+dimR",
+        "BWpuKlRSA1",
+        "CGvHoRKGhn",
+        "Ci50zYLBP8",
+        "CiGjsdsUvp",
+        "cnkI/iCT3Q",
+        "CVL1+tDm9Z",
+        "cyR7KhiuaU",
+        "d5/qseFYjE",
+        "D9BhHK/Te3",
+        "Dh+usMpc6F",
+        "Dk9IIbODQ0",
+        "dp5JfzWZA7",
+        "dyp4qWSjux",
+        "e6Cv5Y4QTL",
+        "ed/QPillBw",
+        "eLPgzmZh9e",
+        "ERLfazAzUO",
+        "eTcvIehHIy",
+        "euc5XzHc5m",
+        "F9wnR0ixKd",
+        "fAq56A8jdl",
+        "FazwRldA7z",
+        "fBg+7V6ZhY",
+        "fdCS5/bISp",
+        "FJ1JU1jJ7X",
+        "Fpzokz4hB3",
+        "FqJA/W0wvF",
+        "FT4n/navYr",
+        "Fy56+2iwkg",
+        "FYxiIs/mgf",
+        "G0zyQpgMjQ",
+        "GEkIFmfyhe",
+        "gVx2m/lM6W",
+        "hf8FHzzS5R",
+        "HHoXm9e8hi",
+        "Ho2E7akKs9",
+        "hqd0ZhLNq3",
+        "Hs6MY+EQSF",
+        "hsMIM1Lgqp",
+        "hsvAwBKpgC",
+        "I/88mP3stO",
+        "I+GzPyAzeq",
+        "iD8OPfwR7g",
+        "im3a+WHyiY",
+        "Imx87bFvln",
+        "iojWyMM0eV",
+        "Iq9CkhX4hQ",
+        "Ir3ecuB906",
+        "iU/FXRryGJ",
+        "j/cnWEhAUx",
+        "J0uP4w0r2V",
+        "jauf5TFOhS",
+        "jJOscyqP/X",
+        "jqhhMImrPt",
+        "JqK6vDMUBU",
+        "jwA6X00/4j",
+        "JwfwCqUh/e",
+        "K0sz9Z7ade",
+        "k6ZZcMDrxs",
+        "k9qHCCLPA5",
+        "kcQzEk8MkX",
+        "kK2PJT8m/h",
+        "kpbRGDYwe+",
+        "kQXVQA2qCC",
+        "KsA5dxbgQZ",
+        "KsZyOgEPNL",
+        "kTuOn9K4Mk",
+        "KumhrXhE/V",
+        "KUOolh3XOW",
+        "L/5BVdXEId",
+        "lBB1bFkvlT",
+        "lbr3Lq2Lnm",
+        "lcjYzknAly",
+        "lFMOYwgtUG",
+        "lGkC9QXykw",
+        "LgkdiZ92a8",
+        "lhgVxsFBsr",
+        "lJmR+TCmIv",
+        "LsFoKe0byQ",
+        "m4vqJl0/FT",
+        "MHl4RB/0yg",
+        "MNykvrWNZn",
+        "mT+8jn6Hpz",
+        "mvUB6P2XUQ",
+        "N9HPr7Wt7c",
+        "NACfNicI6z",
+        "NC8HIzZVSm",
+        "nDyaq/M7Oj",
+        "nSRxtmI8pK",
+        "Nwce1cBE73",
+        "nYg8Z+tzkV",
+        "O/PquiXXR2",
+        "ObIsrYl/hv",
+        "OeLR8n4Oc4",
+        "OJk8H8Ldd3",
+        "oPPy7Ox1rv",
+        "orvpWhO3rI",
+        "oV1pS7VmeK",
+        "OwkGPC5Kgg",
+        "p+qAHjCHid",
+        "p556q3uvbn",
+        "pbLgbqLVvm",
+        "PD6d2G61SM",
+        "peAO9i33I+",
+        "pFAA1bn62c",
+        "PfRJ+/Son7",
+        "PhONN0d1Ge",
+        "pjb6pdzfA3",
+        "pOeEMxHCXp",
+        "PWNKw3lqV8",
+        "q/uwLTb3Zf",
+        "q/vqwXZJKE",
+        "QDKj3LFiKc",
+        "qEl7P1fVs9",
+        "QmxR54mqCC",
+        "QOxktDjUiT",
+        "qyJtWyZ0yt",
+        "rbrahOGMC3",
+        "RFCwI6lJ1a",
+        "Rg6EpF7f1I",
+        "RNnw8cecQa",
+        "roBxIMbzB+",
+        "rPqAvQFzWu",
+        "RQj8V4J4o4",
+        "rTAQSpY/q9",
+        "RU++ORcNys",
+        "Rw7iI7vYlr",
+        "sN+/vQ7hsK",
+        "spY9jBzuZ0",
+        "sR6ZWqEFby",
+        "SVwJTM5AmL",
+        "SyLxv/L2hM",
+        "T/wl7fsLyT",
+        "TqSTI0/TZI",
+        "uDCaL+QwJL",
+        "Uhrxi7KQYB",
+        "uV3BfEC8hz",
+        "uYVLuJlrgt",
+        "v/N4TlfEs/",
+        "vItj+Gh0dO",
+        "vLJz4x30WH",
+        "VONdmbNHM0",
+        "w2AaFT5b5b",
+        "W65z/xUr7p",
+        "WDCnAlgy2l",
+        "WeOtwRy2lC",
+        "WFIojL8n+x",
+        "WqLEIFNVU0",
+        "wRmAjNiUV9",
+        "X1BDgPIMUC",
+        "XcGW5PKcY1",
+        "xdEFY3z9W4",
+        "XIm+Hcd5Vj",
+        "XKspblR2wW",
+        "XLPW5XlUPd",
+        "XUVeq8ciG0",
+        "y5t6bIRA3y",
+        "y8vuBaLE8k",
+        "YtDrN4SEK+",
+        "Z/xxkYmCMd",
+        "zlaf6xV0s0",
+        "zora1tCQsv",
+        "zQmYXzHLCj",
+        "Zwx2ICBkaI",
+        "zYntP+ByIa"
+      ]
+    },
+    {
+      "file": "assets/v1/cd73de370-DRkepPMa.js",
+      "sha256": "8aa94530105d086d4fae36aa6751e94bc66b8d8c41b7aa4381f4e3e3967417f3",
+      "ids": [
+        "5LIyxTSh0P",
+        "jp9NW95hOO",
+        "kADYN+9Tu7",
+        "MmCWh6jT3C",
+        "NJWsttItt/",
+        "QaPCg4iuU0",
+        "v/N4TlfEs/",
+        "XcGW5PKcY1"
+      ]
+    }
+  ],
+  "messages": {
+    "/W3cPxf2WL": {
+      "english": "Lets the widget of a session host connector call tools that are not marked read-only and that the user has not allowed, with no prompt."
+    },
+    "+Tbqekiezr": {
+      "english": "Chats: connectors"
+    },
+    "+YHW1AG5Cv": {
+      "english": "Updates and files (trusted mirror)"
+    },
+    "1em+a5r9E3": {
+      "english": "Suspend shell allow rules"
+    },
+    "37UJOuBgJP": {
+      "english": "Shows widgets (MCP Apps) of connectors that a self-hosted session host runs. A widget can call its connector’s tools with no prompt."
+    },
+    "5Vqv2b7UlY": {
+      "english": "Design systems"
+    },
+    "9NT1dFMNaG": {
+      "english": "Delete idle SSH and WSL Code sessions"
+    },
+    "9r42aeGjLQ": {
+      "english": "Delete Cowork tasks, with their uploads and outputs, after this many days without activity. Unset: no deletion. Projects and memory stay."
+    },
+    "ABAQyoD6zr": {
+      "english": "Chats"
+    },
+    "Ad9Gcynipw": {
+      "english": "Slides"
+    },
+    "BL96rTO3n9": {
+      "english": "Delete Code sessions, conversation included, after this many idle days. Unset: no deletion. Uncommitted work in a chosen folder is kept."
+    },
+    "c5ZxuAc8ic": {
+      "english": "When false, artifact apps cannot directly run programs or read, change, or delete files on this computer."
+    },
+    "Cl4E6tcBJ6": {
+      "english": "Get updates, Claude Code, and the workspace image from a trusted mirror. An address that isn’t on the app’s list is ignored."
+    },
+    "cvL2AQEtZ4": {
+      "english": "Allow file uploads to managed MCP servers"
+    },
+    "DBgGffBdpV": {
+      "english": "Let users make new slide decks while Artifacts is on. If this is off, they can still open and change existing decks."
+    },
+    "hzmswIqs+i": {
+      "english": "Groups"
+    },
+    "IlFhcUmX/A": {
+      "english": "Design"
+    },
+    "iWsdjy5ywS": {
+      "english": "Allow scheduled tasks in Cowork and Code. When off, scheduled tasks stop running, and neither users nor Claude can create new ones."
+    },
+    "jLPicqWvEC": {
+      "english": "Let members sign in from Claude Code in terminals and IDEs. Those sessions use your settings and can export telemetry to your collector."
+    },
+    "khSR5zbIrA": {
+      "english": "Artifacts: organization"
+    },
+    "m+AMoNSRSD": {
+      "english": "Allow screen recording for Claude"
+    },
+    "mmeEJMuPlq": {
+      "english": "Off until turned on."
+    },
+    "N7F4vyXQCm": {
+      "english": "Trusted mirror for updates and files"
+    },
+    "nl9g2tAUbB": {
+      "english": "In Auto mode, suspend permission rules that allow Bash or PowerShell commands, so more of Claude’s commands wait for the check."
+    },
+    "nPO4yiRNO5": {
+      "english": "Let users open and change designs and slide decks. To let them make new ones, also turn on Design, Slides, or both."
+    },
+    "NZ5aGaFTar": {
+      "english": "Let users make new designs while Artifacts is on. If this is off, they can still open and change existing designs."
+    },
+    "O8UHRh5Oyo": {
+      "english": "Allow Claude to use these plugins as design systems in Design and Slides. Enter each plugin as name@marketplace. The first is the default."
+    },
+    "OajO5Byeg+": {
+      "english": "Unset: none."
+    },
+    "OmYeoLaNKf": {
+      "english": "Required."
+    },
+    "ouC1HdX3sx": {
+      "english": "Lets Claude send a session’s files to managed MCP servers that accept uploads. The user approves each tool call that sends a file."
+    },
+    "QwBsi3fRvA": {
+      "english": "Permanently delete SSH and WSL Code sessions idle for the Code retention period plus 7 days. May end idle Claude Code on SSH hosts."
+    },
+    "u9d+KfwnkL": {
+      "english": "Allow Artifacts"
+    },
+    "uzu+PILVl5": {
+      "english": "Let widgets call write tools with no approval prompt"
+    },
+    "werBOgN6G+": {
+      "english": "When false, Record a skill cannot record this computer’s screen, for any account."
+    },
+    "XqcQvvyzT5": {
+      "english": "After sign-in to this organization, copies third-party sessions locally. Skills, artifacts, marketplaces, and memory may go to the account."
+    },
+    "xYQH6wkk4a": {
+      "english": "When false, no account can install or open artifacts as apps on this computer."
+    },
+    "Y8E/r5TxDq": {
+      "english": "Chats: organization"
+    },
+    "zAv/I/TpBs": {
+      "english": "When false, artifact apps cannot use notifications, keyboard shortcuts, a menu bar or tray item, floating windows, or full access."
+    },
+    "zehF/eYZAF": {
+      "english": "Allow Design"
+    },
+    "ZZIEBL8LVE": {
+      "english": "Allow Slides"
+    },
+    "adzQtYNEFH": {
+      "english": "Recent activity"
+    },
+    "IihMOdKStZ": {
+      "english": "Show contents"
+    },
+    "3kJE8Gegin": {
+      "english": "Something went wrong. Try again."
+    },
+    "jdJhOLwFfi": {
+      "english": "Phone number"
+    },
+    "oY74ec7WAh": {
+      "english": "This phone number isn’t valid. Check the country code and number."
+    },
+    "Rs1CKVp3vx": {
+      "english": "Signed in as {email}"
+    },
+    "zvbn/aOHpa": {
+      "english": "Use a different email"
+    },
+    "LXZYJNEJtl": {
+      "english": "Couldn’t save the default model. Try again."
+    },
+    "HYMuuTRikU": {
+      "english": "Shared with you in {orgName}. You’re working in {currentOrgName}."
+    },
+    "IEKkNF4wP+": {
+      "english": "Make this window larger to switch."
+    },
+    "OU/ivjm0n1": {
+      "english": "Switch to {orgName}"
+    },
+    "9CrhUOPyTg": {
+      "english": "Couldn’t save changes. Try again."
+    },
+    "Mw/OzM+QaO": {
+      "english": "Muted for a week"
+    },
+    "zIbJeZZ7RD": {
+      "english": "Unmuted"
+    },
+    "8xb1JWzQOI": {
+      "english": "Now get the most out of Claude on your desktop"
+    },
+    "8Ee1glP/V9": {
+      "english": "Nothing to finish here"
+    },
+    "azlIzM1tM+": {
+      "english": "This page completes a sign-in that was started in another window, and there is nothing for it to finish right now. You can close this window; if the page you started from is still asking you to sign in, start again from there."
+    },
+    "gshbVTjZni": {
+      "english": "Connectors have moved to <link>Customize</link>. Head there to browse, connect, and manage them."
+    },
+    "xtNPaNIMLT": {
+      "english": "Cowork isn’t enabled for your organization"
+    },
+    "05POWrCLhX": {
+      "english": "Key for the Claude API. To sign in with your browser or use a helper script instead, change Credential kind."
+    },
+    "0cn4nFhSZd": {
+      "english": "Models to show in the picker. They replace any that the app discovers. First entry is the default."
+    },
+    "0oYbT8B2Po": {
+      "english": "On SSH hosts, run Claude’s helper, and Claude Code unless a launcher locates it, only from a folder that you fill. Device management only."
+    },
+    "BYLEw5xsMw": {
+      "english": "Absolute path to an executable that prints the credential, optionally with headers to add to every model request."
+    },
+    "g0hQfgtqMP": {
+      "english": "For VPC endpoints or gateway proxies. Enter https:// and the host, plus any path it needs. Amazon’s Bedrock Mantle hosts need /anthropic."
+    },
+    "jYlgoVUYnj": {
+      "english": "The provider’s exact ID, such as us.anthropic.claude-sonnet-5 on Bedrock, claude-sonnet-5 on Vertex AI, or your deployment name on Foundry."
+    },
+    "Ks6CRErd2/": {
+      "english": "Content categories sent unredacted to your collector. `userPrompts` also sends Claude’s responses."
+    },
+    "o2l+QmZ1ym": {
+      "english": "Also export OpenTelemetry traces to your collector."
+    },
+    "ugQDHjeKi1": {
+      "english": "Claude Sonnet 5",
+      "retainReason": "产品名、技术术语或原样显示的命令。"
+    },
+    "zgBuq0C/rc": {
+      "english": "When several models share a tier alias, marks this one as the model the alias resolves to. Otherwise it resolves to the first one listed."
+    },
+    "AKD4ZH91nQ": {
+      "english": "Name of the tool that returns a page as text. It gets the page’s URL in an argument named url. Unset keeps Claude Desktop’s own fetch."
+    },
+    "HDDL2Fv17W": {
+      "english": "What the server may request at sign-in. If blank, the server requests Desktop’s default set of read scopes."
+    },
+    "m7JsQ4HBVI": {
+      "english": "On Windows, these replace the entry’s own settings. A setting left out keeps the entry’s value."
+    },
+    "QaXxTNS9B2": {
+      "english": "The helper re-runs mid-session this many seconds before the TTL expires. Defaults to 60. Keep it larger than the helper’s typical runtime."
+    },
+    "U17Rp+PH5D": {
+      "english": "Requests offline_access (for a refresh token) even where the app cannot see that your IdP supports it. Leave unset for Google."
+    },
+    "vsjk1ed9KS": {
+      "english": "Makes Claude’s web fetch get every page through a tool of this server. Set it on one server only, or web fetch turns off."
+    },
+    "VTR0eaLalm": {
+      "english": "On Linux, these replace the entry’s own settings. A setting left out keeps the entry’s value."
+    },
+    "w1+n7xFoYs": {
+      "english": "On macOS, these replace the entry’s own settings. A setting left out keeps the entry’s value."
+    },
+    "X6Z09Nqd1Z": {
+      "english": "Space-separated. Access-token mode: add the gateway or proxy API scope, and the app adds offline_access unless Append offline_access is off."
+    },
+    "NhDwgxRh3k": {
+      "english": "in progress"
+    },
+    "rg4R2kAsyn": {
+      "english": "not done"
+    },
+    "SNmOemEkZg": {
+      "english": "Share “{projectName}”"
+    },
+    "3oR4yh8fyv": {
+      "english": "Sites where Claude can use its built-in browser tools without a permission prompt."
+    },
+    "pgZS018Oqj": {
+      "english": "Links open in the built-in browser instead of your default browser."
+    },
+    "/F+oFGSOr9": {
+      "english": "Git is installed, but it failed to start. This usually means it can’t read its configuration file. If macOS is blocking access, grant Claude Full Disk Access in System Settings → Privacy & Security; otherwise check your Git configuration, then try again."
+    },
+    "/lwQDxsM2S": {
+      "english": "Filter by"
+    },
+    "+NKbYUQl7m": {
+      "english": "Some plugins in this marketplace have validation errors."
+    },
+    "+Wv1iGmUGR": {
+      "english": "Marketplace “{marketplaceName}” removed."
+    },
+    "0e1VZeGJPD": {
+      "english": "Some plugin files couldn’t load"
+    },
+    "2/I2SuSV6O": {
+      "english": "Failed to update marketplace."
+    },
+    "2BIRY2rJBw": {
+      "english": "Run {command} in Terminal to install the Command Line Tools, then restart the app."
+    },
+    "2DO3/9KI3i": {
+      "english": "Some or all of this plugin’s monitors can’t be displayed from the stored version. Re-sync the plugin from its marketplace to review them."
+    },
+    "3uUZCr3t5a": {
+      "english": "Update available"
+    },
+    "4+I6qVewOt": {
+      "english": "Automatically keep plugins up to date when the repository changes on GitHub"
+    },
+    "4Eyg6psDkw": {
+      "english": "Search connectors…"
+    },
+    "4YJHutR26p": {
+      "english": "Clear search"
+    },
+    "53POpvVKe/": {
+      "english": "{count, plural, one {# configured marketplace couldn’t load} other {# configured marketplaces couldn’t load}}"
+    },
+    "5YyRKWJvi7": {
+      "english": "{count, plural, one {and # more plugin} other {and # more plugins}}"
+    },
+    "6gT5ZWvI0K": {
+      "english": "Model: {model}"
+    },
+    "6ONt+LII3p": {
+      "english": "Sync automatically"
+    },
+    "6SL46UblGY": {
+      "english": "by {author}"
+    },
+    "7UdtAO6Ubf": {
+      "english": "Shell commands that run persistently in the background for the whole session."
+    },
+    "9SUDUxrxDf": {
+      "english": "Code",
+      "retainReason": "保留产品或组织名称。"
+    },
+    "9wooBlZIGJ": {
+      "english": "Name A-Z"
+    },
+    "A8rWfKl1gY": {
+      "english": "Refresh marketplace"
+    },
+    "aME9ORDmiY": {
+      "english": "Custom plugins are only available in the desktop app."
+    },
+    "AQcrFRlB8c": {
+      "english": "Restarting Claude or your computer sometimes resolves this. If it persists, you can <reinstall>reinstall the workspace</reinstall> or <link>share your debug logs</link> to help us improve."
+    },
+    "AWSu/f1P2z": {
+      "english": "Marketplace unreachable"
+    },
+    "aZ1Z6Z/Fgn": {
+      "english": "Plugins can be browsed, but are only available for use in the desktop app. <link>Download Claude for Desktop</link>"
+    },
+    "bEtw/yObf8": {
+      "english": "Some skill details couldn’t be read. Skills may run hooks that are not shown here."
+    },
+    "bNhUI95HN/": {
+      "english": "Couldn’t find plugin “{pluginName}”. Browse available plugins below."
+    },
+    "c6hB0gqEvO": {
+      "english": "Specialized AI assistants that can be invoked to handle specific types of tasks."
+    },
+    "ccXLViZC/1": {
+      "english": "Category"
+    },
+    "cDI5qjzuAw": {
+      "english": "A temporary error occurred during sync. You can retry."
+    },
+    "Cf5Pe5Gr1g": {
+      "english": "{plugin}: {count, number} missing in {places}, and elsewhere"
+    },
+    "dC3u7ZxCFj": {
+      "english": "Most popular"
+    },
+    "deYG68ZmqD": {
+      "english": "Run shell commands automatically before or after specific events like tool calls or notifications."
+    },
+    "dP2xU3UiTY": {
+      "english": "Checking for updates"
+    },
+    "DtTW4+f603": {
+      "english": "Your organization"
+    },
+    "E+U2BsD3U/": {
+      "english": "This marketplace exceeds size or plugin count limits."
+    },
+    "eb1zni4pkW": {
+      "english": "No plugins available."
+    },
+    "efpm3UbtJs": {
+      "english": "All sources"
+    },
+    "EgUEciyz8W": {
+      "english": "Search plugins…"
+    },
+    "F9jVDaQRXs": {
+      "english": "This plugin will be permanently removed from your uploads."
+    },
+    "fmPmOHSd9m": {
+      "english": "Synced commit: {sha}"
+    },
+    "fueDO+Obgb": {
+      "english": "{plugin}: some files are missing"
+    },
+    "Fx/koR/KTo": {
+      "english": "Customize"
+    },
+    "gFnixcEnOb": {
+      "english": "Some of your organization’s plugins failed to load."
+    },
+    "Gqg1vCmoAx": {
+      "english": "No plugins match your filters."
+    },
+    "h0vly4NMga": {
+      "english": "Couldn’t load organization plugins."
+    },
+    "ha/FxXM4f7": {
+      "english": "{pluginName} has been removed."
+    },
+    "hGzAGUy9La": {
+      "english": "Browsing plugins requires network access to reach plugin marketplaces. Network egress is managed by your organization — contact your IT administrator to enable it."
+    },
+    "I/TYy9FgeF": {
+      "english": "Couldn’t check {names} for symbolic links, so some shared plugin files may be missing. The app checks again when it restarts. If this keeps happening, tell your admin."
+    },
+    "ie/Tbp2rnv": {
+      "english": "Recently updated"
+    },
+    "iLJfOJSV5c": {
+      "english": "Managed by your administrator"
+    },
+    "IVmEJuskw4": {
+      "english": "Browsing plugins requires Git to clone marketplace repositories."
+    },
+    "IZL4XAsgrO": {
+      "english": "Last updated: {when}"
+    },
+    "jGQeMk7NXJ": {
+      "english": "Plugins from {names} failed to load."
+    },
+    "JPOKgcB5Xt": {
+      "english": "<link>Download Git for Windows</link>, install it with the default options, then come back here. If that doesn’t work, exit Claude from its menu or tray icon and reopen it."
+    },
+    "jr1yccMGJv": {
+      "english": "Directory sections"
+    },
+    "js0U6wkilb": {
+      "english": "“{name}”",
+      "retainReason": "仅显示用户命名内容及引号。"
+    },
+    "jsH/6thmRR": {
+      "english": "Failed to load marketplaces"
+    },
+    "jYzulNKPgZ": {
+      "english": "Remove plugin?"
+    },
+    "K56Dims7Up": {
+      "english": "Organization"
+    },
+    "kKTlqLu6WJ": {
+      "english": "installs"
+    },
+    "kNx3sTbPo/": {
+      "english": "Some plugins couldn’t load"
+    },
+    "KSERi+UiYp": {
+      "english": "Failed to load plugins from this marketplace."
+    },
+    "lA6rGWXa9H": {
+      "english": "{pluginName} added to project settings. {createPrLink} to share with your team."
+    },
+    "lA9a8fTnnZ": {
+      "english": "Restarting Claude or your computer sometimes resolves this. If it persists, you can <reinstall>reinstall the workspace</reinstall>."
+    },
+    "LftgYRq5hB": {
+      "english": "Anthropic",
+      "retainReason": "保留产品或组织名称。"
+    },
+    "LG1En1367D": {
+      "english": "Failed to update auto-sync setting."
+    },
+    "lNEv5yPUej": {
+      "english": "Contains skill: {skillName}"
+    },
+    "M35TntA/BX": {
+      "english": "{plugin}: its folder or manifest is missing"
+    },
+    "mf052ziCyF": {
+      "english": "Search directory"
+    },
+    "MjHu4dYeCQ": {
+      "english": "Refreshing marketplace…"
+    },
+    "mVvFuFA4PA": {
+      "english": "Git is installed, but it failed to start. This usually means it can’t read a configuration file. Check your Git configuration, then try again."
+    },
+    "NDx+B0BTac": {
+      "english": "Personal"
+    },
+    "nPtEQoL3Ae": {
+      "english": "{count, plural, one {# marketplace} other {# marketplaces}} couldn’t be migrated: {names}. You can re-add them manually."
+    },
+    "OhKmM9WJAw": {
+      "english": "Repository access failed. The repository may have been made private or is no longer accessible."
+    },
+    "OkmIoiuUJx": {
+      "english": "{pluginName} has been removed. {createPrLink} to update project settings."
+    },
+    "olFpIK4IG+": {
+      "english": "When you add plugins to your marketplace, they will appear here."
+    },
+    "omv3fF7apa": {
+      "english": "View on claude.com"
+    },
+    "P8VaBs+MJW": {
+      "english": "Git is required"
+    },
+    "PbcHd3SyQA": {
+      "english": "Network access required"
+    },
+    "pDlxatiyfH": {
+      "english": "Your system blocked Claude from running Git. On a work computer, ask your IT team to allow it."
+    },
+    "PuWnt+KeOh": {
+      "english": "No plugins match your search."
+    },
+    "qDLLxsKn/m": {
+      "english": "Marketplace sync failed"
+    },
+    "Qdow8xfuuP": {
+      "english": "Failed to load organization plugins."
+    },
+    "qirrenRaoG": {
+      "english": "From the {skillName} skill — runs when that skill is used."
+    },
+    "quEvpG+W0m": {
+      "english": "Manage plugin"
+    },
+    "R7lGMpHRnf": {
+      "english": "Failed to remove marketplace."
+    },
+    "rEp7WUHaSf": {
+      "english": "When you upload plugins, they will appear here."
+    },
+    "Req7Vfcy4s": {
+      "english": "Couldn’t load plugins from this marketplace."
+    },
+    "Rfn90RrThs": {
+      "english": "Install Git from your distribution’s package manager (for example, {command}), then restart the app."
+    },
+    "RMIzooUcTb": {
+      "english": "Failed to load organization plugins. This desktop build is missing plugin support — try reinstalling the application."
+    },
+    "RMQ2k+uAzJ": {
+      "english": "Remove marketplace?"
+    },
+    "RY4n3MNoz9": {
+      "english": "Network access to {hostname} is blocked by egress settings. Plugins from this marketplace won’t receive updates. Network egress is managed by your organization — contact your IT administrator."
+    },
+    "SlUJMzpXH0": {
+      "english": "by you"
+    },
+    "smkpiyuAN8": {
+      "english": "{plugin}: {count, plural, =0 {{places}} one {# missing in {places}} other {# missing in {places}}}"
+    },
+    "ThNigTmqaZ": {
+      "english": "Not installed"
+    },
+    "TPC4CgVGKK": {
+      "english": "This may take a moment for large repositories."
+    },
+    "TsP1Mmz0UA": {
+      "english": "If this persists, try again in a few moments."
+    },
+    "TTa1svrgng": {
+      "english": "Marketplace options"
+    },
+    "TXVUsh7lv1": {
+      "english": "Browse Anthropic plugins"
+    },
+    "ubmFc8rrea": {
+      "english": "Install"
+    },
+    "uFix8v07vz": {
+      "english": "External services and tools connected via the Model Context Protocol (MCP)."
+    },
+    "UjUrnOpL2d": {
+      "english": "Couldn’t check this repository for symbolic links, so some shared plugin files may be missing. The app checks again when it restarts. If this keeps happening, tell your admin."
+    },
+    "uOLtTPkHWk": {
+      "english": "Search skills…"
+    },
+    "Uu3DS2OciX": {
+      "english": "Partners"
+    },
+    "UYlPDbWMZe": {
+      "english": "Add marketplace"
+    },
+    "V22724PpOf": {
+      "english": "Installed"
+    },
+    "VKTH/GPm9F": {
+      "english": "Unable to read the plugins folder. Contact your organization administrator."
+    },
+    "VVKfLhPHLQ": {
+      "english": "Create a PR"
+    },
+    "vvmRpnQLh1": {
+      "english": "Provisioned"
+    },
+    "W7Yr2Na8p/": {
+      "english": "Monitors"
+    },
+    "wqeYXFSxAA": {
+      "english": "Your organization hasn’t provided plugins. Contact your organization administrator to add them."
+    },
+    "X/SKllJnBG": {
+      "english": "Delete plugin?"
+    },
+    "XB999/Akp4": {
+      "english": "Syncing marketplace..."
+    },
+    "XdyHypM9Kr": {
+      "english": "Plugin couldn’t be installed. Try again."
+    },
+    "xWyp+kI3yq": {
+      "english": "Some plugin files may be missing"
+    },
+    "ycCbwy44yY": {
+      "english": "Installing"
+    },
+    "ycyELdOXjK": {
+      "english": "Give Claude role-level expertise with plugins"
+    },
+    "YDAEYXedWv": {
+      "english": "Check for updates"
+    },
+    "yN6WqTT50N": {
+      "english": "If they already have, you can see what the app found in Help → Troubleshooting → Generate Diagnostic Report."
+    },
+    "ZCkvbc2au6": {
+      "english": "{count, plural, one {The repository stores them} other {These repositories store them}} as submodules, or as symbolic links that the app can’t copy. Ask your admin to replace them with real files and update any pinned commit."
+    },
+    "/d2IAQa5Iu": {
+      "english": "{status}. A retry control is available on the message."
+    },
+    "/FAH4vcMiN": {
+      "english": "Couldn’t load the confirmation to discard the queued message."
+    },
+    "0ALbfGCpyV": {
+      "english": "Start research"
+    },
+    "0UyFC8dR9C": {
+      "english": "Couldn’t load the message menu."
+    },
+    "0x75v+sDBR": {
+      "english": "Not delivered"
+    },
+    "3f1EV+OeQl": {
+      "english": "Send to {destination}"
+    },
+    "4DHkqcnzeZ": {
+      "english": "Saving sends this as your latest message and restarts from here."
+    },
+    "4Z2V/rj5NP": {
+      "english": "Pinned {name} to the sidebar"
+    },
+    "6g/TuLNQHZ": {
+      "english": "Create a Word document"
+    },
+    "8/h2Ko8rmK": {
+      "english": "Full size preview"
+    },
+    "9AQ5FEizIs": {
+      "english": "Run summary"
+    },
+    "9OKqpdanRw": {
+      "english": "(5–10 minutes)"
+    },
+    "AGizoWZ/Rd": {
+      "english": "Sent from an artifact"
+    },
+    "awH/78m9kL": {
+      "english": "Recorded demonstration · {seconds, number, ::.0}s"
+    },
+    "cFv3U0NOyA": {
+      "english": "View sent prompt"
+    },
+    "Cnm0QAkWnp": {
+      "english": "Queued"
+    },
+    "cVD81IqhEi": {
+      "english": "Loading suggested actions"
+    },
+    "dxViiuaeW6": {
+      "english": "Suggested actions"
+    },
+    "dz3W3oGhje": {
+      "english": "Sent to {target}"
+    },
+    "evMC/izcXS": {
+      "english": "Opening…"
+    },
+    "FENuvEepZ4": {
+      "english": "Pinned {name}"
+    },
+    "fkEfiUjl/t": {
+      "english": "Untitled note"
+    },
+    "G5nL1iBUFq": {
+      "english": "Saving puts this in the message box for you to send as a new message."
+    },
+    "gvfxRJfxHV": {
+      "english": "{status}."
+    },
+    "IH9myEtwTR": {
+      "english": "Files hidden when shared"
+    },
+    "jeJllqD20B": {
+      "english": "Open in new tab"
+    },
+    "JivSpeEYQW": {
+      "english": "Starting research…"
+    },
+    "jlfF0c1+Z/": {
+      "english": "Created artifact: {id}"
+    },
+    "k2GIdWWHVm": {
+      "english": "Claude Code session cancelled"
+    },
+    "K8aGtyvP/O": {
+      "english": "Sent from “{artifactTitle}”"
+    },
+    "Ki+AgC/dcd": {
+      "english": "Updated artifact: {id}"
+    },
+    "L4qz+SaPkg": {
+      "english": "Enlarge frame"
+    },
+    "lfRU90TbUQ": {
+      "english": "Published artifact: {link}"
+    },
+    "LVrzv/R+Be": {
+      "english": "Pinned this artifact"
+    },
+    "m1+k6973m+": {
+      "english": "The exact text Claude received for this message, shown verbatim."
+    },
+    "mash/vpxVG": {
+      "english": "Discard queued message"
+    },
+    "N0HKBUC+wL": {
+      "english": "Making changes creates a new branch in the conversation."
+    },
+    "og+ZwcwzYX": {
+      "english": "Unpin {label}"
+    },
+    "oKkujeDBvD": {
+      "english": "Unpinned this artifact from the sidebar"
+    },
+    "Pvicqhn4WZ": {
+      "english": "Couldn’t load the menu for selected text."
+    },
+    "Q058X+CmLx": {
+      "english": "Reviewer"
+    },
+    "QQBkh1xatc": {
+      "english": "Suggested research"
+    },
+    "qTg9b6XQmq": {
+      "english": "Unpinned {name} from the sidebar"
+    },
+    "Qupc5aHWwF": {
+      "english": "Create a spreadsheet"
+    },
+    "QwMHfV0wmg": {
+      "english": "Raw"
+    },
+    "qygJ7VTEJ4": {
+      "english": "Share {label}"
+    },
+    "rh2pQtAXIv": {
+      "english": "Pinned this artifact to the sidebar"
+    },
+    "sgOBUIy0iT": {
+      "english": "Couldn’t load debug information."
+    },
+    "u+uZ69r3r2": {
+      "english": "Images hidden when shared"
+    },
+    "UkCPjNy84X": {
+      "english": "Quote"
+    },
+    "uXMOapRlF7": {
+      "english": "Sent prompt"
+    },
+    "Vjl7poqENu": {
+      "english": "This request expired. Ask Claude to try again."
+    },
+    "VMX13zA5+O": {
+      "english": "Claude Code (cloud)"
+    },
+    "W3e7Z5tuOJ": {
+      "english": "Uploaded image"
+    },
+    "Xk+eTLUja3": {
+      "english": "Research started"
+    },
+    "xVZmaVbLZD": {
+      "english": "Hide {label}"
+    },
+    "yjbnTWTKqT": {
+      "english": "This suggestion is out of date. Research is still available from the + menu."
+    },
+    "YVHLcPCwH2": {
+      "english": "Suggesting a Claude Code session…"
+    },
+    "z9hwfZywT7": {
+      "english": "Not delivered · {time}"
+    },
+    "ZNUeQ6WccM": {
+      "english": "Open {label}"
+    },
+    "/wTSR6iWPl": {
+      "english": "Can’t reach Claude in Chrome"
+    },
+    "+JpRSGdksS": {
+      "english": "Failed to archive project. You can try again."
+    },
+    "+Yw0QZgv1B": {
+      "english": "Inference configuration"
+    },
+    "01V6ei5m1g": {
+      "english": "Ant tools"
+    },
+    "0kNsW2IlRC": {
+      "english": "Terminals in your {orgName} sessions will close, and running Claude Code sessions and Cowork tasks may stop. Unsent chat, Code, and Cowork drafts will be deleted."
+    },
+    "1o6/+3r1WD": {
+      "english": "Enterprise 3P"
+    },
+    "1PrIc0N1tK": {
+      "english": "Design (opens in a new window)"
+    },
+    "25aiNZ9aqM": {
+      "english": "Retrying…"
+    },
+    "2hfc4AKs6b": {
+      "english": "Usage policy"
+    },
+    "2Kb3GZ29Bt": {
+      "english": "You can always rejoin later."
+    },
+    "2Ykvw4ElVJ": {
+      "english": "Project archived"
+    },
+    "3/unvtm/mm": {
+      "english": "Send feedback"
+    },
+    "4djekqk2e1": {
+      "english": "Couldn’t switch organization. This page has unsaved changes or work in progress. Finish or discard it, then try again."
+    },
+    "4MnTUk2dJz": {
+      "english": "Couldn’t load part of this page."
+    },
+    "4Mv203UPw0": {
+      "english": "Nonprofit Premium seat"
+    },
+    "4u7hBBtxd+": {
+      "english": "Tutorials"
+    },
+    "5K39KCsqlL": {
+      "english": "Legal"
+    },
+    "67fBqzpcva": {
+      "english": "Your privacy choices"
+    },
+    "7Oi+0BD/xe": {
+      "english": "Claude Enterprise seat"
+    },
+    "7OW8BTDziy": {
+      "english": "Configuration"
+    },
+    "7R20Ke1MP/": {
+      "english": "Nonprofit Standard seat"
+    },
+    "8+IhosHOib": {
+      "english": "Couldn’t load the dialog you opened."
+    },
+    "8IIMIz6j+R": {
+      "english": "Archive “{name}”?"
+    },
+    "8JjaslSBQx": {
+      "english": "Organization settings"
+    },
+    "8lpRnUGfw+": {
+      "english": "Still unavailable. You can try again or log out."
+    },
+    "8mSBmtVOYJ": {
+      "english": "{count, plural, one {# pending invite} other {# pending invites}}"
+    },
+    "8PIpCwu25H": {
+      "english": "Invite teammates"
+    },
+    "8pRof/h6yR": {
+      "english": "Couldn’t load organizations."
+    },
+    "9/WCbRGAHA": {
+      "english": "You’re offline"
+    },
+    "9CTgI0LycD": {
+      "english": "“{spaceName}” will be removed from your projects. Tasks, scheduled tasks, and files won’t be deleted."
+    },
+    "9gp3T5hc4O": {
+      "english": "Leave project?"
+    },
+    "9iEpW9Lz2/": {
+      "english": "This organization has the HIPAA configuration enabled. Some features may be limited or unavailable, per your organization’s policy."
+    },
+    "aJsrzIYrDA": {
+      "english": "Claude in Chrome uses a different account"
+    },
+    "APgnMkmvPC": {
+      "english": "Couldn’t load the form to add members."
+    },
+    "ARWWkGjlxs": {
+      "english": "{name}, Preview"
+    },
+    "azQRa7pYOp": {
+      "english": "View changelog"
+    },
+    "B8DvdutP6y": {
+      "english": "Join your team on Claude"
+    },
+    "bCmvTYWKoj": {
+      "english": "Give feedback"
+    },
+    "BHrZdtzzJI": {
+      "english": "{name}, Preview (opens in your browser)"
+    },
+    "bio1xd09zC": {
+      "english": "Design (opens in your browser)"
+    },
+    "BobP7MV3sG": {
+      "english": "Download Claude for Mac"
+    },
+    "buMm6E/EXt": {
+      "english": "Chat seat"
+    },
+    "c1zgtNFdB8": {
+      "english": "Premium seat"
+    },
+    "cc+3C6KB4m": {
+      "english": "Scheduled"
+    },
+    "cE7V7e2rnE": {
+      "english": "Remove {name}?"
+    },
+    "CkrK9S+Mm1": {
+      "english": "HIPAA configured"
+    },
+    "Cm+OGj8nZs": {
+      "english": "About Anthropic"
+    },
+    "cPwv2cbzf2": {
+      "english": "Privacy policy"
+    },
+    "dEyZBk0hh5": {
+      "english": "New items shared with you"
+    },
+    "dtITWcKCmZ": {
+      "english": "Open a session to send feedback."
+    },
+    "DUMY8hlt85": {
+      "english": "Sign in to claude.ai in this browser, then reload. If you’re already signed in, Claude in Chrome may not have access to claude.ai. Check chrome://extensions → Claude → Site access."
+    },
+    "DZelR8S/rx": {
+      "english": "Claude is temporarily unavailable"
+    },
+    "Eg75dL9bMF": {
+      "english": "Some invites may need an admin to approve them."
+    },
+    "ejEGdxSUGs": {
+      "english": "Home"
+    },
+    "EwRIOmjuqR": {
+      "english": "User"
+    },
+    "fdCS5/bISp": {
+      "english": "Reload"
+    },
+    "fnihsYMJ3k": {
+      "english": "Leave"
+    },
+    "FNsKoeaTyG": {
+      "english": "Commercial terms"
+    },
+    "FqgDIVw4jF": {
+      "english": "Terms of service"
+    },
+    "G8sL/plD4Q": {
+      "english": "Chat + Claude Code seat"
+    },
+    "geurOwxEPU": {
+      "english": "Something shared with you was turned off"
+    },
+    "GKdaNw6TF5": {
+      "english": "Google Drive",
+      "retainReason": "保留产品或组织名称。"
+    },
+    "GsO+rHn8LV": {
+      "english": "Delete project?"
+    },
+    "gw1fLSP4Jx": {
+      "english": "{tab}, working"
+    },
+    "GZJpDfFNLG": {
+      "english": "Analytics"
+    },
+    "GzYno6GBCj": {
+      "english": "Get API keys"
+    },
+    "h0tTkg3iyu": {
+      "english": "Extension settings"
+    },
+    "Hc8cnLDnAP": {
+      "english": "This page is taking longer than usual to load."
+    },
+    "HS5y16IC13": {
+      "english": "Chat and Cowork"
+    },
+    "imHCowqdam": {
+      "english": "You’re signed in to claude.ai as {email}, but Claude in Chrome is signed in to another account. Open Extension settings to see which account it uses. Then sign out of claude.ai in this browser, sign back in with that account, and reload."
+    },
+    "JD2pwHEDvm": {
+      "english": "Organizations"
+    },
+    "jdKVJo/vQ6": {
+      "english": "Changes saved"
+    },
+    "KG7fITub8c": {
+      "english": "About HIPAA configuration"
+    },
+    "Ldqv67eAtJ": {
+      "english": "Archive project?"
+    },
+    "LfQF/HbNtU": {
+      "english": "Custom role"
+    },
+    "lib0X4F5WT": {
+      "english": "Try again in {seconds}s"
+    },
+    "NXBWjcGhIs": {
+      "english": "Primary owner"
+    },
+    "Nxt9hyc9rx": {
+      "english": "Learn more"
+    },
+    "oBXvAZERRL": {
+      "english": "Revoke {keyName}?"
+    },
+    "oPpIkB5SCr": {
+      "english": "Delete {count, plural, one {project} other {# projects}}?"
+    },
+    "PEe7iD3GR6": {
+      "english": "Join your team"
+    },
+    "PlBReUqqzW": {
+      "english": "Log out"
+    },
+    "Ppy/7+uyGC": {
+      "english": "Check your connection."
+    },
+    "PwiYqqFrJ5": {
+      "english": "Share guest passes"
+    },
+    "Py189GY9df": {
+      "english": "Security"
+    },
+    "qapewxNreP": {
+      "english": "Choose your language"
+    },
+    "QFWvk5Oier": {
+      "english": "Get help"
+    },
+    "qSEmqaxK/a": {
+      "english": "Download desktop app"
+    },
+    "QW7NENqdz2": {
+      "english": "Archive {count, plural, one {project} other {# projects}}?"
+    },
+    "qZjfHa3uMI": {
+      "english": "Download Claude for Windows"
+    },
+    "R2LbMrbF9I": {
+      "english": "Permission mode is still loading. Try again in a moment."
+    },
+    "R85gsW8HY9": {
+      "english": "Courses"
+    },
+    "RIMzIhGiYk": {
+      "english": "{tab}, unread activity"
+    },
+    "RLloCeiLx7": {
+      "english": "Describe a task or ask a question"
+    },
+    "RRpj5QOkbg": {
+      "english": "Higher Ed Standard seat"
+    },
+    "SibFNZQE5W": {
+      "english": "Feedback isn’t available for this session."
+    },
+    "st9TW8Im8F": {
+      "english": "Claude Academy"
+    },
+    "TcHpN3hSPm": {
+      "english": "Claude in Chrome didn’t respond. Try again, or check that it’s turned on in chrome://extensions."
+    },
+    "tGmr3KeTd5": {
+      "english": "We’re <link>working on it</link> — try again in a moment."
+    },
+    "U3zfegxB9b": {
+      "english": "Teachers"
+    },
+    "uCI9ebMNAP": {
+      "english": "{name}, Preview (opens in a new tab)"
+    },
+    "UxTJRaKagI": {
+      "english": "Projects"
+    },
+    "V9is/feFRZ": {
+      "english": "Lite seat"
+    },
+    "vOdm4/A3vP": {
+      "english": "{tab}, awaiting your input"
+    },
+    "vr6pnvzyLT": {
+      "english": "Get apps and extensions"
+    },
+    "W3JsJFulvQ": {
+      "english": "Apps gateway admin"
+    },
+    "w738ZUItg2": {
+      "english": "Global Access seat"
+    },
+    "xXbJsopyfR": {
+      "english": "Sign out"
+    },
+    "y1Z3orIe9Z": {
+      "english": "Language"
+    },
+    "yEPAW4TRyC": {
+      "english": "Beneficial Deployments Premium seat"
+    },
+    "YhaU4B+P3P": {
+      "english": "Delete “{name}”?"
+    },
+    "yuQ593vWuV": {
+      "english": "Account menu"
+    },
+    "zB3RWta96+": {
+      "english": "Sign in to claude.ai to use Claude in Chrome"
+    },
+    "zCkKch+wlZ": {
+      "english": "Can’t reach Claude"
+    },
+    "zxdrMhtDFM": {
+      "english": "Standard seat"
+    },
+    "/rHnDpPaRk": {
+      "english": "System prompt"
+    },
+    "+pvfdPZ3UV": {
+      "english": "MCP server instructions"
+    },
+    "0yywF1GtzI": {
+      "english": "MCP tools (deferred)"
+    },
+    "7nRj8nxT0m": {
+      "english": "Memory files"
+    },
+    "aG22T1eEpE": {
+      "english": "Since last update"
+    },
+    "bkyoeRV4fO": {
+      "english": "{used} / {max} ({pct}%)",
+      "retainReason": "仅含变量及界面分隔符。"
+    },
+    "Bn9CNVgAE+": {
+      "english": "Free space"
+    },
+    "GSCabmSClo": {
+      "english": "MCP tools"
+    },
+    "H/KyHROm9O": {
+      "english": "Tokens added since this breakdown was last updated, not yet sorted into the rows above."
+    },
+    "hMzcSqn09p": {
+      "english": "Messages"
+    },
+    "lqo3V7kMZT": {
+      "english": "Compact buffer"
+    },
+    "MTj6ZEXQcD": {
+      "english": "System tools (deferred)"
+    },
+    "nNidY9byx7": {
+      "english": "System tools"
+    },
+    "QrhIREWrLd": {
+      "english": "Custom agents"
+    },
+    "UzOHrWYM/0": {
+      "english": "Managed settings"
+    },
+    "ZWHtrYj7Dl": {
+      "english": "Autocompact buffer"
+    },
+    "19n0ktLA1H": {
+      "english": "Move to left"
+    },
+    "1YKgb+MHIT": {
+      "english": "Show session"
+    },
+    "b5wi/TtdZW": {
+      "english": "Expand"
+    },
+    "C/Ya/wv/xK": {
+      "english": "Move to right"
+    },
+    "dl/xXn5TbS": {
+      "english": "Tile"
+    },
+    "FHVOj3MXmN": {
+      "english": "Move to"
+    },
+    "FXJsqTYg1t": {
+      "english": "Bottom"
+    },
+    "HGKQHGhECW": {
+      "english": "Move to bottom"
+    },
+    "hT2GDZlzgA": {
+      "english": "Right"
+    },
+    "iMy+orwnAZ": {
+      "english": "Move to top"
+    },
+    "J2h5s7px8y": {
+      "english": "Move this tab to"
+    },
+    "mhF4aY00zP": {
+      "english": "Left"
+    },
+    "NB2xtbLChO": {
+      "english": "Top"
+    },
+    "nmtRcoR09X": {
+      "english": "Fill"
+    },
+    "O4xBhB+MC/": {
+      "english": "Fill and arrange"
+    },
+    "PNpBuzpUOv": {
+      "english": "Switch to this tab first."
+    },
+    "qaMKmJe0qk": {
+      "english": "{count, plural, one {Move # tab to} other {Move # tabs to}}"
+    },
+    "RQ4EKT8loQ": {
+      "english": "Layout"
+    },
+    "TuSL+ZooiG": {
+      "english": "Minimize"
+    },
+    "tZKOdRnw+k": {
+      "english": "{count, plural, one {Open # tab in new window} other {Open # tabs in new window}}"
+    },
+    "/bfzrIxiJT": {
+      "english": "Tablet"
+    },
+    "3avq+Jy5NP": {
+      "english": "{width} × {height}",
+      "retainReason": "仅含变量及界面分隔符。"
+    },
+    "8oP1x1o+cF": {
+      "english": "Responsive"
+    },
+    "GuImVZvHP0": {
+      "english": "{width}:{height}",
+      "retainReason": "仅含变量及界面分隔符。"
+    },
+    "hEx3popZX8": {
+      "english": "Mobile"
+    },
+    "NxfsCLc2Pl": {
+      "english": "Set by Claude"
+    },
+    "Sjo1P44FYy": {
+      "english": "Custom"
+    },
+    "/c0GeY5Wgm": {
+      "english": "Commits"
+    },
+    "0ungAlwxa5": {
+      "english": "Next unresolved comment"
+    },
+    "1gQ2+DUAwh": {
+      "english": "No commits match"
+    },
+    "1nVKBb0w+3": {
+      "english": "Find in changes"
+    },
+    "38jNbToDOm": {
+      "english": "Claude’s edits only"
+    },
+    "4ZFwQlSIGm": {
+      "english": "{count, plural, one {# older commit not shown} other {# older commits not shown}}"
+    },
+    "79vSlY+Oci": {
+      "english": "{count} open"
+    },
+    "7FvDSgeZsL": {
+      "english": "All changes"
+    },
+    "7m5V0ss6Wb": {
+      "english": "Checks"
+    },
+    "8ChEUc76Ev": {
+      "english": "No branches match"
+    },
+    "9H+KDLF6Oj": {
+      "english": "Review"
+    },
+    "AcHuM9sa1X": {
+      "english": "Group files by folder"
+    },
+    "ak1mp5g5M9": {
+      "english": "Highlight changed words"
+    },
+    "aKBPgmbkFk": {
+      "english": "Go to file"
+    },
+    "at8dPHQtnT": {
+      "english": "Claude uses Git, a free tool, to list what changed in this folder. Changes show here once it’s installed."
+    },
+    "c7SBOnQO3F": {
+      "english": "Search commits"
+    },
+    "CaR4Ym/Z9A": {
+      "english": "{count, plural, one {# more file} other {# more files}}. Keep typing to narrow."
+    },
+    "cR5wHUt0Vs": {
+      "english": "No results in loaded files. Expand a file to load it."
+    },
+    "d+40en4jX7": {
+      "english": "May miss changes"
+    },
+    "DbN79DWvpd": {
+      "english": "Left"
+    },
+    "dlrY8J5uqQ": {
+      "english": "File list position"
+    },
+    "dOeelv0Bvx": {
+      "english": "Auto-merge is on"
+    },
+    "DOH3kEl9yi": {
+      "english": "{step} {keys}",
+      "retainReason": "仅含变量及界面分隔符。"
+    },
+    "ees3cyWMuK": {
+      "english": "Find in changes"
+    },
+    "eqMQnDK9Pf": {
+      "english": "Separate test, build, and generated"
+    },
+    "Er16y2WALi": {
+      "english": "(no message)"
+    },
+    "eXt0hSWazm": {
+      "english": "Compare against"
+    },
+    "fp0/xk2VAL": {
+      "english": "Comments"
+    },
+    "fTNH3NC61/": {
+      "english": "vs {base}"
+    },
+    "giiTLX9VYE": {
+      "english": "Hide whitespace changes"
+    },
+    "hLvJaSoyCY": {
+      "english": "working tree"
+    },
+    "IMwJA2kyrD": {
+      "english": "Incomplete list"
+    },
+    "IV/+/51PZA": {
+      "english": "No matching files"
+    },
+    "JpPkl7awhR": {
+      "english": "Search changed files"
+    },
+    "K3+RRCskiL": {
+      "english": "Partly pushed"
+    },
+    "LbikBiYCm3": {
+      "english": "Search branches"
+    },
+    "lcO4fKdJ6Y": {
+      "english": "Merge"
+    },
+    "LUK0jeKCLl": {
+      "english": "Install Git to see changes"
+    },
+    "lzbngN8i0l": {
+      "english": "File tree position"
+    },
+    "MMbJWeRFbe": {
+      "english": "This diff is too large to expand at once. Select a file to expand it."
+    },
+    "Mt24Y90d08": {
+      "english": "to"
+    },
+    "mwMaTS5Dph": {
+      "english": "Couldn’t list the changes in this session’s folder, so some may be missing."
+    },
+    "nGoCSIf4pM": {
+      "english": "Waiting for review"
+    },
+    "nh9hbmLa0k": {
+      "english": "Unresolved comments"
+    },
+    "nYHYjKS6AB": {
+      "english": "Large diff"
+    },
+    "o2C/qgBGO9": {
+      "english": "{hasAuthor, select, true {@{author}} other {}}{hasBoth, select, true {: } other {}}{text}"
+    },
+    "p+qAHjCHid": {
+      "english": "More settings"
+    },
+    "Q7gynlhHJW": {
+      "english": "Find in changes…"
+    },
+    "qeaOXTw/kp": {
+      "english": "Couldn’t load branches"
+    },
+    "rWWtFg+3tv": {
+      "english": "Pushed commits only"
+    },
+    "S8O1UaCzaD": {
+      "english": "Previous unresolved comment"
+    },
+    "TeiKUMX9kI": {
+      "english": "Couldn’t compare this branch’s commits with its base, so only uncommitted changes are shown."
+    },
+    "tiPftD/A5E": {
+      "english": "No results. Some files could not be searched in full."
+    },
+    "tvA0c2N/+s": {
+      "english": "Diff scope: {label}"
+    },
+    "U9gXDvVMIZ": {
+      "english": "Expand all files"
+    },
+    "UfWUHzL0CF": {
+      "english": "Right"
+    },
+    "UxeJFEcsLC": {
+      "english": "Repository"
+    },
+    "vaTHRunPcw": {
+      "english": "{previousPath} → {path}",
+      "retainReason": "仅含变量及界面分隔符。"
+    },
+    "vT3FbHVAZL": {
+      "english": "{total, plural, one {# <words>unresolved</words><sr> comment</sr>} other {# <words>unresolved</words><sr> comments</sr>}}"
+    },
+    "vuTg/99D1y": {
+      "english": "Show files"
+    },
+    "wVl7+yA9C3": {
+      "english": "Download Git"
+    },
+    "wYbSRdvqDF": {
+      "english": "Conflicts with {base}"
+    },
+    "xQTqrKAg/Z": {
+      "english": "{count, plural, one {No match in the newest commit} other {No match in the newest # commits}}"
+    },
+    "yKiRiVmLd5": {
+      "english": "Automatic"
+    },
+    "YvyrnMlaS+": {
+      "english": "Behind {base}"
+    },
+    "YXyR/Lj486": {
+      "english": "Loading branches…"
+    },
+    "z5aOk29Wxb": {
+      "english": "Ready to merge"
+    },
+    "zrkUoCCCs4": {
+      "english": "Collapse all files"
+    },
+    "ZU8NF+Epvo": {
+      "english": "Hide files"
+    },
+    "//2jjFtpT+": {
+      "english": "Not running"
+    },
+    "/jkMgZaQEi": {
+      "english": "Dev server failed to start"
+    },
+    "/My9/HRRN1": {
+      "english": "Couldn’t start {name}"
+    },
+    "+ETMhyUfu9": {
+      "english": "Export…"
+    },
+    "+F8tiKrg+s": {
+      "english": "Annotate"
+    },
+    "+IZaBHZHsL": {
+      "english": "This will delete all saved cookies, local storage, and other session data for Launch servers in all workspaces."
+    },
+    "03Mg3GL80C": {
+      "english": "Page URL"
+    },
+    "078WAre0KU": {
+      "english": "See all"
+    },
+    "0pb2CmTvre": {
+      "english": "Couldn’t save the auto-verify setting, so it wasn’t changed."
+    },
+    "1ipj6D8DE2": {
+      "english": "Sends Claude a screenshot plus the element’s HTML, styles, selector and any React component details."
+    },
+    "20mZGxPe9J": {
+      "english": "Run {serverName}"
+    },
+    "2C7GSQtNJE": {
+      "english": "press right arrow to stop"
+    },
+    "2iXTdAmI/f": {
+      "english": "Can’t open files here"
+    },
+    "2jcuCs1woB": {
+      "english": "Session data such as cookies and local storage will be saved across server restarts. This can be useful for staying logged in during development."
+    },
+    "35j2Q7fMHM": {
+      "english": "Servers & settings"
+    },
+    "3Igw+aeHSW": {
+      "english": "Stay signed in"
+    },
+    "3ThupG/Ek/": {
+      "english": "Couldn’t read a dev server from this project. Ask Claude in Code instead."
+    },
+    "3V0sbe74sz": {
+      "english": "This computer doesn’t trust the certificate for {host}."
+    },
+    "3xoj/3BvFM": {
+      "english": "Dev server logs"
+    },
+    "4f1mcniYtt": {
+      "english": "Dismiss until the app restarts"
+    },
+    "52IllAINX3": {
+      "english": "Edit configuration in {editorName}"
+    },
+    "5cvT+sSSOF": {
+      "english": "Keep cookies?"
+    },
+    "5k2Fl6VKei": {
+      "english": "Port {port} is already in use by a dev server in another session. Stop that server, then try again."
+    },
+    "65HrbSXt9Z": {
+      "english": "Clear browsing data"
+    },
+    "6Csiq5KJyQ": {
+      "english": "Run"
+    },
+    "6vlCIk3+5J": {
+      "english": "press left arrow to run"
+    },
+    "8i6rbwuPhl": {
+      "english": "Preview your app instead?"
+    },
+    "A9O6CCn2kV": {
+      "english": "Select an element or annotate"
+    },
+    "AAY75XgsCH": {
+      "english": "Port is out of range"
+    },
+    "ADDrJWzNHT": {
+      "english": "Dev server found. Each Run button saves its command to this project’s {path} and starts it on this computer."
+    },
+    "ADY0ydM/Fq": {
+      "english": "Manage allowed sites…"
+    },
+    "aEWZahIsAa": {
+      "english": "Couldn’t authenticate Claude Code. Sign out and back in, then try again."
+    },
+    "afFVjgiVL6": {
+      "english": "Certificate not trusted"
+    },
+    "avLujkblWM": {
+      "english": "Couldn’t finish keeping you signed in. Check Keep cookies and your imported cookies in Browser settings."
+    },
+    "Awup86Qe5L": {
+      "english": "press right arrow to run"
+    },
+    "aXgkkyUroK": {
+      "english": "Address bar"
+    },
+    "BKlGk+dimR": {
+      "english": "Exit selection mode"
+    },
+    "CGvHoRKGhn": {
+      "english": "Check that {path} exists in this project and is a regular file, not a link, then try again."
+    },
+    "Ci50zYLBP8": {
+      "english": "Waiting for output…"
+    },
+    "CiGjsdsUvp": {
+      "english": "Claude will no longer automatically verify code changes using the preview. You can still ask Claude to verify manually. This setting is saved in .claude/launch.json for this project."
+    },
+    "cnkI/iCT3Q": {
+      "english": "Clear session data"
+    },
+    "CVL1+tDm9Z": {
+      "english": "Setting up preview"
+    },
+    "d5/qseFYjE": {
+      "english": "This project is too large for Claude to scan quickly. Ask Claude in Code instead."
+    },
+    "D9BhHK/Te3": {
+      "english": "Detection failed. Try again."
+    },
+    "Dh+usMpc6F": {
+      "english": "Claude looked and found no dev server in this project."
+    },
+    "Dk9IIbODQ0": {
+      "english": "The file is too large to preview."
+    },
+    "dp5JfzWZA7": {
+      "english": "Close dev server logs"
+    },
+    "dyp4qWSjux": {
+      "english": "Set link destination…"
+    },
+    "ed/QPillBw": {
+      "english": "Clear session data?"
+    },
+    "eLPgzmZh9e": {
+      "english": "Scripts don’t run here, and content from other files or the web doesn’t load."
+    },
+    "ERLfazAzUO": {
+      "english": "This scan didn’t run because your Claude Code settings or Environment variables may use another provider. Ask Claude to set up the preview instead."
+    },
+    "eTcvIehHIy": {
+      "english": "A server with this name already exists in .claude/launch.json."
+    },
+    "euc5XzHc5m": {
+      "english": "Update Claude to open websites here. Until then, links in replies open in your browser."
+    },
+    "F9wnR0ixKd": {
+      "english": "This session’s files are on another computer. To see an HTML file, select its link in the chat."
+    },
+    "fAq56A8jdl": {
+      "english": "This file is outside this session’s folders, so it can’t be previewed here. Open it from a session that includes its folder."
+    },
+    "fBg+7V6ZhY": {
+      "english": "Navigation"
+    },
+    "FJ1JU1jJ7X": {
+      "english": "Load web content"
+    },
+    "Fpzokz4hB3": {
+      "english": "Copy error log"
+    },
+    "FqJA/W0wvF": {
+      "english": "The file is too large to preview. The limit is about {limit} MB."
+    },
+    "Fy56+2iwkg": {
+      "english": "Parts may be missing here. A browser loads web content, but still not other files."
+    },
+    "FYxiIs/mgf": {
+      "english": "The file couldn’t be read from the remote session. Check that the session is connected, then open it again."
+    },
+    "G0zyQpgMjQ": {
+      "english": "Wait for Claude to finish, then try again."
+    },
+    "GEkIFmfyhe": {
+      "english": "Show start page"
+    },
+    "gVx2m/lM6W": {
+      "english": "This session’s files are on {host}. To see an HTML file, select its link in the chat."
+    },
+    "hf8FHzzS5R": {
+      "english": "Content from other files or the web doesn’t load here."
+    },
+    "HHoXm9e8hi": {
+      "english": "Stay signed in after you quit?"
+    },
+    "Ho2E7akKs9": {
+      "english": "Page URL: {url}"
+    },
+    "hqd0ZhLNq3": {
+      "english": "The remote session took too long to send this file. Check that the session is connected, then open the file again."
+    },
+    "Hs6MY+EQSF": {
+      "english": "Scripts don’t run here, and content from other files or the web doesn’t load. In a browser, scripts run on your computer."
+    },
+    "hsMIM1Lgqp": {
+      "english": "Restart {serverName}"
+    },
+    "I+GzPyAzeq": {
+      "english": "Open the file again to view it."
+    },
+    "iD8OPfwR7g": {
+      "english": "Stop {serverName}"
+    },
+    "im3a+WHyiY": {
+      "english": "Showing the page from before the app closed."
+    },
+    "Imx87bFvln": {
+      "english": "Preview server stopped"
+    },
+    "iojWyMM0eV": {
+      "english": "Enable auto verify"
+    },
+    "Iq9CkhX4hQ": {
+      "english": "The file may have been deleted or moved."
+    },
+    "Ir3ecuB906": {
+      "english": "Port {port} is already in use by another program. You can stop it, or change the port in {file} and your start script, if it sets one."
+    },
+    "iU/FXRryGJ": {
+      "english": "Detect dev server"
+    },
+    "j/cnWEhAUx": {
+      "english": "Import cookies…"
+    },
+    "J0uP4w0r2V": {
+      "english": "press left arrow to stop"
+    },
+    "jauf5TFOhS": {
+      "english": "{name} · {host}",
+      "retainReason": "仅含变量及界面分隔符。"
+    },
+    "jJOscyqP/X": {
+      "english": "No dev server configured"
+    },
+    "JqK6vDMUBU": {
+      "english": "{px} pixels"
+    },
+    "jwA6X00/4j": {
+      "english": "Dev servers"
+    },
+    "JwfwCqUh/e": {
+      "english": "Open HTML file…"
+    },
+    "k6ZZcMDrxs": {
+      "english": "Each session keeps its own cookies"
+    },
+    "kK2PJT8m/h": {
+      "english": "Resize dev server logs"
+    },
+    "kpbRGDYwe+": {
+      "english": "{count, plural, one {# tab} other {# tabs}}"
+    },
+    "kQXVQA2qCC": {
+      "english": "This file has too much markup to preview here."
+    },
+    "KsA5dxbgQZ": {
+      "english": "Ask Claude"
+    },
+    "KsZyOgEPNL": {
+      "english": "Keeping you signed in…"
+    },
+    "kTuOn9K4Mk": {
+      "english": "Styles, scripts, and images from other files don’t load in this preview. A dev server can load them."
+    },
+    "KumhrXhE/V": {
+      "english": "Select element"
+    },
+    "KUOolh3XOW": {
+      "english": "port {port}"
+    },
+    "L/5BVdXEId": {
+      "english": "Cowork and all Code sessions share cookies"
+    },
+    "lBB1bFkvlT": {
+      "english": "Continue to {host}"
+    },
+    "lcjYzknAly": {
+      "english": "Couldn’t save this configuration. Try again."
+    },
+    "lFMOYwgtUG": {
+      "english": "Preview ended"
+    },
+    "lGkC9QXykw": {
+      "english": "Start a dev server to see your app here."
+    },
+    "lhgVxsFBsr": {
+      "english": "Save screenshot"
+    },
+    "lJmR+TCmIv": {
+      "english": "Claude Code can’t start through your organization’s launcher"
+    },
+    "MHl4RB/0yg": {
+      "english": "Enter a URL"
+    },
+    "MNykvrWNZn": {
+      "english": "Open a page first."
+    },
+    "mT+8jn6Hpz": {
+      "english": "Couldn’t load this preview"
+    },
+    "mvUB6P2XUQ": {
+      "english": "The link’s path doesn’t lead to a file. Ask Claude for the correct path."
+    },
+    "N9HPr7Wt7c": {
+      "english": "Runner isn’t a recognized package manager"
+    },
+    "NC8HIzZVSm": {
+      "english": "Page tools"
+    },
+    "nSRxtmI8pK": {
+      "english": "Go forward"
+    },
+    "Nwce1cBE73": {
+      "english": "The browser on this page shows websites. To preview this file, open it from a session in its folder."
+    },
+    "nYg8Z+tzkV": {
+      "english": "Update Claude with your package manager to open websites here. Until then, links in replies open in your browser."
+    },
+    "O/PquiXXR2": {
+      "english": "Couldn’t stop the preview server."
+    },
+    "ObIsrYl/hv": {
+      "english": "Use cookies you already imported"
+    },
+    "OeLR8n4Oc4": {
+      "english": "Type a URL"
+    },
+    "OJk8H8Ldd3": {
+      "english": "Back to browser"
+    },
+    "oPPy7Ox1rv": {
+      "english": "The dev server stopped. Restart it, or close the browser pane."
+    },
+    "orvpWhO3rI": {
+      "english": "Go back"
+    },
+    "oV1pS7VmeK": {
+      "english": "Viewport"
+    },
+    "OwkGPC5Kgg": {
+      "english": "Dev server wasn’t started"
+    },
+    "pbLgbqLVvm": {
+      "english": "Cookies are cleared when the app quits"
+    },
+    "PD6d2G61SM": {
+      "english": "Couldn’t show the page"
+    },
+    "peAO9i33I+": {
+      "english": "Back to browsing"
+    },
+    "PhONN0d1Ge": {
+      "english": "The remote session took too long to send this file. You can download it, or open it again."
+    },
+    "pjb6pdzfA3": {
+      "english": "The last page this preview showed before the app closed"
+    },
+    "PWNKw3lqV8": {
+      "english": "Browser tabs"
+    },
+    "q/vqwXZJKE": {
+      "english": "Claude didn’t finish scanning this project. Try again."
+    },
+    "QDKj3LFiKc": {
+      "english": "Disable auto verify"
+    },
+    "qEl7P1fVs9": {
+      "english": "Local files open in a session"
+    },
+    "QmxR54mqCC": {
+      "english": "Command contains shell operators"
+    },
+    "Rg6EpF7f1I": {
+      "english": "Claude can then use your <b>{site}</b> sign-in and other saved sign-ins in all sessions and chats. Open tabs close, and you’re signed out of other sites here."
+    },
+    "RNnw8cecQa": {
+      "english": "Opened in browser pane"
+    },
+    "roBxIMbzB+": {
+      "english": "Edit this list in .claude/launch.json."
+    },
+    "rPqAvQFzWu": {
+      "english": "Close and reopen the browser pane to start it again."
+    },
+    "RQj8V4J4o4": {
+      "english": "Claude opened this page without web access, so links and some parts may not work."
+    },
+    "rTAQSpY/q9": {
+      "english": "Starting server"
+    },
+    "RU++ORcNys": {
+      "english": "Auto-verify changes"
+    },
+    "Rw7iI7vYlr": {
+      "english": "Disable"
+    },
+    "sN+/vQ7hsK": {
+      "english": "Browser tools are turned off"
+    },
+    "spY9jBzuZ0": {
+      "english": "Couldn’t start {name}."
+    },
+    "sR6ZWqEFby": {
+      "english": "Turn on browser tools"
+    },
+    "SyLxv/L2hM": {
+      "english": "Reading your project files. This can take a moment."
+    },
+    "T/wl7fsLyT": {
+      "english": "Claude is still starting up. Try again in a moment."
+    },
+    "uDCaL+QwJL": {
+      "english": "Couldn’t clear browsing data."
+    },
+    "Uhrxi7KQYB": {
+      "english": "After editing code, Claude will automatically start the preview server, verify changes, and share proof before completing its response. This setting is saved in .claude/launch.json for this project."
+    },
+    "uV3BfEC8hz": {
+      "english": "Couldn’t start {name}. Check that .claude/launch.json has a usable entry for it."
+    },
+    "uYVLuJlrgt": {
+      "english": "Dev server detection isn’t available: your organization has turned off Code sessions on this device."
+    },
+    "v/N4TlfEs/": {
+      "english": "This only works for websites."
+    },
+    "vItj+Gh0dO": {
+      "english": "It needs your approval to start."
+    },
+    "vLJz4x30WH": {
+      "english": "You’re in secure browsing mode. Update Claude Desktop to restore full performance and compatibility."
+    },
+    "VONdmbNHM0": {
+      "english": "Browsing data cleared"
+    },
+    "W65z/xUr7p": {
+      "english": "No answer on {address}"
+    },
+    "WDCnAlgy2l": {
+      "english": "Claude cannot assist with the content on this page."
+    },
+    "WeOtwRy2lC": {
+      "english": "Detection was cancelled."
+    },
+    "WFIojL8n+x": {
+      "english": "Stop all servers"
+    },
+    "WqLEIFNVU0": {
+      "english": "Show annotation tools"
+    },
+    "wRmAjNiUV9": {
+      "english": "The link’s path may be wrong, or the file couldn’t be read. Ask Claude for the correct path, or check that the session is connected."
+    },
+    "XcGW5PKcY1": {
+      "english": "Clear data"
+    },
+    "xdEFY3z9W4": {
+      "english": "The preview can’t start it in this session."
+    },
+    "XIm+Hcd5Vj": {
+      "english": "They let Claude start your dev server and open pages here. Once they’re on, Claude can use them in new sessions on your computer."
+    },
+    "XKspblR2wW": {
+      "english": "Couldn’t save this configuration because {path} can’t be edited here. It needs to be a regular file inside this project, not a link, and not too large. Fix it, then select Run again."
+    },
+    "XLPW5XlUPd": {
+      "english": "Staying signed in to {site}"
+    },
+    "XUVeq8ciG0": {
+      "english": "Open a server to preview your app, or enter a URL."
+    },
+    "y5t6bIRA3y": {
+      "english": "Hide dev server logs"
+    },
+    "y8vuBaLE8k": {
+      "english": "Loading page"
+    },
+    "YtDrN4SEK+": {
+      "english": "Forward"
+    },
+    "Z/xxkYmCMd": {
+      "english": "Claude needs macOS {version} or later to open websites here. On this Mac, links in replies open in your browser."
+    },
+    "zlaf6xV0s0": {
+      "english": "Run a server to preview your app, or enter a URL."
+    },
+    "zora1tCQsv": {
+      "english": "Show dev server logs"
+    },
+    "zQmYXzHLCj": {
+      "english": "Press F6 or Ctrl+F6 to move out of the page."
+    },
+    "Zwx2ICBkaI": {
+      "english": "Preview your app"
+    },
+    "zYntP+ByIa": {
+      "english": "Preview HTML"
+    },
+    "5LIyxTSh0P": {
+      "english": "This deletes the cookies, sign-ins, and site data saved for this session’s browser. You’ll need to sign in to sites again."
+    },
+    "jp9NW95hOO": {
+      "english": "This deletes the cookies, sign-ins, and site data the browser saves for every Code session and Cowork. You’ll need to sign in to sites again."
+    },
+    "kADYN+9Tu7": {
+      "english": "Couldn’t copy the URL. Try again."
+    },
+    "NJWsttItt/": {
+      "english": "Clear browsing data?"
+    },
+    "QaPCg4iuU0": {
+      "english": "Page couldn’t be saved. Try again."
+    }
+  }
+}

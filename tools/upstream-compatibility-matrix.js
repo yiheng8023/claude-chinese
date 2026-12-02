@@ -193,7 +193,8 @@ function runCompatibilityMatrix(options = {}) {
       const fuzz2Passed = patchedLong2.includes('__ZH_DOCS__') && patchedLong2.includes('_fnArrow=(_arg1,_arg2)=>');
       const fuzz3Passed = patchedLong3.includes('__ZH_DOCS__') && patchedLong3.includes('function _fnAssign(_p1,_p2)');
       const effortFuzzPassed = patchedEffort.includes('"low":"低"');
-      const langPickerFuzzPassed = patchedLangPicker.includes('"zh-CN":{name:"Chinese (Simplified)",localName:"\\u4E2D\\u6587\\uFF08\\u7B80\\u4F53\\uFF09"}');
+      const langPickerFuzzPassed = patchedLangPicker.includes('"zh-CN":{name:"Chinese (China)",localName:"中文（中国）"}') &&
+        patchedLangPicker.includes('"zh-Hans":{name:"Chinese (Simplified)"');
       const builtinSkillsFuzzPassed = patchedBuiltinSkills.includes('"consolidate-memory"') && patchedBuiltinSkills.includes('_sm[_item7.name]') && patchedBuiltinSkills.includes('[_s8.name]') && patchedBuiltinSkills.includes('_k3.creator_type==="anthropic"') && patchedBuiltinSkills.includes('[_k3.name]');
 
       console.log(`  ${fuzz1Passed ? '✅' : '❌'} 长文档声明式变异抗混淆拓扑命中: ${fuzz1Passed ? 'PASS' : 'FAIL'}`);

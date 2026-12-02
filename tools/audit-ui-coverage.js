@@ -9,7 +9,8 @@ const snapshots = [
   require('../test/fixtures/desktop-ui-5.11492.json'),
   require('../test/fixtures/desktop-ui-6.6395.json'),
   require('../test/fixtures/desktop-ui-6.28899.json'),
-  require('../test/fixtures/desktop-ui-6.28899.6.json')
+  require('../test/fixtures/desktop-ui-6.28899.6.json'),
+  require('../test/fixtures/desktop-ui-18.19841.1.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const messages = {};

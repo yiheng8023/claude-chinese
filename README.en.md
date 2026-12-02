@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The verified Windows client version is **6.28899.6**.
+A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The supported Windows client version is **18.19841.1**.
 
 > **Windows 10 / 11 (x64)** users can [download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect) and follow the [Windows quick start](#windows) to install the localization.
 
@@ -26,7 +26,7 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The
 - **Native i18n overlays**: generate Chinese catalogs incrementally while keeping official English catalogs as fallback.
 - **Reviewed terminology**: distinguish Diff from Change and Branch from Fork; preserve configuration keys, model IDs and protocol names where appropriate.
 - **Four catalog layers**: Shell, Ion, dynamic model descriptions and foldable help. Historical translations and terminology are kept for compatibility.
-- **Expanded help checks** cover 156 references and 152 distinct bodies. Tests check translations, code and links, and the audit validates original source fingerprints.
+- **Expanded help checks** cover 203 references and 198 distinct help texts in the current Windows build, preserving keys, code, and links.
 - **Resilient locale registration**: recognize the main-process locale-map structure without depending on minified symbol names; fail explicitly if registration cannot be verified.
 - **Recoverable installation**: stage and verify both ASARs and the executable, then stage complete files beside each target before replacement; persist recovery records before the first write, verify full hashes after rollback, and retain matching original backups.
 - **Update detection**: verify file SHA-256, toolkit version and dictionary digest. Prefer a coherent new official installation over stale backups; reject mixed versions and unknown modifications.
@@ -39,7 +39,7 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The
 
 This project localizes the client UI through four layers: native Shell menus, Ion/Web UI, dynamic model descriptions and foldable long documents. Third-party inference settings are in scope for translation; routing, credential management and account features remain with the client and existing tools such as CC Switch.
 
-This release supports the official Windows **6.28899.6** Squirrel client and the ASAR layout in Anthropic's Linux x64 `.deb` packages. Existing loose-resource layouts on macOS/Linux remain supported.
+This release supports the official Windows **18.19841.1** Squirrel client and the ASAR layout in Anthropic's Linux x64 `.deb` packages. Existing loose-resource layouts on macOS/Linux remain supported.
 
 ---
 
@@ -61,11 +61,11 @@ This release supports the official Windows **6.28899.6** Squirrel client and the
 
 Patching changes ASAR files and integrity records in the Windows executable, **invalidating the original publisher signature**. Security software or device policy may reject the operation. Electron Fuse 4 stays enabled; the toolkit does not disable protection or create a second client. Tests cover incomplete staging, replacement denial, rollback and process termination after a single file replacement. Multi-file commits are not atomic; an unfinished transaction blocks later writes and retains recovery records. Power loss, termination inside a replacement system call and concurrent external writers are outside the verified automatic rollback guarantee. Retain original backups.
 
-After installing the localization, select Chinese (Simplified) in the target client's language picker.
+After installing the localization, select Chinese (China) in the target client's language picker.
 
 The install scripts run `npm ci --ignore-scripts` when dependencies are missing. Before using the CLI directly for the first time, run `npm ci`, then apply the localization with `node cli.js install` or `npm run patch`.
 
-On a Windows test machine, the Win32 client was updated from 6.28899.2 to 6.28899.6. We reapplied the localization with `install.bat` and cold-started the current build with the existing Squirrel shortcut.
+On a Windows test machine, the official updater moved the Win32 client from 6.28899.6 to 18.19841.1. The existing Squirrel shortcut started the new build, including after reapplying the localization.
 
 We also launched a Cowork task from the unified Claude entry on Windows x64 Win32 6.6395.0 with third-party inference configured through CC Switch. The client logged successful task completion, and we verified the generated CSV row by row. This result covers the tested setup and file-generation task.
 
@@ -73,7 +73,9 @@ The 6.28899.2 update adds 214 native shell strings, 181 interface strings, and 5
 
 The 6.28899.6 update adds 13 translations for new messages, the SSH session picker, and accessibility labels. It rebinds 59 context-specific translations to the current modules. The 180 reviewed configuration help texts are unchanged from 6.28899.2 and use the existing translations. [Desktop changelog](https://claude.com/docs/cowork/changelog#v6-28899-6) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v6-28899-6)
 
-`npm run audit:ui` checks the 70 reviewed modules and 4,685 UI messages against their original source fingerprints. Account, model and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
+The 18.19841.1 update adds 57 native Shell strings, 683 interface strings, and 75 expanded help translations for third-party inference. It updates the module scopes for 59 context-specific translations. The build bundles Claude Code 2.1.334. Self-managed SSH hosts also need this version. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-19841-1) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-19841-1)
+
+`npm run audit:ui` checks the original source fingerprints for 55 reviewed modules and 2,379 UI messages in 18.19841.1. Account, model and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
 
 Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and notices for the same feature now use the same Chinese term, 定时任务. The translation preserves distinctions between local and cloud tasks and between trigger types. [Claude Code scheduled tasks](https://code.claude.com/docs/en/routines)
 
@@ -83,7 +85,7 @@ Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and
 
 #### Windows
 
-1. Download and install the official Win32 edition linked above. The installer may be an earlier build. Open Claude and check for updates from Help. After the update and restart, check the version in About. We verified **6.28899.6**.
+1. Download and install the official Win32 edition linked above. The installer may be an earlier build. Open Claude and check for updates from Help. After the update and restart, check the version in About. This update targets **18.19841.1**.
 2. Save your work and exit Claude completely, then run this project's `install.bat`. If MSIX is also installed, use `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"` to select Win32. To restore English, run `uninstall.bat` with the same `--path` if you specified one.
 3. Open Claude from the Start menu or a shortcut. Optionally run `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` to create a shortcut pointing to the official Squirrel launcher. Run the localization installer again after Claude updates.
 
@@ -100,7 +102,7 @@ bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
 
 On Linux, the resource directory in an extracted official `.deb` is usually `<extraction directory>/usr/lib/claude-desktop/resources`. Keep the `claude-desktop` executable alongside `resources` and make sure the target directory is writable. Quit the target client before running the install or restore script. For everyday use, launch `claude-desktop` from the parent of `resources`. The patch backs up and modifies `app.asar` and `ion-dist.asar`. The Linux executable stays intact. Run `node cli.js status --path "/path/to/Claude Desktop/resources"` to check the selected path and patch status.
 
-On Ubuntu (WSL 2), the official x64 `.deb` packages **5.11492.5** and **6.28899.6** passed patch installation, native window startup, and byte-for-byte restoration. The main window stayed blank in this environment, so Chinese UI rendering remains unverified.
+On Ubuntu (WSL 2), the official x64 `.deb` packages **5.11492.5** and **6.28899.6** passed patch installation, native window startup, and byte-for-byte restoration. On Bazzite 45 (KDE Plasma Wayland), **6.28899.6** also displayed Chinese in third-party gateway mode and returned to the original English UI after restoration. [Bazzite test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)
 
 ---
 

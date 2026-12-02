@@ -19,4 +19,16 @@ for (const name of ['fwt', 'DTt', '$newMap_42']) {
 const unrelated = 'const settings={en:"en-US",secret:"not a locale map"};';
 assert.equal(patchShellLocale(unrelated).content, unrelated);
 assert.equal(patchShellLocale(unrelated).mapCount, 0);
+const { JS_LITERAL_PATCHES } = require('../core/patcher');
+const picker = JS_LITERAL_PATCHES.find(patch => patch.id === 'language-picker-zh-cn-display');
+const original = `var languages={${picker.restoreEn}};`;
+const older = `var languages={"zh-CN":{name:"Chinese (Simplified)",localName:"\\u4E2D\\u6587\\uFF08\\u7B80\\u4F53\\uFF09"},${picker.restoreEn}};`;
+const updated = original.replace(picker.enPattern, picker.zhSnippet);
+assert.equal(older.replace(picker.enPattern, picker.zhSnippet), updated);
+assert.equal(updated.replace(picker.enPattern, picker.zhSnippet), updated);
+assert.equal(updated.replace(picker.zhPattern, picker.restoreEn), original);
+assert.equal(older.replace(picker.zhPattern, picker.restoreEn), original);
+const labels = vm.runInNewContext(updated + 'languages["zh-CN"]');
+assert.equal(labels.name, 'Chinese (China)');
+assert.equal(labels.localName, '中文（中国）');
 console.log('PASS: shell locale selection survives symbol renaming and preserves English fallback');
