@@ -16,7 +16,7 @@
 </p>
 
 
-用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。Windows 适配版本为 **18.19841.1**。
+用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。Windows 适配版本为 **18.35363.0**。
 
 > **Windows 10 / 11（x64）** 请从 [Anthropic 下载 Claude Desktop Win32（Squirrel）版](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect)，然后按 [Windows 快速开始](#windows) 安装汉化。
 
@@ -40,7 +40,7 @@
 
 本项目专注客户端界面汉化。四层资源分别是 Shell 原生菜单、Ion/Web UI、动态模型说明与折叠长文档。第三方推理配置页面属于汉化范围；模型路由、凭据管理和账号功能继续由客户端及 CC Switch 等原有工具负责。
 
-本轮适配官网 Squirrel 版 Windows **18.19841.1** 和官方 Linux x64 `.deb` 的 ASAR 布局。macOS/Linux 继续支持既有散装资源布局。
+本轮适配官网 Squirrel 版 Windows **18.35363.0**。Linux 支持官方 x64 `.deb` 的 ASAR 布局，macOS/Linux 继续支持既有散装资源布局。
 
 ---
 
@@ -66,7 +66,7 @@
 
 安装脚本会在缺少依赖时执行 `npm ci --ignore-scripts`。首次直接使用 CLI 前，请运行 `npm ci`，然后用 `node cli.js install` 或 `npm run patch` 安装汉化。
 
-实机的 Win32 客户端通过官方更新从 6.28899.6 升至 18.19841.1。既有 Squirrel 快捷方式可启动新版，重新应用汉化后也可通过同一入口启动。
+实机使用 Anthropic 的 Win32 更新包升至 18.35363.0 后，重新应用汉化，并通过既有 Squirrel 快捷方式冷启动至中文主界面。
 
 另在 Windows x64 的 Win32 6.6395.0 上，使用 CC Switch 配置的第三方推理，通过统一 Claude 入口启动 Cowork 任务。客户端记录了任务成功结束，生成的 CSV 文件也通过逐行校验。这个结果适用于上述测试环境和文件生成任务。
 
@@ -76,7 +76,9 @@
 
 18.19841.1 补齐 57 条原生外壳文案和 683 条界面文案，为 59 处限定文案补丁适配新版模块，并补译 75 篇第三方推理展开说明。本版随附 Claude Code 2.1.334。自行管理 Claude Code 的 SSH 主机需同步该版本。[桌面端更新日志](https://claude.com/docs/cowork/changelog#v18-19841-1) · [配置更新日志](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-19841-1)
 
-`npm run audit:ui` 核查 18.19841.1 中已审阅的 62 个模块、2,748 条界面消息及原始源码指纹。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
+18.35363.0 补齐 89 条原生外壳文案和 728 条界面文案，并补译 18 篇新版折叠说明。界面补译覆盖搜索、浏览器设置、快捷键和第三方推理，也涵盖定时任务跳过与暂停、网关拒绝请求、权限切换超时和 SSH/WSL 连接失败等状态。新版随附 Claude Code 2.1.335。[桌面端更新日志](https://claude.com/docs/cowork/changelog#v18-35363-0) · [配置更新日志](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-35363-0)
+
+`npm run audit:ui` 核查 18.35363.0 中已审阅的 88 个模块、3,551 条界面消息及原始源码指纹。匹配已核对 Win32 原始归档时，安装跳过 813 条已移除的词条和 15 篇已停用的说明旧稿。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
 
 Code 的 `Routines` 是 `Scheduled tasks` 的旧名，同一功能的标题、操作和提示统一译为“定时任务”。原文区分本地、云端或不同触发方式时，译文保留这些区别。[Claude Code 定时任务](https://code.claude.com/docs/en/routines)
 
@@ -86,7 +88,7 @@ Code 的 `Routines` 是 `Scheduled tasks` 的旧名，同一功能的标题、�
 
 #### Windows
 
-1. 下载并安装上方链接中的官方 Win32 版。安装器可能是较早的版本。启动 Claude 后从“帮助”检查更新，待更新并重启后，从“关于”确认版本。本轮适配 **18.19841.1**。
+1. 下载并安装上方链接中的官方 Win32 版。安装器可能是较早的版本。启动 Claude 后从“帮助”检查更新，待更新并重启后，从“关于”确认版本。本轮适配 **18.35363.0**。
 2. 保存工作并完全退出 Claude，再运行本项目的 `install.bat`。如果还装着 MSIX，可用 `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"` 显式选择 Win32。恢复英文时运行 `uninstall.bat`，如使用了 `--path`，请传入相同路径。
 3. 平时通过开始菜单或快捷方式启动。可选命令 `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` 会创建一个指向 Squirrel 官方启动入口的快捷方式。Claude 更新后，重新运行汉化安装脚本即可。
 

@@ -2,6 +2,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 const asar = require('@electron/asar');
 const { readMeta, baselineArtifacts, integrityRecords } = require('./asar-transaction');
+const retirements = require('../dict/catalog-retirements.json');
+
+/** Apply the reviewed retirement list only to the original archive it describes. */
+function retiredTranslations(layer, headerSha256) {
+  return retirements.map(snapshot => snapshot[layer]).find(record => record?.headerSha256 === headerSha256)
+    ?? { ids: [], helpHashes: [] };
+}
+
+function mergeTranslations(base, translated, retiredIds) {
+  const merged = { ...base, ...translated };
+  for (const id of retiredIds) {
+    if (!Object.hasOwn(base, id)) delete merged[id];
+  }
+  return merged;
+}
 
 /** Read the matching installed English catalog, including current ASAR layouts. */
 function readOfficialCatalog(info, layer = 'ion') {
@@ -34,4 +49,4 @@ function readOfficialCatalog(info, layer = 'ion') {
   return fs.existsSync(file) ? { dictionary: JSON.parse(fs.readFileSync(file, 'utf8')), source: file, scope: 'installed-client' } : null;
 }
 
-module.exports = { readOfficialCatalog };
+module.exports = { readOfficialCatalog, retiredTranslations, mergeTranslations };

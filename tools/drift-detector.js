@@ -128,7 +128,7 @@ if (require.main === module) {
   console.log(`📊 官方词条总量: ${report.totalUpstreamKeys}`);
   console.log(`🇨🇳 当前词条收录率 (含保留英文术语): ${report.coverage} (${report.matchedKeysCount} / ${report.totalUpstreamKeys})`);
   console.log(`✨ 新增未汉化词条: ${report.newKeysCount}`);
-  console.log(`🗑️ 历史陈旧废弃词条: ${report.staleKeysCount}`);
+  console.log(`📋 未出现在当前英文目录的译文（含历史与代码内文案）: ${report.staleKeysCount}`);
 
   if (report.jsPatchesStatus && report.jsPatchesStatus.length > 0) {
     console.log(`\n🛡️ JS 硬编码补丁守卫状态 (${report.jsPatchesStatus.length} 项):`);

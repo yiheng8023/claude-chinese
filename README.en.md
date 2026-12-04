@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The supported Windows client version is **18.19841.1**.
+A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The supported Windows client version is **18.35363.0**.
 
 > **Windows 10 / 11 (x64)** users can [download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect) and follow the [Windows quick start](#windows) to install the localization.
 
@@ -39,7 +39,7 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The
 
 This project localizes the client UI through four layers: native Shell menus, Ion/Web UI, dynamic model descriptions and foldable long documents. Third-party inference settings are in scope for translation; routing, credential management and account features remain with the client and existing tools such as CC Switch.
 
-This release supports the official Windows **18.19841.1** Squirrel client and the ASAR layout in Anthropic's Linux x64 `.deb` packages. Existing loose-resource layouts on macOS/Linux remain supported.
+This release supports the official Windows **18.35363.0** Squirrel client. Linux supports the ASAR layout in Anthropic's x64 `.deb` packages. Existing loose-resource layouts on macOS and Linux remain supported.
 
 ---
 
@@ -65,7 +65,7 @@ After installing the localization, select Chinese (China) in the target client's
 
 The install scripts run `npm ci --ignore-scripts` when dependencies are missing. Before using the CLI directly for the first time, run `npm ci`, then apply the localization with `node cli.js install` or `npm run patch`.
 
-On a Windows test machine, the official updater moved the Win32 client from 6.28899.6 to 18.19841.1. The existing Squirrel shortcut started the new build, including after reapplying the localization.
+On a Windows test machine, we used Anthropic's Win32 update package to install 18.35363.0, reapplied the localization, and cold-started the Chinese interface through the existing Squirrel shortcut.
 
 We also launched a Cowork task from the unified Claude entry on Windows x64 Win32 6.6395.0 with third-party inference configured through CC Switch. The client logged successful task completion, and we verified the generated CSV row by row. This result covers the tested setup and file-generation task.
 
@@ -75,7 +75,9 @@ The 6.28899.6 update adds 13 translations for new messages, the SSH session pick
 
 The 18.19841.1 update adds 57 native Shell strings, 683 interface strings, and 75 expanded help translations for third-party inference. It updates the module scopes for 59 context-specific translations. The build bundles Claude Code 2.1.334. Self-managed SSH hosts also need this version. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-19841-1) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-19841-1)
 
-`npm run audit:ui` checks the original source fingerprints for 62 reviewed modules and 2,748 UI messages in 18.19841.1. Account, model and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
+The 18.35363.0 update adds 89 native shell strings, 728 interface strings, and 18 expanded help translations. The UI translations cover search, browser settings, keyboard shortcuts, and third-party inference, as well as skipped or paused scheduled tasks, gateway request refusals, permission-mode timeouts, and SSH and WSL connection failures. The build bundles Claude Code 2.1.335. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-35363-0) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-35363-0)
+
+`npm run audit:ui` checks the original source fingerprints for 88 reviewed modules and 3,551 UI messages in 18.35363.0. For the verified original Win32 archives, the installer skips 813 removed messages and 15 superseded help texts. Account, model and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
 
 Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and notices for the same feature now use the same Chinese term, 定时任务. The translation preserves distinctions between local and cloud tasks and between trigger types. [Claude Code scheduled tasks](https://code.claude.com/docs/en/routines)
 
@@ -85,7 +87,7 @@ Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and
 
 #### Windows
 
-1. Download and install the official Win32 edition linked above. The installer may be an earlier build. Open Claude and check for updates from Help. After the update and restart, check the version in About. This update targets **18.19841.1**.
+1. Download and install the official Win32 edition linked above. The installer may be an earlier build. Open Claude and check for updates from Help. After the update and restart, check the version in About. This update targets **18.35363.0**.
 2. Save your work and exit Claude completely, then run this project's `install.bat`. If MSIX is also installed, use `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"` to select Win32. To restore English, run `uninstall.bat` with the same `--path` if you specified one.
 3. Open Claude from the Start menu or a shortcut. Optionally run `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` to create a shortcut pointing to the official Squirrel launcher. Run the localization installer again after Claude updates.
 

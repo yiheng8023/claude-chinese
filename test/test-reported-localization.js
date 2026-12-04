@@ -3,7 +3,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 const { patchJsFiles, packAsarSync, JS_LITERAL_PATCHES } = require('../core/patcher');
+const { retiredTranslations, mergeTranslations } = require('../core/catalogs');
 const { auditInferenceHelp, resolveFixtureDocuments } = require('../tools/audit-inference-help');
 const zh = require('../dict/ion-zh-CN.json');
 const translatedDocs = require('../dict/long-docs-zh-CN.json');
@@ -14,6 +16,8 @@ const v5Fixture = require('./fixtures/inference-help-5.1231.json');
 const v5LatestFixture = require('./fixtures/inference-help-5.11492.json');
 const v6Fixture = require('./fixtures/inference-help-6.6395.json');
 const v628899Fixture = require('./fixtures/inference-help-6.28899.json');
+const v1835363Fixture = require('./fixtures/inference-help-18.35363.0.json');
+const retired = require('../dict/catalog-retirements.json').find(row => row.clientVersion === v1835363Fixture.clientVersion);
 
 function protectedParts(text) {
   const blocks = [...text.matchAll(/```[^\n]*\n[\s\S]*?```/g)].map(m => m[0]);
@@ -69,6 +73,26 @@ assert.equal(zh.vyvqc1MiRx, '{n, plural, one {一条命令} other {# 条命令}}
 const menuBadge = JS_LITERAL_PATCHES.find(patch => patch.id === 'effort-menu-recommended-badge');
 assert.equal(menuBadge.intlLayer, 'dynamic');
 assert.equal(require('../dict/dynamic-zh-CN.json')[menuBadge.intlKey], '推荐', 'The new native dynamic badge must have its translation');
+assert.equal(zh['kyB55d7T/7'], '自动接受所有文件编辑');
+assert.equal(zh.nERxT6kz8p, '“{scope}”中没有搜索结果');
+assert.equal(zh['55ZF/CtqvD'], '全部快捷键');
+assert.equal(zh['9R/sCdkMme'], '使用设置中的默认值');
+assert.equal(zh['3FK+lOD9BG'], '显示或隐藏侧面板');
+assert.match(zh.BPZPzLqtYN, /移除站点后，Claude 下次.*再次询问。$/);
+assert.equal(zh['aOqECrvF/X'], '设置 Claude 执行在线任务时使用的浏览器。');
+assert.equal(zh['7JFpUVUscb'], zh.PEoY2vRXUY, 'Legacy Routines and Scheduled tasks use the same disabled-state text');
+assert.equal(zh.PPwPZtYGY6, zh.m1WkcsA2vF, 'Paused-task wording stays consistent across both entry points');
+assert.match(zh.mHHaQuSP0u, /重新上线后.*自动恢复调度/);
+assert.match(zh.o0RtzSfRNT, /约一天内.*超过该时限需设置新时间/);
+assert.equal(zh.DWFSm0BP3m, '模型提供商拒绝了请求');
+assert.match(zh.ZxzEvrxXvt, /切换权限模式超时/);
+assert.match(zh['6MB9DLuGiJ'], /wsl --shutdown.*停止正在运行的所有发行版/);
+assert.match(require('../dict/zh-CN.json').OtlpCollectorAuthNoBearer, /请求头辅助脚本/);
+const sampleRetiredId = retired.ion.ids[0];
+const matchedRetirement = retiredTranslations('ion', retired.ion.headerSha256);
+assert(!Object.hasOwn(mergeTranslations({}, zh, matchedRetirement.ids), sampleRetiredId));
+assert.equal(mergeTranslations({ [sampleRetiredId]: 'Active message' }, zh, matchedRetirement.ids)[sampleRetiredId], zh[sampleRetiredId]);
+assert.equal(mergeTranslations({}, zh, retiredTranslations('ion', 'different-header').ids)[sampleRetiredId], zh[sampleRetiredId]);
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-help-render-'));
 assert.equal(path.dirname(root), path.resolve(os.tmpdir()));
@@ -110,6 +134,24 @@ try {
     assert.equal(rendered.text, translated, 'Expanded help must render the complete current translation');
     assert.equal(rendered.docsUrl, 'https://example.test/docs');
   }
+  const digest = value => crypto.createHash('sha256').update(value).digest('hex');
+  const currentHelp = resolveFixtureDocuments(v1835363Fixture);
+  const retiredHelp = Object.keys(translatedDocs).filter(english => matchedRetirement.helpHashes.includes(digest(english)));
+  assert.equal(retiredHelp.length, matchedRetirement.helpHashes.length);
+  assert(retiredHelp.every(english => !currentHelp.includes(english)));
+  assert(retiredHelp.every(english => context.doc(english).text === translatedDocs[english]));
+  const currentAssets = path.join(root, 'current');
+  fs.mkdirSync(currentAssets);
+  const currentFactory = path.join(currentAssets, 'factory.js');
+  fs.writeFileSync(currentFactory, 'function _(e,t){return{text:e,...t}};globalThis.doc=_;globalThis.docs=__ZH_DOCS__;');
+  assert.equal(patchJsFiles(currentAssets, {}, { isAsarMode: true, retiredHelp: matchedRetirement.helpHashes }).error, null);
+  const currentContext = vm.createContext({});
+  vm.runInContext(fs.readFileSync(currentFactory, 'utf8'), currentContext);
+  assert(retiredHelp.every(english => !Object.hasOwn(currentContext.docs, english)));
+  for (const english of currentHelp) {
+    assert.equal(currentContext.doc(english).text, translatedDocs[english]);
+    assert.deepEqual(protectedParts(currentContext.doc(english).text), protectedParts(english));
+  }
   const changedSource = path.join(root, 'changed-upstream');
   const resources = path.join(root, 'client', 'resources');
   const schema = path.join(changedSource, ...fixture.sourceFiles[0].file.split('/'));
@@ -118,5 +160,5 @@ try {
   fs.writeFileSync(schema, '// Upstream help changed after the recorded review.\n');
   packAsarSync(changedSource, path.join(resources, 'ion-dist.asar'));
   assert.throws(() => auditInferenceHelp({ resourcesPath: resources, version: '4.4213.0' }), /源码.*不一致/, 'Changed installed help must require a new review instead of passing an old snapshot');
-  console.log('PASS: scoped labels and reviewed 4.x–6.x inference help render Chinese with code and links preserved');
+console.log('PASS: scoped labels, inference help, and archive-specific retirement preserve current and historical translations');
 } finally { fs.rmSync(root, { recursive: true, force: true }); }

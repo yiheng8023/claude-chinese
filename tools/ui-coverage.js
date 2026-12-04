@@ -38,6 +38,8 @@ function collectMessages(source, catalog = {}) {
         .map(p => [p.key.name ?? staticText(p.key), p.value]));
       const id = staticText(props.get('id')), english = staticText(props.get('defaultMessage'));
       if (english !== null) {
+        // The shortcut registry uses a blank fallback for dynamically named commands.
+        if (id === null && english.trim() === '') return;
         if (id === null) throw Error('Unkeyed defaultMessage requires scoped UI review');
         add(id, english);
       }

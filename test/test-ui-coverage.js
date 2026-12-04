@@ -24,6 +24,8 @@ assert.throws(() => collectMessages('format({id:"known",defaultMessage:"Changed"
 assert.throws(() => collectMessages('const a={id:"same",defaultMessage:"One"};const b={id:"same",defaultMessage:"Two"}'), /Conflicting/);
 assert.throws(() => collectMessages('const broken = '), SyntaxError);
 assert.throws(() => collectMessages('format({defaultMessage:"Unkeyed new field"})'), /Unkeyed/);
+assert.deepEqual(collectMessages('format({id:lookup(command),defaultMessage:" "})'), {});
+assert.throws(() => collectMessages('format({id:lookup(command),defaultMessage:"New action"})'), /Unkeyed/);
 const rich = { sourceFiles: [{ ...review.sourceFiles[0], ids: ['rich'] }], messages: { rich: { english: '<link>More</link>' } } };
 assert.throws(() => validateReview(rich, { rich: '更多' }), /markup/);
 const nested = { ...rich, messages: { rich: { english: '<strong><link>More</link></strong>' } } };

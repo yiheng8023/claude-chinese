@@ -14,6 +14,7 @@ const { patchShellDeveloperUi } = require('./shell-developer-ui');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
+const { retiredTranslations, mergeTranslations } = require('./catalogs');
 const { validatePair, validateSyntax } = require('../tools/icu-validator');
 const { scopedUiPatches, matchesFile } = require('./scoped-ui');
 
@@ -563,14 +564,21 @@ JS_LITERAL_PATCHES.push(...scopedUiPatches);
  * 遍历注入指定目录下的所有 JS 文件 (语言白名单放宽、硬编码补丁、折叠长文档拦截与 AST 语法自检)
  */
 function patchJsFiles(assetsDirectory, patchHits, options = {}) {
-  const { isAsarMode = false, fileManifest = {}, scopedFiles = new Set() } = options;
+  const { isAsarMode = false, fileManifest = {}, scopedFiles = new Set(), retiredHelp = [] } = options;
   if (!assetsDirectory || !fs.existsSync(assetsDirectory)) return { count: 0, error: null };
 
   const jsFiles = fs.readdirSync(assetsDirectory).filter(f => f.endsWith('.js') && !f.endsWith('.orig.bak'));
   // 正则放宽：支持如 es-419 等含数字和符号的语言标识符
   const regexAdd = /\["en-US"(?:,"[a-zA-Z0-9_-]+")+\]/g;
   const longDocsPath = path.join(__dirname, '../dict/long-docs-zh-CN.json');
-  const hasLongDocsFile = fs.existsSync(longDocsPath);
+  const longDocs = fs.existsSync(longDocsPath) ? JSON.parse(fs.readFileSync(longDocsPath, 'utf8')) : null;
+  if (longDocs && retiredHelp.length) {
+    const retired = new Set(retiredHelp);
+    for (const text of Object.keys(longDocs)) {
+      if (retired.has(getHash(text))) delete longDocs[text];
+    }
+  }
+  const longDocsHeader = longDocs ? `var __ZH_DOCS__=${JSON.stringify(longDocs)},__ZH_CACHE__=Object.create(null);` : '';
   const zFnDeclarationRegex = /function\s+([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{return\{text:\2,\.\.\.\3\}\}/g;
   const zFnArrowRegex = /([a-zA-Z0-9_$]+)=\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)=>\(\{text:\2,\.\.\.\3\}\)/g;
   const zFnAssignRegex = /function\s+([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{return\s+Object\.assign\(\{text:\2\},\3\)\}/g;
@@ -646,10 +654,8 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
     }
 
     // 3. 动态注入“了解更多”长篇折叠文档全局翻译拦截器
-    if (hasLongDocsFile && newContent.includes('text:') && (safeTest(zFnDeclarationRegex, newContent) || safeTest(zFnArrowRegex, newContent) || safeTest(zFnAssignRegex, newContent))) {
-      const longDocs = JSON.parse(fs.readFileSync(longDocsPath, 'utf8'));
-      let hasInjectedHeader = newContent.includes('var __ZH_DOCS__=');
-      let header = hasInjectedHeader ? '' : `var __ZH_DOCS__=${JSON.stringify(longDocs)},__ZH_CACHE__=Object.create(null);`;
+    if (longDocsHeader && newContent.includes('text:') && (safeTest(zFnDeclarationRegex, newContent) || safeTest(zFnArrowRegex, newContent) || safeTest(zFnAssignRegex, newContent))) {
+      let header = newContent.includes('var __ZH_DOCS__=') ? '' : longDocsHeader;
 
       newContent = newContent.replace(zFnDeclarationRegex, (match, fnName, a1, a2) => {
         const repl = `${header}function ${fnName}(${a1},${a2}){if(typeof ${a1}!=="string")return{text:${a1},...${a2}};var tr=__ZH_CACHE__[${a1}];if(tr===undefined){tr=Object.hasOwn(__ZH_DOCS__,${a1})?__ZH_DOCS__[${a1}]:undefined;if(!tr&&${a1}.length>10){for(var k in __ZH_DOCS__){if(${a1}.indexOf(k)===0||(k.length>20&&${a1}.indexOf(k)!==-1)){tr=${a1}.replace(k,__ZH_DOCS__[k]);break;}}}__ZH_CACHE__[${a1}]=tr||null;}return{text:tr||${a1},...${a2}}}`;
@@ -883,6 +889,7 @@ function applyPatchDirect(options = {}) {
 
       // 2. 提取源永远优先使用纯净出厂备份，保证幂等与基线纯度
       const sourceAsar = fs.existsSync(asarBakPath) ? asarBakPath : asarPath;
+      const retiredIon = retiredTranslations('ion', getRawHeaderSha256(sourceAsar));
       const tmpWorkDir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-ion-dist-'));
       const tmpExtractDir = path.join(tmpWorkDir, 'ion');
       fs.mkdirSync(tmpExtractDir);
@@ -892,7 +899,7 @@ function applyPatchDirect(options = {}) {
 
         // 3. 注入前端 JS 资源
         const tmpAssets = path.join(tmpExtractDir, 'assets', 'v1');
-        const patchRes = patchJsFiles(tmpAssets, patchHits, { isAsarMode: true, scopedFiles });
+        const patchRes = patchJsFiles(tmpAssets, patchHits, { isAsarMode: true, scopedFiles, retiredHelp: retiredIon.helpHashes });
         if (patchRes.error) {
           return { success: false, error: patchRes.error };
         }
@@ -912,7 +919,7 @@ function applyPatchDirect(options = {}) {
             } catch (e) {}
           }
           verifyPairs(baseIonEn, ionZh);
-          const mergedIon = Object.assign({}, baseIonEn, ionZh);
+          const mergedIon = mergeTranslations(baseIonEn, ionZh, retiredIon.ids);
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.json'), JSON.stringify(mergedIon), 'utf8');
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.overrides.json'), '{}\n', 'utf8');
           // Keep the official English catalog available as a real fallback.
@@ -973,7 +980,8 @@ function applyPatchDirect(options = {}) {
                 } catch (_) {}
               }
               verifyPairs(baseAppZh, shellZh);
-              const mergedApp = Object.assign({}, baseAppZh, shellZh);
+              const retiredShell = retiredTranslations('shell', getRawHeaderSha256(appAsarPath));
+              const mergedApp = mergeTranslations(baseAppZh, shellZh, retiredShell.ids);
               const compactApp = JSON.stringify(mergedApp);
               fs.writeFileSync(appZhPath, compactApp, 'utf8');
               fs.writeFileSync(path.join(appI18nDir, 'zh-Hans.json'), compactApp, 'utf8');
