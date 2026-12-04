@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const { patchShellLocale } = require('../core/shell-locale');
+const { patchShellDeveloperUi } = require('../core/shell-developer-ui');
 
 // The main-process IPC catalog must accept Chinese after upstream renames symbols.
 for (const name of ['fwt', 'DTt', '$newMap_42']) {
@@ -19,6 +20,31 @@ for (const name of ['fwt', 'DTt', '$newMap_42']) {
 const unrelated = 'const settings={en:"en-US",secret:"not a locale map"};';
 assert.equal(patchShellLocale(unrelated).content, unrelated);
 assert.equal(patchShellLocale(unrelated).mapCount, 0);
+
+const developerMenu = 'const other = {title:"Inspector"};' +
+  'function developerLabel(){return loc().formatMessage({defaultMessage:"Developer",id:"0tZLEYF8mJ"})}' +
+  'var Hpo=()=>({label:`Enable Main Process Debugger (localhost:${Vpo})`,type:"checkbox",checked:false,click:handler});' +
+  'function dialog(){return {title:"Inspector",message:`Inspector session is active. Open Chrome DevTools (chrome://inspect) in a browser of your choice, and add localhost:${Vpo} under Configure.`}}' +
+  'function Jpo(){}';
+const patchedDeveloperMenu = patchShellDeveloperUi(developerMenu);
+assert.notEqual(patchedDeveloperMenu, developerMenu);
+assert.equal(patchShellDeveloperUi(patchedDeveloperMenu), patchedDeveloperMenu, 'Repeated patching must preserve the compiled menu');
+const unrelatedInspector = developerMenu.replace('0tZLEYF8mJ', 'other');
+assert.equal(patchShellDeveloperUi(unrelatedInspector), unrelatedInspector);
+const shellZh = require('../dict/zh-CN.json');
+for (const dictionary of [{}, shellZh]) {
+  const handler = () => 42;
+  const loc = () => ({formatMessage: ({defaultMessage, id}, values) =>
+    (dictionary[id] ?? defaultMessage).replace('{port}', values?.port)});
+  const rendered = vm.runInNewContext(patchedDeveloperMenu + ';({item:Hpo(),info:dialog(),other})', {loc, Vpo: 9229, handler});
+  assert.equal(rendered.item.label, dictionary === shellZh ? '启用主进程调试器（localhost:9229）' : 'Enable Main Process Debugger (localhost:9229)');
+  assert.equal(rendered.item.checked, false);
+  assert.equal(rendered.item.click, handler);
+  assert.match(rendered.info.message, /chrome:\/\/inspect/);
+  assert.match(rendered.info.message, /localhost:9229/);
+  assert.equal(rendered.other.title, 'Inspector');
+}
+
 const { JS_LITERAL_PATCHES } = require('../core/patcher');
 const picker = JS_LITERAL_PATCHES.find(patch => patch.id === 'language-picker-zh-cn-display');
 const original = `var languages={${picker.restoreEn}};`;

@@ -2512,6 +2512,464 @@
         "v/N4TlfEs/",
         "XcGW5PKcY1"
       ]
+    },
+    {
+      "file": "assets/v1/c71860c77-DYIO0Sgb.js",
+      "sha256": "d700571d0b454375de2b5e2f92995d79ff38619a1753693a24249c8f8835cb8e",
+      "ids": [
+        "/lxe9RFRiD",
+        "/MCxQWIAZi",
+        "/VOBwgsYAY",
+        "0mZSE3FjvW",
+        "0PdMhcpYqD",
+        "0r7FnV0Or1",
+        "1AQwuVwnSp",
+        "1XcDlY9cw2",
+        "2gYfDNHsif",
+        "2Z7oN0ngSr",
+        "3afSOgrXZJ",
+        "3pZh3roYWA",
+        "3r6quQWFdB",
+        "4mv6Z9Tv+V",
+        "5AM0sO10qb",
+        "5h8+Lcj73i",
+        "5YIsm/RC1Z",
+        "6s+wqeb+5p",
+        "6SgyH/eILH",
+        "7Aqe2/LqFL",
+        "7IrQkS4p4i",
+        "7QGKeO1Nuq",
+        "7QT7WO8Wtz",
+        "88wJXbOjoo",
+        "89Rt6SatA7",
+        "9dtpHiQj2O",
+        "9LsCMdpN+j",
+        "9OUgawV+3D",
+        "abHymhPafI",
+        "B1kbGgSfbf",
+        "bi8MtZpHa/",
+        "bJyALpx883",
+        "bKGnfoNMqK",
+        "cBE0Jgy5fu",
+        "cJT9hml5Dm",
+        "Cqp4C6aPD2",
+        "d/mx35sr8K",
+        "D4pLqIH/2y",
+        "dDFhILNASb",
+        "DVzNlWioQY",
+        "e/C8Gxlwxz",
+        "E3oB+tM0Ou",
+        "e6Cv5Y4QTL",
+        "E7SrKlwU6s",
+        "eFuLTRSrbn",
+        "EgiIOTh2tM",
+        "el3z7kxBS1",
+        "EMR3GFhDg/",
+        "enX5LPVv0g",
+        "EoAEryzLKC",
+        "Et+5q8j+4u",
+        "FazwRldA7z",
+        "fc+oEygAS4",
+        "FI/NbfscYX",
+        "FT4n/navYr",
+        "Fycjnepb7X",
+        "G/yZLul6P1",
+        "G+CBpQ6LJs",
+        "gCtfH3c6Z7",
+        "gEByoMeUqc",
+        "gIGo4sZfJd",
+        "gMk4TkGNfo",
+        "gUEgZj+jjf",
+        "HAlOn1ZsuY",
+        "hq5RnEr5n5",
+        "HsTu4XZucr",
+        "hsvAwBKpgC",
+        "HTs9q+bz5Y",
+        "IaJdRdqk1F",
+        "icI5MOXpdr",
+        "idMrSFp0DS",
+        "iTM1PGTIqQ",
+        "J/hiAYETY2",
+        "J1QBN6/6lq",
+        "joA9S0q8Kg",
+        "JXdbo8Vnlw",
+        "k5EumwsFD3",
+        "KHpLtvL+Hr",
+        "kjGKz9Hbh6",
+        "kNfDiUAUhf",
+        "KPpfLjMlwn",
+        "kRrl2lo9tB",
+        "kx+DED62Ke",
+        "l3wEmogn8U",
+        "Lbrx/FOelI",
+        "LGy8MbaAMf",
+        "LIlWPid/dX",
+        "LJDjhISeCY",
+        "lmSKh2ND5U",
+        "LNYwMZ5qtW",
+        "LPhzS7thi2",
+        "lpV3Ygh4OH",
+        "lyVml8vIyb",
+        "mc7mnGn61q",
+        "Mnuq124XsM",
+        "mo6AMt+T7o",
+        "MoAjWUV0jP",
+        "nL2sKMeR6A",
+        "NShGei0Ifc",
+        "OHLefiCsSJ",
+        "OvzONl52rs",
+        "owhSiC5sAA",
+        "owMmMPFani",
+        "p8hBzkKibh",
+        "pFAA1bn62c",
+        "q/mobCkZ77",
+        "QDt9bBkU8j",
+        "QI4yy6zTI9",
+        "qKZwEx+vEM",
+        "QLxsGciv4c",
+        "qSXeknEQNx",
+        "QW+Q5NHmeF",
+        "qxg3uofR4d",
+        "rbrahOGMC3",
+        "rlOV31zhNT",
+        "rr2gKyge2A",
+        "rtbNQQ2C8O",
+        "rwNAjUGVB3",
+        "Ss6oG7cwyV",
+        "t0/eJhOYNF",
+        "THIHQdg1gY",
+        "tSgjHKiidS",
+        "uDMSR+gnHL",
+        "Ufbsn7/iB3",
+        "ukQpDs7M+0",
+        "UnmtjETgRd",
+        "UVLt0DocgZ",
+        "uzyHJA3ZcN",
+        "ve8GcWzVyt",
+        "VKAcMOD+00",
+        "vKMj39KhGw",
+        "w2AaFT5b5b",
+        "wEQDC6Wv3/",
+        "WNg0AcSDmr",
+        "WpfbkSqs/S",
+        "wQ4gy47uGj",
+        "Wq7kmqvTqf",
+        "WUV28A6Pf2",
+        "wUV2EbNd4F",
+        "X1SaEoy3ap",
+        "XcZr2dKC7W",
+        "xPocsFdsxB",
+        "YBA2cIAsVR",
+        "YfEYQaJKoR",
+        "yH+6o5eMkW",
+        "YPZQL42iXO",
+        "YqtTuGqE+x",
+        "yUsyxi1gKs",
+        "yVPKfWxps3",
+        "YvxPSsJljR",
+        "Zh+5A6yahu",
+        "ZhsDppRamc",
+        "ztHNjqJY9S"
+      ]
+    },
+    {
+      "file": "assets/v1/c8b630735-dXjyZUMZ.js",
+      "sha256": "103511013c6dcea4a1d9a964ce342eb4154fb8ff9807b40e255942e463893723",
+      "ids": [
+        "0IQeTnXtHC",
+        "0NkANphHwB",
+        "18n2DsPCUH",
+        "3gGmRbluko",
+        "3SBJtWgrE1",
+        "5aXXYahHot",
+        "5oTa1gWQsk",
+        "7Aqe2/LqFL",
+        "9ealLcIajw",
+        "a2x7WBrCii",
+        "A5jaDnwkAN",
+        "BipinL/AAU",
+        "cBE0Jgy5fu",
+        "dnMG5c8GDx",
+        "dsoj3T5PrP",
+        "du1laW45Py",
+        "eI3zYFFnpz",
+        "eJ5KSCy4t3",
+        "EJDdYg2Lv+",
+        "FgbOME4HwP",
+        "fTtpfK7jTX",
+        "Fycjnepb7X",
+        "g50rCG4HS7",
+        "Gc29hRlX+O",
+        "HG5KdMNuqG",
+        "HOH5mdam48",
+        "I2OIhGgGfr",
+        "I4Pns1jqKm",
+        "IjR36HJptk",
+        "IoqC8Soln9",
+        "KFXnxwpJKI",
+        "KgSix/c4Nx",
+        "kL/6QCsKVo",
+        "LgOn+eqbzQ",
+        "M/TDplXStW",
+        "muG6nXGjxD",
+        "oidrNJRDGq",
+        "OvzONl52rs",
+        "P8gP5mOyCi",
+        "qLYfViIEHj",
+        "QOVYFbj/Ul",
+        "R7mR0aUYag",
+        "T4VxQNSBvZ",
+        "uZ1nU9VYV7",
+        "wEQDC6Wv3/",
+        "WyTl6LO1P6",
+        "xcWsw2T0kk",
+        "y3gym+4SMI"
+      ]
+    },
+    {
+      "file": "assets/v1/c8e7d0fc9-93xHqn8K.js",
+      "sha256": "21b82d3264ee86641c32994933f1295a3da6f70a05d243e1cfd79210cd090d98",
+      "ids": [
+        "/e+HRBfvNY",
+        "/K7kWSQr/o",
+        "0mkpVhhrB/",
+        "1gYjWQ/LxN",
+        "8KRQlGb0vA",
+        "8PXf/sZlLj",
+        "AQlZ3MxfFT",
+        "auQ7A5O0y6",
+        "BHEz0toIYj",
+        "h2SlPj+dQ9",
+        "hXuNDjlkkB",
+        "IB6Za76ob+",
+        "Ix9DUV5IAa",
+        "Iz5hzaZr0U",
+        "kdkGM8X0N/",
+        "Ktl9LvrtHu",
+        "lLIRiwkzhr",
+        "LV9OxgnWlx",
+        "OmhOQ51D7B",
+        "orkTsqL0Rq",
+        "q05tiN9R/F",
+        "svxgKb+r34",
+        "tvL/kD3Qbf",
+        "xyRUzIfMbw",
+        "ZzmVeiwFxD"
+      ]
+    },
+    {
+      "file": "assets/v1/cd19fedd2-CUzDCd4N.js",
+      "sha256": "596ad4f572a625cb404e9fb573e5dc4ba5b2253fb7ea4686b250902a3ffe61ba",
+      "ids": [
+        "/+km2w2UnQ",
+        "/+WjRhGY9p",
+        "/2UegjsIBr",
+        "/GQqZR3fSJ",
+        "/jFmdFrLzq",
+        "0BmsDuKmXx",
+        "0hZQWbevIb",
+        "0IQeTnXtHC",
+        "0stXsMnc5S",
+        "11dcmEUnD8",
+        "1E0BfOWkua",
+        "26kOE02+JO",
+        "27JV/WKOdz",
+        "2YChxhwK1R",
+        "3RTPOl/2lY",
+        "450Fty8ldn",
+        "4d3Z8BUrOA",
+        "5VswgHgAVi",
+        "6/sAAh+NIB",
+        "7vas0HJwrr",
+        "9ealLcIajw",
+        "a1css8EFX4",
+        "aFCUCfaD+M",
+        "ChdfQSgNgJ",
+        "cU7ff1IrXY",
+        "CxP7pGz7eL",
+        "cy4MJLH4hi",
+        "cZjj9B8v/L",
+        "DZ53wWxu3B",
+        "E4l5E2QoYp",
+        "e5Dx0rKKfW",
+        "EcEP8qH6+A",
+        "FAZpmxbq/W",
+        "fdJ9TUy4Q4",
+        "gLJ1/EERCS",
+        "Go5gcp7twi",
+        "IwE1hujUut",
+        "juf3Yv0pMD",
+        "kmJEqpMcAS",
+        "KrvxKoClp1",
+        "KV/9HvLgtb",
+        "L3orNe9gpJ",
+        "Lbrx/FOelI",
+        "lmAgsGUN9g",
+        "moEfZ8i+n2",
+        "N6ISBJGFvY",
+        "nBnf08cIsu",
+        "nlukReE26U",
+        "nWcwwjH6U2",
+        "OIHwK7PmyT",
+        "oIN0FTiMLG",
+        "oogxH3q75G",
+        "OQGjpEvqQY",
+        "P0gQiUc0+j",
+        "pmIAmFOt1l",
+        "qo/94GeBdH",
+        "ShBua1Jabk",
+        "sLed/DhFoo",
+        "StvyQfdEqi",
+        "SZsVzKkgyj",
+        "TDz8AOh3++",
+        "TjBfy6q7V2",
+        "u1ju9/4+XS",
+        "V0eXqTFDC+",
+        "Va2aVQRIyJ",
+        "vc8werC57E",
+        "vKKtEds9sW",
+        "XZuN8Fgklz",
+        "Ycs9ItkCdU",
+        "ygPbfAR2kQ",
+        "yv8cErb+k7",
+        "z4UQ6irU/7",
+        "zuxfd4yd/M"
+      ]
+    },
+    {
+      "file": "assets/v1/ce4f4374c-DEUCSza-.js",
+      "sha256": "429bc108b512e9f30d43aac53bdd43a8d6102ffa037f40c3504430d4ad5495c5",
+      "ids": [
+        "/jFmdFrLzq",
+        "+9Y66VlT9i",
+        "+G6/w5tqeq",
+        "3/unvtm/mm",
+        "4nePGa0Xe8",
+        "4nONiiddCv",
+        "64Hq/+q+KI",
+        "6FyefOPgs8",
+        "7m+xur1GM0",
+        "7nIe3545al",
+        "96GJ5wSQam",
+        "Ag1TzTm++9",
+        "AJ2W7itqO2",
+        "aWZzyB3FYG",
+        "B2B5sIxbna",
+        "CapHOIPauL",
+        "cumvSICF35",
+        "D3yzl2PiJD",
+        "dl233Nel2Q",
+        "DQdW9E6p2Q",
+        "FPJlgifNwD",
+        "ftDYZo4V2C",
+        "GE7Vqpsyct",
+        "geFUpymS6v",
+        "gkoSAmTJDl",
+        "gkvdf7tU5r",
+        "gwioL6TMsw",
+        "hjmtm/nNLv",
+        "ID9MKARV89",
+        "J2D0+ihfKQ",
+        "jBQAwvukAZ",
+        "JdqAgc2NFS",
+        "k/1sa+m76H",
+        "K3r6DQW7h+",
+        "l7jQfhDtOr",
+        "lbr3Lq2Lnm",
+        "nCtIWRAHZS",
+        "NOMnBofwOT",
+        "nR6dLhVwqy",
+        "OcHw9o00qo",
+        "oIGoNawMHy",
+        "OKhRC6eWRw",
+        "pVa0LkY9SK",
+        "q/JBTY6wmN",
+        "QhJxtbMJfB",
+        "qHSVoA5wlM",
+        "rjl8lfaUv3",
+        "SR19nKO/BD",
+        "SthTYhQI7S",
+        "sV6iwgg5Ym",
+        "SVwJTM5AmL",
+        "T4VxQNSBvZ",
+        "UmH4IX1ER9",
+        "vLAPJDu9y6",
+        "WiK8lbCHYS",
+        "WSsMvxMSFD",
+        "XP5vxiZixk",
+        "XzejZSc1R2"
+      ]
+    },
+    {
+      "file": "assets/v1/c571b4b26-DpaDQ5jh.js",
+      "sha256": "b7da82f08904c78e10aca111a89377d7cb58677b6735641de9939d47e95041da",
+      "ids": [
+        "3srRCx1nFt",
+        "7xQcYMI7wE",
+        "IgMAIsTZf5",
+        "nD79DH/0nt",
+        "XI2sCFv86H"
+      ]
+    },
+    {
+      "file": "assets/v1/c24951e9f-BhDjGerm.js",
+      "sha256": "687d72c2bdac39a13cef52495da692002374c8e0bc3be553f649ae09136d22e8",
+      "ids": [
+        "+dSqqENVlS",
+        "+fp+DtoSjk",
+        "0YKgctCVlO",
+        "1gWug2Ms4e",
+        "21dY2/KScU",
+        "356GNzCez5",
+        "3iaQ8ScsCz",
+        "3r//FeFPl3",
+        "5+tW8GNGYS",
+        "53D/7GCrz1",
+        "7EeGoXCfmo",
+        "7pg6frPbXC",
+        "7znZDW62iy",
+        "APY84wWUD1",
+        "AzukaUfeSB",
+        "BOuONVKI+L",
+        "dvXOXysL6p",
+        "eibTnaMg7X",
+        "F5fScCuKz+",
+        "f96k6P6CWe",
+        "fYBIVTb/0n",
+        "Gki7FwvbVc",
+        "ILlDXHSMVE",
+        "j4cDVMGpIa",
+        "LEJSZK6o/v",
+        "lMf2itLZ0D",
+        "Nz3zI3ICwf",
+        "odZWLcWJ1J",
+        "OMQPoLLw5A",
+        "Op7CRtvL4Q",
+        "os2DPnVWre",
+        "r59ne9ePgr",
+        "s4gQZeU7D2",
+        "Sa7VUVHx6C",
+        "seA1PJfVoi",
+        "T0PURBrLIF",
+        "TrhMIbhFbH",
+        "ujRFaUeV4/",
+        "ULF17c+6su",
+        "uP7tlXseas",
+        "vFiCPAqX2A",
+        "vyvqc1MiRx",
+        "WRlMAK2hN+",
+        "WVp7GWMCSj",
+        "Wy1OjXKew9",
+        "xh2bkrlyzo",
+        "xX14rECk4J",
+        "z3L7Q1AaJq",
+        "z4NoIKnfC+",
+        "zflqEthqRz",
+        "Zm3+ksrAQN",
+        "zQvWbUfIet",
+        "zv/vRnVi3+",
+        "ZXvM0jgUKH"
+      ]
     }
   ],
   "messages": {
@@ -4523,6 +4981,1225 @@
     },
     "QaPCg4iuU0": {
       "english": "Page couldn’t be saved. Try again."
+    },
+    "/lxe9RFRiD": {
+      "english": "Settings follow the <link>Claude Code settings schema</link>. SSH sessions use the file on their host, and a project or your organization can override it."
+    },
+    "/MCxQWIAZi": {
+      "english": "Saved. Some settings apply to new sessions only."
+    },
+    "/VOBwgsYAY": {
+      "english": "Save"
+    },
+    "0mZSE3FjvW": {
+      "english": "Couldn’t save the branch prefix. Try again."
+    },
+    "0PdMhcpYqD": {
+      "english": "Couldn’t load your organization’s settings. Some may be missing here."
+    },
+    "0r7FnV0Or1": {
+      "english": "This app’s managed configuration"
+    },
+    "1AQwuVwnSp": {
+      "english": "Your organization"
+    },
+    "1XcDlY9cw2": {
+      "english": "This prefix is reserved for protected branches"
+    },
+    "2gYfDNHsif": {
+      "english": "Use 1-40 letters, numbers, or . _ -"
+    },
+    "2Z7oN0ngSr": {
+      "english": "Claude can use each tool on the SSH host shown beside it without a permission prompt. Remove one and Claude asks again next time."
+    },
+    "3afSOgrXZJ": {
+      "english": "Device management by your IT team takes its place"
+    },
+    "3pZh3roYWA": {
+      "english": "Permission mode"
+    },
+    "3r6quQWFdB": {
+      "english": "Auto-open files Claude writes"
+    },
+    "4mv6Z9Tv+V": {
+      "english": "Remote Control"
+    },
+    "5AM0sO10qb": {
+      "english": "Saving settings.json"
+    },
+    "5h8+Lcj73i": {
+      "english": "Your organization’s configuration server"
+    },
+    "5YIsm/RC1Z": {
+      "english": "Connector tools Claude can use on an SSH host without a permission prompt."
+    },
+    "6s+wqeb+5p": {
+      "english": "Setup script"
+    },
+    "6SgyH/eILH": {
+      "english": "Nothing was saved. Try again in a little while."
+    },
+    "7Aqe2/LqFL": {
+      "english": "Default"
+    },
+    "7IrQkS4p4i": {
+      "english": "Download for Linux"
+    },
+    "7QGKeO1Nuq": {
+      "english": "Fix line {line} to save. Claude Code skips a whole file that it can’t read."
+    },
+    "7QT7WO8Wtz": {
+      "english": "Ant only"
+    },
+    "88wJXbOjoo": {
+      "english": "Branch prefix"
+    },
+    "89Rt6SatA7": {
+      "english": "Built-in browser extensions"
+    },
+    "9dtpHiQj2O": {
+      "english": "Can’t save while Claude may be using this computer. Try again once it stops."
+    },
+    "9LsCMdpN+j": {
+      "english": "SSH sessions"
+    },
+    "9OUgawV+3D": {
+      "english": "Automatically archive desktop sessions when the associated pull request is merged or closed. Archiving also cleans up the session’s worktree. Uncommitted edits stay for a while, but files Git doesn’t track can be deleted."
+    },
+    "abHymhPafI": {
+      "english": "Unsaved changes"
+    },
+    "B1kbGgSfbf": {
+      "english": "Download for Windows"
+    },
+    "bi8MtZpHa/": {
+      "english": "Starting values from your organization"
+    },
+    "bJyALpx883": {
+      "english": "Let Claude verify your changes in Android emulators on this Mac: running your app, driving it through flows, and capturing screenshots and recordings. You will be asked before Claude uses each device. When off, Claude doesn’t get its emulator tools, and you can still use the emulator in the app yourself."
+    },
+    "bKGnfoNMqK": {
+      "english": "Windows policy for your user account"
+    },
+    "cBE0Jgy5fu": {
+      "english": "Disabled by your organization"
+    },
+    "cJT9hml5Dm": {
+      "english": "Browser tools"
+    },
+    "Cqp4C6aPD2": {
+      "english": "Worktree"
+    },
+    "d/mx35sr8K": {
+      "english": "Nothing here yet. When you choose “Always allow” for a connector tool in an SSH session, it appears here."
+    },
+    "D4pLqIH/2y": {
+      "english": "Your Claude Code settings on this computer. The terminal uses them too."
+    },
+    "dDFhILNASb": {
+      "english": "Install Claude Code"
+    },
+    "DVzNlWioQY": {
+      "english": "Go to line {line}"
+    },
+    "e/C8Gxlwxz": {
+      "english": "Active sessions"
+    },
+    "E3oB+tM0Ou": {
+      "english": "Browser"
+    },
+    "e6Cv5Y4QTL": {
+      "english": "Keep cookies"
+    },
+    "E7SrKlwU6s": {
+      "english": "Let Claude verify your changes in the iOS Simulator on this Mac: running your app, driving it through flows, and capturing screenshots and recordings. You will be asked before Claude uses each device. When off, Claude doesn’t get its simulator tools, and you can still use the simulator in the app yourself."
+    },
+    "eFuLTRSrbn": {
+      "english": "Couldn’t load the list."
+    },
+    "EgiIOTh2tM": {
+      "english": "When you create a pull request, Claude automatically monitors it for CI failures and review comments, then responds proactively. Claude may post comments on your behalf."
+    },
+    "el3z7kxBS1": {
+      "english": "Archive {name}?"
+    },
+    "EMR3GFhDg/": {
+      "english": "Adding plugin marketplaces"
+    },
+    "enX5LPVv0g": {
+      "english": "SSH host"
+    },
+    "EoAEryzLKC": {
+      "english": "Claude understands your codebase and helps you build, debug, and ship faster. Get started in the desktop app."
+    },
+    "Et+5q8j+4u": {
+      "english": "Discard"
+    },
+    "FazwRldA7z": {
+      "english": "Try again"
+    },
+    "fc+oEygAS4": {
+      "english": "iOS Simulator"
+    },
+    "FI/NbfscYX": {
+      "english": "Limited to your organization"
+    },
+    "FT4n/navYr": {
+      "english": "Shared"
+    },
+    "Fycjnepb7X": {
+      "english": "Prompt suggestions"
+    },
+    "G/yZLul6P1": {
+      "english": "Remove"
+    },
+    "G+CBpQ6LJs": {
+      "english": "Save cookies, local storage, and login sessions for Browser tabs across app restarts. Shared uses the same data for every session in a project. Per session gives each session its own copy, so sessions never see each other’s logins."
+    },
+    "gCtfH3c6Z7": {
+      "english": "Models"
+    },
+    "gEByoMeUqc": {
+      "english": "Cloud environments"
+    },
+    "gIGo4sZfJd": {
+      "english": "Claude understands your codebase and helps you build, debug, and ship faster. Upgrade your plan to get started."
+    },
+    "gMk4TkGNfo": {
+      "english": "Line {line} still has part of a hidden value. Type the whole new value to save."
+    },
+    "gUEgZj+jjf": {
+      "english": "Auto-archive after PR merge"
+    },
+    "HAlOn1ZsuY": {
+      "english": "Name"
+    },
+    "hq5RnEr5n5": {
+      "english": "settings.json. Press Escape then Tab to move focus out of the editor."
+    },
+    "HsTu4XZucr": {
+      "english": "Claude Code would skip this file because of {key}. Fix it to save."
+    },
+    "hsvAwBKpgC": {
+      "english": "Working…"
+    },
+    "HTs9q+bz5Y": {
+      "english": "No hosts"
+    },
+    "IaJdRdqk1F": {
+      "english": "Managed settings"
+    },
+    "icI5MOXpdr": {
+      "english": "Actions for {name}"
+    },
+    "idMrSFp0DS": {
+      "english": "Claude can start dev servers, open a live preview, and verify code changes with screenshots, snapshots, and DOM inspection."
+    },
+    "iTM1PGTIqQ": {
+      "english": "Authorization tokens"
+    },
+    "J/hiAYETY2": {
+      "english": "Cloud sessions"
+    },
+    "J1QBN6/6lq": {
+      "english": "This save has too much to confirm here. Open the file in a text editor instead."
+    },
+    "joA9S0q8Kg": {
+      "english": "Claude can start your dev servers, browse the web in a built-in browser, and verify changes with screenshots, snapshots, and DOM inspection."
+    },
+    "JXdbo8Vnlw": {
+      "english": "Done"
+    },
+    "k5EumwsFD3": {
+      "english": "Automatically archive sessions when the associated pull request is merged."
+    },
+    "KHpLtvL+Hr": {
+      "english": "Add the colon"
+    },
+    "kjGKz9Hbh6": {
+      "english": "settings.json might not have been saved. Open it in a text editor to check."
+    },
+    "kNfDiUAUhf": {
+      "english": "{key} is managed by your organization. Undo your change to it, then save."
+    },
+    "KPpfLjMlwn": {
+      "english": "This text can’t be saved here. Open the file in a text editor instead."
+    },
+    "kRrl2lo9tB": {
+      "english": "Admin settings"
+    },
+    "kx+DED62Ke": {
+      "english": "Env vars"
+    },
+    "l3wEmogn8U": {
+      "english": "Line {line} repeats a name. Remove one of the two to save."
+    },
+    "Lbrx/FOelI": {
+      "english": "Sleep"
+    },
+    "LGy8MbaAMf": {
+      "english": "Hidden. Type a new value to replace it."
+    },
+    "LIlWPid/dX": {
+      "english": "Sign-in"
+    },
+    "LJDjhISeCY": {
+      "english": "Couldn’t save settings.json. Open it in a text editor instead."
+    },
+    "lmSKh2ND5U": {
+      "english": "Auto mode"
+    },
+    "LNYwMZ5qtW": {
+      "english": "SSH hosts"
+    },
+    "LPhzS7thi2": {
+      "english": "Your organization sets these for the whole app, not only for Claude Code. You can’t change them in the app."
+    },
+    "lpV3Ygh4OH": {
+      "english": "{key} can’t be changed here. Open the file in a text editor instead."
+    },
+    "lyVml8vIyb": {
+      "english": "settings.json changed on disk since you started editing. Keeping your changes replaces the new version when you save."
+    },
+    "mc7mnGn61q": {
+      "english": "This file can’t be shown here. Open it in a text editor instead."
+    },
+    "Mnuq124XsM": {
+      "english": "Couldn’t update the list. Try again."
+    },
+    "mo6AMt+T7o": {
+      "english": "Address comments"
+    },
+    "MoAjWUV0jP": {
+      "english": "Browser tabs keep cookies and logins across restarts in one saved browser shared by every session and Cowork. Per session gives each Code session its own copy instead, so sessions never see each other’s logins."
+    },
+    "nL2sKMeR6A": {
+      "english": "Adding plugins"
+    },
+    "NShGei0Ifc": {
+      "english": "HTML, images, PDFs, and videos Claude writes open in the built-in browser."
+    },
+    "OHLefiCsSJ": {
+      "english": "New"
+    },
+    "OvzONl52rs": {
+      "english": "Off"
+    },
+    "owhSiC5sAA": {
+      "english": "Your organization sets these for Claude Code on this computer. You can’t change them in the app. Your organization may manage other settings that aren’t listed here."
+    },
+    "owMmMPFani": {
+      "english": "Managed settings file on this computer"
+    },
+    "p8hBzkKibh": {
+      "english": "Add the comma"
+    },
+    "pFAA1bn62c": {
+      "english": "Per session"
+    },
+    "q/mobCkZ77": {
+      "english": "On · can’t start"
+    },
+    "QDt9bBkU8j": {
+      "english": "Automatic updates"
+    },
+    "QI4yy6zTI9": {
+      "english": "Allowed connector tools"
+    },
+    "qKZwEx+vEM": {
+      "english": "Model"
+    },
+    "QLxsGciv4c": {
+      "english": "Auto-fix CI"
+    },
+    "qSXeknEQNx": {
+      "english": "Device management by your IT team"
+    },
+    "QW+Q5NHmeF": {
+      "english": "Clear all"
+    },
+    "qxg3uofR4d": {
+      "english": "Access"
+    },
+    "rbrahOGMC3": {
+      "english": "Close"
+    },
+    "rlOV31zhNT": {
+      "english": "Mobile simulators"
+    },
+    "rr2gKyge2A": {
+      "english": "{key} can’t be saved with other changes. Save it on its own."
+    },
+    "rtbNQQ2C8O": {
+      "english": "Manage"
+    },
+    "rwNAjUGVB3": {
+      "english": "Extensions installed from the Chrome Web Store into the built-in browser."
+    },
+    "Ss6oG7cwyV": {
+      "english": "Create your first cloud environment"
+    },
+    "t0/eJhOYNF": {
+      "english": "Upgrade to Max or Pro"
+    },
+    "THIHQdg1gY": {
+      "english": "Any host"
+    },
+    "tSgjHKiidS": {
+      "english": "Remove {tool} on {host}"
+    },
+    "uDMSR+gnHL": {
+      "english": "Pull requests"
+    },
+    "Ufbsn7/iB3": {
+      "english": "Bypass permissions mode"
+    },
+    "ukQpDs7M+0": {
+      "english": "Folder"
+    },
+    "UnmtjETgRd": {
+      "english": "{key} has a hidden value, so this change can’t be saved here. Type the value again, or open the file in a text editor."
+    },
+    "UVLt0DocgZ": {
+      "english": "New sessions start with these. You can change them in a session."
+    },
+    "uzyHJA3ZcN": {
+      "english": "Sessions on this computer"
+    },
+    "ve8GcWzVyt": {
+      "english": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster through natural language commands."
+    },
+    "VKAcMOD+00": {
+      "english": "Remove {tool}"
+    },
+    "vKMj39KhGw": {
+      "english": "Claude Code",
+      "retainReason": "The product name is preserved."
+    },
+    "w2AaFT5b5b": {
+      "english": "Until quit"
+    },
+    "wEQDC6Wv3/": {
+      "english": "Edit"
+    },
+    "WNg0AcSDmr": {
+      "english": "Keep your changes"
+    },
+    "WpfbkSqs/S": {
+      "english": "Couldn’t save the setting. Try again."
+    },
+    "wQ4gy47uGj": {
+      "english": "{tool} ({server})",
+      "retainReason": "The tool and server identifiers are dynamic and the format has no prose."
+    },
+    "Wq7kmqvTqf": {
+      "english": "Prefix added to branch names for both local and cloud sessions."
+    },
+    "WUV28A6Pf2": {
+      "english": "Saving…"
+    },
+    "wUV2EbNd4F": {
+      "english": "Auto-fix pull requests"
+    },
+    "X1SaEoy3ap": {
+      "english": "Limited"
+    },
+    "XcZr2dKC7W": {
+      "english": "Open in editor"
+    },
+    "xPocsFdsxB": {
+      "english": "Download for macOS"
+    },
+    "YBA2cIAsVR": {
+      "english": "Mostly skipped"
+    },
+    "YfEYQaJKoR": {
+      "english": "Managed settings file"
+    },
+    "yH+6o5eMkW": {
+      "english": "Reload file"
+    },
+    "YPZQL42iXO": {
+      "english": "App settings from your organization"
+    },
+    "YqtTuGqE+x": {
+      "english": "This looks like an access token. Use a short word instead, such as your name. If it’s real, revoke it where you created it."
+    },
+    "yUsyxi1gKs": {
+      "english": "Android Emulator"
+    },
+    "yVPKfWxps3": {
+      "english": "Auto-archive after PR merge or close"
+    },
+    "YvxPSsJljR": {
+      "english": "Limited"
+    },
+    "Zh+5A6yahu": {
+      "english": "On"
+    },
+    "ZhsDppRamc": {
+      "english": "Tool"
+    },
+    "ztHNjqJY9S": {
+      "english": "Let Claude verify your changes in Android emulators on this computer: running your app, driving it through flows, and capturing screenshots and recordings. You will be asked before Claude uses each device. When off, Claude doesn’t get its emulator tools, and you can still use the emulator in the app yourself."
+    },
+    "0IQeTnXtHC": {
+      "english": "Runs commands from Claude Code in an isolated sandbox. Applies to new sessions."
+    },
+    "0NkANphHwB": {
+      "english": "On this computer"
+    },
+    "18n2DsPCUH": {
+      "english": "Badge only"
+    },
+    "3gGmRbluko": {
+      "english": "Your Claude Code settings on this computer, such as permissions, environment variables, and output style. The terminal uses them too."
+    },
+    "3SBJtWgrE1": {
+      "english": "Flash the taskbar button when Claude needs your attention and the app isn’t focused."
+    },
+    "5aXXYahHot": {
+      "english": "Couldn’t save this setting."
+    },
+    "5oTa1gWQsk": {
+      "english": "Allowed egress hosts"
+    },
+    "9ealLcIajw": {
+      "english": "How Claude structures its responses in Code sessions. Applies to new sessions; the session menu can override it for a single session."
+    },
+    "a2x7WBrCii": {
+      "english": "Doesn’t block commands while the sandbox can’t start on this computer."
+    },
+    "A5jaDnwkAN": {
+      "english": "Turning this on asks for administrator permission once."
+    },
+    "BipinL/AAU": {
+      "english": "Your organization turns on strict sandbox mode for sessions started from this app."
+    },
+    "dnMG5c8GDx": {
+      "english": "Where to store Git worktrees for isolated coding sessions on this computer. SSH sessions use the Worktree folder setting on each SSH connection."
+    },
+    "dsoj3T5PrP": {
+      "english": "{type} notification level"
+    },
+    "du1laW45Py": {
+      "english": "Never"
+    },
+    "eI3zYFFnpz": {
+      "english": "Inside project"
+    },
+    "eJ5KSCy4t3": {
+      "english": "Doesn’t block commands while the sandbox can’t start on this computer, so they run outside it. Kept on for sessions started from this app."
+    },
+    "EJDdYg2Lv+": {
+      "english": "Managed by Claude Code"
+    },
+    "FgbOME4HwP": {
+      "english": "Show a suggested next prompt in the message box after Claude replies. Suggestions add a little to your usage."
+    },
+    "fTtpfK7jTX": {
+      "english": "Sandbox setup is managed by your organization."
+    },
+    "g50rCG4HS7": {
+      "english": "Choose folder…"
+    },
+    "Gc29hRlX+O": {
+      "english": "Kept on by the app’s configuration. When {egressHosts} is set, commands can reach only the hosts it lists. When it isn’t, they may have no network. Change it and {folders} under Capabilities in <link>Setup</link>."
+    },
+    "HG5KdMNuqG": {
+      "english": "Sessions"
+    },
+    "HOH5mdam48": {
+      "english": "Bounce the Dock icon when Claude needs your attention and the app isn’t focused."
+    },
+    "I2OIhGgGfr": {
+      "english": "Suggestions stay hidden while Claude’s summary and next steps are showing."
+    },
+    "I4Pns1jqKm": {
+      "english": "Available when Permission requests or Questions isn’t set to Off."
+    },
+    "IjR36HJptk": {
+      "english": "Available when Local sandbox is on"
+    },
+    "IoqC8Soln9": {
+      "english": "Blocks commands that can’t run inside the sandbox (ssh, for example) instead of running them outside it or asking you. Applies to every Claude Code session on this computer, including the terminal, unless a project’s own settings override it."
+    },
+    "KFXnxwpJKI": {
+      "english": "Opening settings.json"
+    },
+    "KgSix/c4Nx": {
+      "english": "Flash the app icon when Claude needs your attention and the app isn’t focused."
+    },
+    "kL/6QCsKVo": {
+      "english": "Couldn’t open settings.json. Open it in a text editor instead."
+    },
+    "LgOn+eqbzQ": {
+      "english": "Managed by your organization"
+    },
+    "M/TDplXStW": {
+      "english": "Banners"
+    },
+    "muG6nXGjxD": {
+      "english": "Blocks commands that can’t run inside the sandbox (ssh, for example) instead of running them outside it or asking you. Kept on for sessions started from this app."
+    },
+    "oidrNJRDGq": {
+      "english": "The sandbox isn’t available on this computer."
+    },
+    "P8gP5mOyCi": {
+      "english": "Setting up..."
+    },
+    "qLYfViIEHj": {
+      "english": "Open"
+    },
+    "QOVYFbj/Ul": {
+      "english": "Lets sessions and scheduled tasks use Bypass permissions, where Claude skips all permission checks. That’s risky: it can lead to data loss, system corruption, or data exfiltration, for example through prompt injection. <link>See best practices for safe usage</link>"
+    },
+    "R7mR0aUYag": {
+      "english": "Setup didn’t finish."
+    },
+    "T4VxQNSBvZ": {
+      "english": "Loading…"
+    },
+    "uZ1nU9VYV7": {
+      "english": "Applies to new sessions."
+    },
+    "WyTl6LO1P6": {
+      "english": "Edit"
+    },
+    "xcWsw2T0kk": {
+      "english": "{count, plural, one {# day} other {# days}}"
+    },
+    "y3gym+4SMI": {
+      "english": "Allowed workspace folders"
+    },
+    "/e+HRBfvNY": {
+      "english": "Close the other browser pane first."
+    },
+    "/K7kWSQr/o": {
+      "english": "New activity from Claude in another tab"
+    },
+    "0mkpVhhrB/": {
+      "english": "Moved to the top right"
+    },
+    "1gYjWQ/LxN": {
+      "english": "Minimize works once a page has loaded."
+    },
+    "8KRQlGb0vA": {
+      "english": "Hide minimized browser"
+    },
+    "8PXf/sZlLj": {
+      "english": "Browser:"
+    },
+    "AQlZ3MxfFT": {
+      "english": "New activity"
+    },
+    "auQ7A5O0y6": {
+      "english": "Open minimized"
+    },
+    "BHEz0toIYj": {
+      "english": "Moved to the bottom left"
+    },
+    "h2SlPj+dQ9": {
+      "english": "“{title}” collapsed to make room"
+    },
+    "hXuNDjlkkB": {
+      "english": "Hide minimized terminal"
+    },
+    "IB6Za76ob+": {
+      "english": "Minimize works once Claude has finished in the browser pane."
+    },
+    "Ix9DUV5IAa": {
+      "english": "Hide minimized side chat"
+    },
+    "Iz5hzaZr0U": {
+      "english": "Expand the browser pane to change the page size."
+    },
+    "kdkGM8X0N/": {
+      "english": "Moved to the bottom right"
+    },
+    "Ktl9LvrtHu": {
+      "english": "Move {title}"
+    },
+    "lLIRiwkzhr": {
+      "english": "The preview is paused while Claude works in another tab."
+    },
+    "LV9OxgnWlx": {
+      "english": "The preview is no longer updating."
+    },
+    "OmhOQ51D7B": {
+      "english": "Kept terminal minimized"
+    },
+    "orkTsqL0Rq": {
+      "english": "Viewport: {size}"
+    },
+    "q05tiN9R/F": {
+      "english": "Expand {page}"
+    },
+    "svxgKb+r34": {
+      "english": "Minimize isn’t available for this page. Try another tab."
+    },
+    "tvL/kD3Qbf": {
+      "english": "Terminal already on screen"
+    },
+    "xyRUzIfMbw": {
+      "english": "Arrow keys move it to another corner."
+    },
+    "ZzmVeiwFxD": {
+      "english": "Moved to the top left"
+    },
+    "/+km2w2UnQ": {
+      "english": "git worktree",
+      "retainReason": "The Git command used as a search keyword is preserved."
+    },
+    "/+WjRhGY9p": {
+      "english": "Maximum width of the transcript and composer columns."
+    },
+    "/2UegjsIBr": {
+      "english": "Summary and next steps"
+    },
+    "/GQqZR3fSJ": {
+      "english": "Default transcript view"
+    },
+    "/jFmdFrLzq": {
+      "english": "Output style"
+    },
+    "0BmsDuKmXx": {
+      "english": "Automatically archive local sessions after a period of no activity. Sessions that are running or have background work are never archived, and a worktree with uncommitted changes is kept on disk for a while."
+    },
+    "0hZQWbevIb": {
+      "english": "concise"
+    },
+    "0stXsMnc5S": {
+      "english": "Ask me"
+    },
+    "11dcmEUnD8": {
+      "english": "monospace"
+    },
+    "1E0BfOWkua": {
+      "english": "terse"
+    },
+    "26kOE02+JO": {
+      "english": "editor font size"
+    },
+    "27JV/WKOdz": {
+      "english": "Connect new sessions to Remote Control"
+    },
+    "2YChxhwK1R": {
+      "english": "Prevent your computer from sleeping while a Code session is running, so long tasks can finish. Your display can still turn off. Closing the laptop lid will still put it to sleep."
+    },
+    "3RTPOl/2lY": {
+      "english": "settings.json",
+      "retainReason": "The configuration filename is preserved."
+    },
+    "450Fty8ldn": {
+      "english": "None"
+    },
+    "4d3Z8BUrOA": {
+      "english": "line length"
+    },
+    "5VswgHgAVi": {
+      "english": "Code font size"
+    },
+    "6/sAAh+NIB": {
+      "english": "Claude needs your approval to use a tool."
+    },
+    "7vas0HJwrr": {
+      "english": "Permission requests"
+    },
+    "a1css8EFX4": {
+      "english": "taskbar flash"
+    },
+    "aFCUCfaD+M": {
+      "english": "Claude finished and is waiting for your input."
+    },
+    "ChdfQSgNgJ": {
+      "english": "Medium"
+    },
+    "cU7ff1IrXY": {
+      "english": "Worktree location"
+    },
+    "CxP7pGz7eL": {
+      "english": "brief"
+    },
+    "cy4MJLH4hi": {
+      "english": "sounds"
+    },
+    "cZjj9B8v/L": {
+      "english": "dock bounce"
+    },
+    "DZ53wWxu3B": {
+      "english": "Switch models when a message is flagged"
+    },
+    "E4l5E2QoYp": {
+      "english": "Claude is asking you to choose between options."
+    },
+    "e5Dx0rKKfW": {
+      "english": "Verbose"
+    },
+    "EcEP8qH6+A": {
+      "english": "Keep computer awake while Claude works"
+    },
+    "FAZpmxbq/W": {
+      "english": "Allow bypass permissions mode"
+    },
+    "fdJ9TUy4Q4": {
+      "english": "Always do it here"
+    },
+    "gLJ1/EERCS": {
+      "english": "Always start a new session"
+    },
+    "Go5gcp7twi": {
+      "english": "The view sessions open in. Picking a view from a session’s Transcript view menu changes only that session."
+    },
+    "IwE1hujUut": {
+      "english": "Show Claude’s short summary and suggested next steps after Claude finishes. Applies to new sessions."
+    },
+    "juf3Yv0pMD": {
+      "english": "font family"
+    },
+    "kmJEqpMcAS": {
+      "english": "Notification sound"
+    },
+    "KrvxKoClp1": {
+      "english": "Your Claude Code settings on this computer, such as permissions, environment variables, and output style. The terminal uses them too. If there isn’t a file yet, opening it creates one."
+    },
+    "KV/9HvLgtb": {
+      "english": "Questions"
+    },
+    "L3orNe9gpJ": {
+      "english": "Draw attention on notifications"
+    },
+    "lmAgsGUN9g": {
+      "english": "When you ask for an unrelated task"
+    },
+    "moEfZ8i+n2": {
+      "english": "Strict sandbox mode"
+    },
+    "N6ISBJGFvY": {
+      "english": "terminal font size"
+    },
+    "nBnf08cIsu": {
+      "english": "Switch models in Claude Code on this computer"
+    },
+    "nlukReE26U": {
+      "english": "editor font"
+    },
+    "nWcwwjH6U2": {
+      "english": "System sound"
+    },
+    "OIHwK7PmyT": {
+      "english": "Played when an OS banner is shown."
+    },
+    "oIN0FTiMLG": {
+      "english": "Code font"
+    },
+    "oogxH3q75G": {
+      "english": "Thinking"
+    },
+    "OQGjpEvqQY": {
+      "english": "A task that isn’t part of what a session is doing can run in its own linked session. Choose whether Claude asks each time, keeps it in the session you typed it in, or opens a linked session for it."
+    },
+    "P0gQiUc0+j": {
+      "english": "Where to store Git worktrees for isolated coding sessions on this computer."
+    },
+    "pmIAmFOt1l": {
+      "english": "Task complete"
+    },
+    "qo/94GeBdH": {
+      "english": "line width"
+    },
+    "ShBua1Jabk": {
+      "english": "Settings file"
+    },
+    "sLed/DhFoo": {
+      "english": "Keep awake on battery power"
+    },
+    "StvyQfdEqi": {
+      "english": "Let Claude run multiple agents in parallel for complex tasks. Workflows can use a lot of your usage limit quickly."
+    },
+    "SZsVzKkgyj": {
+      "english": "prevent sleep"
+    },
+    "TDz8AOh3++": {
+      "english": "Wide"
+    },
+    "TjBfy6q7V2": {
+      "english": "Sessions you start on this computer connect to Remote Control automatically, so you can continue them from other devices."
+    },
+    "u1ju9/4+XS": {
+      "english": "Applies to open files, diffs, code blocks, command output, and the terminal."
+    },
+    "V0eXqTFDC+": {
+      "english": "Dynamic workflows"
+    },
+    "Va2aVQRIyJ": {
+      "english": "Archive inactive sessions"
+    },
+    "vc8werC57E": {
+      "english": "Transcript width"
+    },
+    "vKKtEds9sW": {
+      "english": "Set a custom monospace font for code and terminal."
+    },
+    "XZuN8Fgklz": {
+      "english": "Local sandbox"
+    },
+    "Ycs9ItkCdU": {
+      "english": "Narrow"
+    },
+    "ygPbfAR2kQ": {
+      "english": "When a message is flagged, switch without asking. When off, Claude asks first, or stops if it can’t ask."
+    },
+    "yv8cErb+k7": {
+      "english": "Normal"
+    },
+    "z4UQ6irU/7": {
+      "english": "column width"
+    },
+    "zuxfd4yd/M": {
+      "english": "response style"
+    },
+    "+9Y66VlT9i": {
+      "english": "Move to project"
+    },
+    "+G6/w5tqeq": {
+      "english": "This session is still working or needs your input."
+    },
+    "4nePGa0Xe8": {
+      "english": "Nested under {title}"
+    },
+    "4nONiiddCv": {
+      "english": "Open in"
+    },
+    "64Hq/+q+KI": {
+      "english": "Mark as read"
+    },
+    "6FyefOPgs8": {
+      "english": "Continue in cloud"
+    },
+    "7m+xur1GM0": {
+      "english": "File manager"
+    },
+    "7nIe3545al": {
+      "english": "Go to scheduled task"
+    },
+    "96GJ5wSQam": {
+      "english": "No matches"
+    },
+    "Ag1TzTm++9": {
+      "english": "Split view"
+    },
+    "AJ2W7itqO2": {
+      "english": "Pin"
+    },
+    "aWZzyB3FYG": {
+      "english": "Search sessions"
+    },
+    "B2B5sIxbna": {
+      "english": "Edit cloud environment"
+    },
+    "CapHOIPauL": {
+      "english": "Keep computer awake"
+    },
+    "cumvSICF35": {
+      "english": "Unpinned {count, plural, one {# session} other {# sessions}}"
+    },
+    "D3yzl2PiJD": {
+      "english": "Explorer"
+    },
+    "dl233Nel2Q": {
+      "english": "To share this session, continue it in the cloud."
+    },
+    "DQdW9E6p2Q": {
+      "english": "Set model for {count}"
+    },
+    "FPJlgifNwD": {
+      "english": "Rename"
+    },
+    "ftDYZo4V2C": {
+      "english": "Unarchive"
+    },
+    "GE7Vqpsyct": {
+      "english": "Terminal"
+    },
+    "geFUpymS6v": {
+      "english": "Finder"
+    },
+    "gkoSAmTJDl": {
+      "english": "Delete {count}"
+    },
+    "gkvdf7tU5r": {
+      "english": "No projects yet"
+    },
+    "gwioL6TMsw": {
+      "english": "This session can’t be shared from here. Start a cloud session to share your work."
+    },
+    "hjmtm/nNLv": {
+      "english": "Mark {count} as read"
+    },
+    "ID9MKARV89": {
+      "english": "Fork"
+    },
+    "J2D0+ihfKQ": {
+      "english": "Mark as completed"
+    },
+    "jBQAwvukAZ": {
+      "english": "Unarchiving…"
+    },
+    "JdqAgc2NFS": {
+      "english": "Pin {count}"
+    },
+    "k/1sa+m76H": {
+      "english": "Unpin {count}"
+    },
+    "K3r6DQW7h+": {
+      "english": "Delete"
+    },
+    "l7jQfhDtOr": {
+      "english": "New style…"
+    },
+    "lbr3Lq2Lnm": {
+      "english": "Copy link"
+    },
+    "nCtIWRAHZS": {
+      "english": "Couldn’t load this menu’s actions, so nothing was changed."
+    },
+    "NOMnBofwOT": {
+      "english": "Archive"
+    },
+    "nR6dLhVwqy": {
+      "english": "Unpin"
+    },
+    "OcHw9o00qo": {
+      "english": "Go to routine"
+    },
+    "oIGoNawMHy": {
+      "english": "Open PR"
+    },
+    "OKhRC6eWRw": {
+      "english": "Share"
+    },
+    "pVa0LkY9SK": {
+      "english": "Pause session"
+    },
+    "q/JBTY6wmN": {
+      "english": "Couldn’t load sessions."
+    },
+    "QhJxtbMJfB": {
+      "english": "Archive {count}"
+    },
+    "qHSVoA5wlM": {
+      "english": "Unarchive {count}"
+    },
+    "rjl8lfaUv3": {
+      "english": "Transcript view"
+    },
+    "SR19nKO/BD": {
+      "english": "Desktop app"
+    },
+    "SthTYhQI7S": {
+      "english": "This session can’t continue in the cloud right now."
+    },
+    "sV6iwgg5Ym": {
+      "english": "No sessions to nest under"
+    },
+    "SVwJTM5AmL": {
+      "english": "Export"
+    },
+    "UmH4IX1ER9": {
+      "english": "Mark {count} as unread"
+    },
+    "vLAPJDu9y6": {
+      "english": "Mark as unread"
+    },
+    "WiK8lbCHYS": {
+      "english": "Couldn’t nest the session. Try again."
+    },
+    "WSsMvxMSFD": {
+      "english": "Nest under"
+    },
+    "XP5vxiZixk": {
+      "english": "Detach to top level"
+    },
+    "XzejZSc1R2": {
+      "english": "New window"
+    },
+    "3srRCx1nFt": {
+      "english": "Cloud sessions couldn’t be checked. Try again in a moment."
+    },
+    "7xQcYMI7wE": {
+      "english": "Next Waiting Session"
+    },
+    "IgMAIsTZf5": {
+      "english": "No other recent sessions are waiting for you."
+    },
+    "nD79DH/0nt": {
+      "english": "Sessions are still loading. Try again in a moment."
+    },
+    "XI2sCFv86H": {
+      "english": "No other sessions are waiting for you."
+    },
+    "+dSqqENVlS": {
+      "english": "{n, plural, one {a task} other {# tasks}}"
+    },
+    "+fp+DtoSjk": {
+      "english": "a plan"
+    },
+    "0YKgctCVlO": {
+      "english": "todos"
+    },
+    "1gWug2Ms4e": {
+      "english": "{n, plural, one {a session} other {# sessions}}"
+    },
+    "21dY2/KScU": {
+      "english": "updated"
+    },
+    "356GNzCez5": {
+      "english": "committed and pushed"
+    },
+    "3iaQ8ScsCz": {
+      "english": "tried to message"
+    },
+    "3r//FeFPl3": {
+      "english": "searched"
+    },
+    "5+tW8GNGYS": {
+      "english": "{n, plural, one {a file} other {# files}}"
+    },
+    "53D/7GCrz1": {
+      "english": "searched"
+    },
+    "7EeGoXCfmo": {
+      "english": "{n, plural, one {a notification} other {# notifications}}"
+    },
+    "7pg6frPbXC": {
+      "english": "started"
+    },
+    "7znZDW62iy": {
+      "english": "deleted"
+    },
+    "APY84wWUD1": {
+      "english": "pushed"
+    },
+    "AzukaUfeSB": {
+      "english": "proposed"
+    },
+    "BOuONVKI+L": {
+      "english": "{n, plural, one {a tool} other {# tools}}"
+    },
+    "dvXOXysL6p": {
+      "english": "tried to read"
+    },
+    "eibTnaMg7X": {
+      "english": "{n, plural, one {another session} other {# other sessions}}"
+    },
+    "F5fScCuKz+": {
+      "english": "created"
+    },
+    "f96k6P6CWe": {
+      "english": "messaged"
+    },
+    "fYBIVTb/0n": {
+      "english": "viewed"
+    },
+    "Gki7FwvbVc": {
+      "english": "for files"
+    },
+    "ILlDXHSMVE": {
+      "english": "edited"
+    },
+    "j4cDVMGpIa": {
+      "english": "tried to save"
+    },
+    "LEJSZK6o/v": {
+      "english": "Running {count, plural, one {# subagent} other {# subagents}}"
+    },
+    "lMf2itLZ0D": {
+      "english": "sent"
+    },
+    "Nz3zI3ICwf": {
+      "english": "tried to edit"
+    },
+    "odZWLcWJ1J": {
+      "english": "Checked memory"
+    },
+    "OMQPoLLw5A": {
+      "english": "{words} {n, plural, one {# time} other {# times}}"
+    },
+    "Op7CRtvL4Q": {
+      "english": "{n, plural, one {proposed a change to} other {proposed changes to}}"
+    },
+    "os2DPnVWre": {
+      "english": "{n, plural, one {a subagent} other {# subagents}}"
+    },
+    "r59ne9ePgr": {
+      "english": "tried to fetch"
+    },
+    "s4gQZeU7D2": {
+      "english": "{n, plural, one {the worktree} other {# worktrees}}"
+    },
+    "Sa7VUVHx6C": {
+      "english": "tried to write"
+    },
+    "seA1PJfVoi": {
+      "english": "{n, plural, one {a page} other {# pages}}"
+    },
+    "T0PURBrLIF": {
+      "english": "tried to recall"
+    },
+    "TrhMIbhFbH": {
+      "english": "moved to"
+    },
+    "ujRFaUeV4/": {
+      "english": "ran"
+    },
+    "ULF17c+6su": {
+      "english": "{n, plural, one {an artifact} other {# artifacts}}"
+    },
+    "uP7tlXseas": {
+      "english": "suggested"
+    },
+    "vFiCPAqX2A": {
+      "english": "used"
+    },
+    "vyvqc1MiRx": {
+      "english": "{n, plural, one {a command} other {# commands}}"
+    },
+    "WRlMAK2hN+": {
+      "english": "tried to search"
+    },
+    "WVp7GWMCSj": {
+      "english": "tried to delete"
+    },
+    "Wy1OjXKew9": {
+      "english": "{n, plural, one {a worktree} other {# worktrees}}"
+    },
+    "xh2bkrlyzo": {
+      "english": "read"
+    },
+    "xX14rECk4J": {
+      "english": "code"
+    },
+    "z3L7Q1AaJq": {
+      "english": "left"
+    },
+    "z4NoIKnfC+": {
+      "english": "committed"
+    },
+    "zflqEthqRz": {
+      "english": "fetched"
+    },
+    "Zm3+ksrAQN": {
+      "english": "searched"
+    },
+    "zQvWbUfIet": {
+      "english": "tried to run"
+    },
+    "zv/vRnVi3+": {
+      "english": "{n, plural, one {a notebook} other {# notebooks}}"
+    },
+    "ZXvM0jgUKH": {
+      "english": "{n, plural, one {the web} other {the web # times}}"
     }
   }
 }

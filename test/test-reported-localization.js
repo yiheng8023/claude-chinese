@@ -49,6 +49,23 @@ const labels = {
   fz0z4cb6fQ: '套餐', 'P6EE/aQ7SS': 'Token 用量', ZON8uMn14w: '个 Token'
 };
 for (const [id, text] of Object.entries(labels)) assert.equal(zh[id], text, `Reported UI label ${id}`);
+assert.equal(zh.qbSSn3IFFx, '已允许申请提高限额', 'Limit increase settings must not display a slash-command tooltip');
+assert.equal(zh['3/wF0Go5Hm'], '斜杠命令', 'The command menu translates its label');
+assert.equal(zh['SRfvtxpa+5'], '仅在本地会话中可用', 'Local-only command availability uses its own message');
+assert.match(zh.z7VbR5tywS, /(?:^|\s)\/fork(?=\s|$)/, 'The command help preserves the /fork spelling');
+assert.equal(zh.OHBd9phuGo, '已归档');
+assert.equal(zh.qSMN007JE4, '全部');
+assert.equal(zh['CZffe+47ba'], '不限时间');
+assert.equal(zh['1gYjWQ/LxN'], '页面加载后即可最小化。');
+assert.equal(zh['Lbrx/FOelI'], '休眠');
+assert.equal(zh['3RTPOl/2lY'], 'settings.json');
+assert.match(zh.KrvxKoClp1, /如果文件尚不存在，打开时会创建。$/);
+assert.equal(require('../dict/zh-CN.json')['X1Mdz+moJM'], '重置窗口位置');
+assert.equal(zh.WSsMvxMSFD, zh.Q2QyZ42lOG, 'Both session nesting menus use the same label');
+assert.equal(zh['7xQcYMI7wE'], '下一个待处理会话');
+assert.equal(zh.DAwBVhLq3m, zh['7xQcYMI7wE'], 'The Go menu and the command palette use the same waiting-session label');
+assert.equal(zh['356GNzCez5'], '已提交并推送');
+assert.equal(zh.vyvqc1MiRx, '{n, plural, one {一条命令} other {# 条命令}}');
 const menuBadge = JS_LITERAL_PATCHES.find(patch => patch.id === 'effort-menu-recommended-badge');
 assert.equal(menuBadge.intlLayer, 'dynamic');
 assert.equal(require('../dict/dynamic-zh-CN.json')[menuBadge.intlKey], '推荐', 'The new native dynamic badge must have its translation');

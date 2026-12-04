@@ -76,7 +76,7 @@
 
 18.19841.1 补齐 57 条原生外壳文案和 683 条界面文案，为 59 处限定文案补丁适配新版模块，并补译 75 篇第三方推理展开说明。本版随附 Claude Code 2.1.334。自行管理 Claude Code 的 SSH 主机需同步该版本。[桌面端更新日志](https://claude.com/docs/cowork/changelog#v18-19841-1) · [配置更新日志](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-19841-1)
 
-`npm run audit:ui` 核查 18.19841.1 中已审阅的 55 个模块、2,379 条界面消息及原始源码指纹。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
+`npm run audit:ui` 核查 18.19841.1 中已审阅的 62 个模块、2,748 条界面消息及原始源码指纹。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
 
 Code 的 `Routines` 是 `Scheduled tasks` 的旧名，同一功能的标题、操作和提示统一译为“定时任务”。原文区分本地、云端或不同触发方式时，译文保留这些区别。[Claude Code 定时任务](https://code.claude.com/docs/en/routines)
 

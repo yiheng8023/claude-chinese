@@ -75,7 +75,7 @@ The 6.28899.6 update adds 13 translations for new messages, the SSH session pick
 
 The 18.19841.1 update adds 57 native Shell strings, 683 interface strings, and 75 expanded help translations for third-party inference. It updates the module scopes for 59 context-specific translations. The build bundles Claude Code 2.1.334. Self-managed SSH hosts also need this version. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-19841-1) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-19841-1)
 
-`npm run audit:ui` checks the original source fingerprints for 55 reviewed modules and 2,379 UI messages in 18.19841.1. Account, model and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
+`npm run audit:ui` checks the original source fingerprints for 62 reviewed modules and 2,748 UI messages in 18.19841.1. Account, model and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
 
 Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and notices for the same feature now use the same Chinese term, 定时任务. The translation preserves distinctions between local and cloud tasks and between trigger types. [Claude Code scheduled tasks](https://code.claude.com/docs/en/routines)
 

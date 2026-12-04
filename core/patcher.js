@@ -10,6 +10,7 @@ const { execSync, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const asar = require('@electron/asar');
 const { patchShellLocale } = require('./shell-locale');
+const { patchShellDeveloperUi } = require('./shell-developer-ui');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
@@ -987,7 +988,7 @@ function applyPatchDirect(options = {}) {
               for (const f of jsFiles) {
                 const fullF = path.join(viteBuildDir, f);
                 let content = fs.readFileSync(fullF, 'utf8');
-                const patched = patchShellLocale(content);
+                const patched = patchShellLocale(patchShellDeveloperUi(content));
                 shellLocaleMaps += patched.mapCount;
                 if (patched.content !== content) {
                   const syntax = validateJsSyntax(patched.content);
