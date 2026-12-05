@@ -737,12 +737,12 @@ function applyPatchUnlocked(options) {
       if (options.allowElevation === false) return { success: false, code: 'WRITE_PERMISSION_REQUIRED', error: '目录写权限不足，请以管理员身份运行安装脚本。' };
       if (!grantPermissions(info.resourcesPath)) return { success: false, error: '目录写权限不足，请以管理员身份运行安装脚本。' };
     }
-    return applyAsarTransaction(info, options, applyPatchDirect);
+    return applyAsarTransaction(info, options, staged => applyPatchDirect(staged, true));
   }
   return applyPatchDirect(options);
 }
 
-function applyPatchDirect(options = {}) {
+function applyPatchDirect(options, stagedAsar = false) {
   const info = getClaudeInstallation(options.customPath);
 
   if (!info.installPath || !info.resourcesPath) {
@@ -772,6 +772,9 @@ function applyPatchDirect(options = {}) {
   const resDir = info.resourcesPath;
   const asarPath = path.join(resDir, 'ion-dist.asar');
   const isAsarMode = fs.existsSync(asarPath);
+  if (isAsarMode !== stagedAsar) {
+    return { success: false, error: '客户端资源布局已变化，请重新运行安装。' };
+  }
   const assetsDir = path.join(resDir, 'ion-dist', 'assets', 'v1');
   const i18nDir = path.join(resDir, 'ion-dist', 'i18n');
   const dynDir = path.join(i18nDir, 'dynamic');
@@ -876,26 +879,14 @@ function applyPatchDirect(options = {}) {
     // 方案 A: ASAR 模式 (Claude 4.x 封装架构)
     // -------------------------------------------------------------
     if (isAsarMode) {
-      const asarBakPath = path.join(resDir, 'ion-dist.asar.orig.bak');
-      const exeBakPath = path.join(appDir, 'claude.exe.orig.bak');
-
-      // 1. 首次创建纯净出厂备份
-      if (fs.existsSync(exePath) && !fs.existsSync(exeBakPath)) {
-        fs.copyFileSync(exePath, exeBakPath);
-      }
-      if (!fs.existsSync(asarBakPath)) {
-        fs.copyFileSync(asarPath, asarBakPath);
-      }
-
-      // 2. 提取源永远优先使用纯净出厂备份，保证幂等与基线纯度
-      const sourceAsar = fs.existsSync(asarBakPath) ? asarBakPath : asarPath;
-      const retiredIon = retiredTranslations('ion', getRawHeaderSha256(sourceAsar));
-      const tmpWorkDir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-ion-dist-'));
+      // The transaction stages a verified original set and owns backups and rollback.
+      const retiredIon = retiredTranslations('ion', getRawHeaderSha256(asarPath));
+      const tmpWorkDir = fs.mkdtempSync(path.join(appDir, 'repack-'));
       const tmpExtractDir = path.join(tmpWorkDir, 'ion');
       fs.mkdirSync(tmpExtractDir);
 
       try {
-        asar.extractAll(sourceAsar, tmpExtractDir);
+        asar.extractAll(asarPath, tmpExtractDir);
 
         // 3. 注入前端 JS 资源
         const tmpAssets = path.join(tmpExtractDir, 'assets', 'v1');
@@ -947,18 +938,10 @@ function applyPatchDirect(options = {}) {
 
         // 6. 注入 Shell 外壳菜单到 app.asar (解决 4.x 下 File/Edit/View/Help 等系统菜单显示为英文的问题)
         const appAsarPath = path.join(resDir, 'app.asar');
-        const appAsarBakPath = path.join(resDir, 'app.asar.orig.bak');
         let newAppAsarTmp = null;
         let newAppSha256 = null;
 
-        if (fs.existsSync(appAsarPath) || fs.existsSync(appAsarBakPath)) {
-          if (fs.existsSync(appAsarBakPath)) {
-            // 确保以官方纯净原版为基准进行解压，消除历史残缺注入干扰
-            fs.copyFileSync(appAsarBakPath, appAsarPath);
-          } else {
-            fs.copyFileSync(appAsarPath, appAsarBakPath);
-          }
-
+        if (fs.existsSync(appAsarPath)) {
           const tmpAppExtract = path.join(tmpWorkDir, 'app');
           fs.mkdirSync(tmpAppExtract);
           try {
@@ -1046,16 +1029,10 @@ function applyPatchDirect(options = {}) {
           }
         }
 
-        // 8. 确认二进制破解就绪后，执行新 ion-dist.asar 与 app.asar 的原子落盘替换
-        fs.copyFileSync(newIonAsarTmp, asarPath);
-        if (typeof asar.uncacheAll === 'function') asar.uncacheAll();
-        try { fs.unlinkSync(newIonAsarTmp); } catch (_) {}
-
-        if (newAppAsarTmp && fs.existsSync(newAppAsarTmp)) {
-          fs.copyFileSync(newAppAsarTmp, appAsarPath);
-          if (typeof asar.uncacheAll === 'function') asar.uncacheAll();
-          try { fs.unlinkSync(newAppAsarTmp); } catch (_) {}
-        }
+        // Both paths are in the same private staging directory.
+        fs.renameSync(newIonAsarTmp, asarPath);
+        if (newAppAsarTmp) fs.renameSync(newAppAsarTmp, appAsarPath);
+        asar.uncacheAll();
       } finally {
         try { fs.rmSync(tmpWorkDir, { recursive: true, force: true }); } catch (_) {}
       }

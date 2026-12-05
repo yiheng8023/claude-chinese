@@ -4,6 +4,9 @@
   "clientVersion": "18.35363.0",
   "shell": {
     "headerSha256": "0ce65e796d5d3ded1c0528a62df26acb58bedfecd895985e76c43e234f6222d7",
+    "compatibleHeaderSha256s": [
+      "f507a375917a11f1397e0937e8ff19fa4c916b4a4a13f80b2833d721cd0f7ca8"
+    ],
     "ids": [
       "BGl1g9jNGn",
       "a7AO7xQ4AF",
@@ -14,6 +17,9 @@
   },
   "ion": {
     "headerSha256": "52f8b69525f03b5c986c6ebf815ebc491db34d148cb7c866ad7a1429caa89552",
+    "compatibleHeaderSha256s": [
+      "c3d60577fcc55a883b19ac983df658a3141aa7be5a347697fedeffdbbdb8c3a8"
+    ],
     "ids": [
       "+0X5KLGaKQ",
       "+0esmYv1A+",

@@ -41,7 +41,8 @@ function auditUiCoverage(info = getClaudeInstallation()) {
     return { scope: 'reviewed-fixture-only', ...counts[0], installedSourceChecked: false };
   }
   const index = reviews.findIndex(review => review.clientVersion === info.version ||
-    review.clientVersion === `${info.version}.0`);
+    review.clientVersion === `${info.version}.0` ||
+    review.compatibleVersions?.includes(info.version));
   if (index < 0) throw Error(`No UI review for installed client ${info.version || '(unknown version)'}`);
   const review = reviews[index];
   const source = baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath)).find(x => x.name === 'ion-dist.asar').source;

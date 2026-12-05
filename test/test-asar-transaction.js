@@ -61,6 +61,9 @@ try {
     if (!injected && source.endsWith(path.join('resources','app.asar')) &&
         path.dirname(dest) === res && dest.endsWith('.new')) {
       injected = true;
+      const pointer = JSON.parse(fs.readFileSync(path.join(res, '.claude_chinese_transaction.json'), 'utf8'));
+      const { snapshots } = JSON.parse(fs.readFileSync(pointer.record, 'utf8'));
+      assert(!snapshots.some(item => item.file.endsWith('.orig.bak')), 'Retained originals do not need rollback copies');
       fs.writeFileSync(dest, 'partial staged copy');
       throw new Error('simulated temporary-file copy failure');
     }
@@ -70,7 +73,9 @@ try {
   try { failed = applyPatch({ customPath: root }); } finally { fs.copyFileSync = copy; }
   assert.equal(failed.success, false);
   assert.equal(injected, true);
+  assert.match(failed.error, /simulated temporary-file copy failure/);
   assert.deepEqual(hashes(), patched);
+  assert.deepEqual(targets.map(n => hashFile(path.join(res, n + '.orig.bak'))), original);
   assert.deepEqual(fs.readFileSync(path.join(res, '.claude_chinese_meta.json')), previousMeta);
   assert.equal(fs.existsSync(path.join(res, '.claude_chinese_transaction.json')), false);
 

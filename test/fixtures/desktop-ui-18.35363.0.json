@@ -1,5 +1,8 @@
 {
   "clientVersion": "18.35363.0",
+  "compatibleVersions": [
+    "18.35363.2"
+  ],
   "sourceFiles": [
     {
       "file": "assets/v1/c02b65e39-9ArcCWpp.js",
@@ -4044,6 +4047,504 @@
         "zrNTJojGOA",
         "Zxaja8rmIY"
       ]
+    },
+    {
+      "file": "assets/v1/c15d0fe8c-Czb7T0Bn.js",
+      "sha256": "c1e2b085c04f8d15c6957fad5f30d6e043c299e044d4601e340a5a5da9ce8500",
+      "ids": [
+        "+FCGiLJHTI",
+        "21dY2/KScU",
+        "3B5hPfNLJT",
+        "4jmYxV5GT7",
+        "4Knowf7LK6",
+        "4pFdrGQtgC",
+        "6TObTF1h4r",
+        "6TTmsA8sDu",
+        "7mWV2uN0TO",
+        "7oYEz5h4W/",
+        "7QT7WO8Wtz",
+        "7w3FHlVG2e",
+        "8Wb1yCJBBv",
+        "acrOozm08x",
+        "Ap9JE0Ewye",
+        "Av+HIhgcO2",
+        "AVde7yqKuz",
+        "BqDXXcOguu",
+        "e8RTb49lY/",
+        "ed9xkB98Bv",
+        "eMYmX7dTH/",
+        "eqEoVfDy/o",
+        "F6kQr7iLnM",
+        "FazwRldA7z",
+        "fbEpoFv1WC",
+        "FuCrSPjYpQ",
+        "g4ev4yK3rY",
+        "GYkT4yLj8M",
+        "gyrIElu9qY",
+        "h2O/ozC7jl",
+        "Hx3tHutQMH",
+        "HZlipuv6xe",
+        "I7BMQvuY2R",
+        "IH9myEtwTR",
+        "IHp4Gt+vhm",
+        "iItfuZoIcQ",
+        "Iufn28MeR1",
+        "JdKi0BRzwN",
+        "JtrYJ8F4gT",
+        "K142ir0bdh",
+        "kaHjVLsMRU",
+        "kDl9O2T8pK",
+        "KpjVNPN+vL",
+        "l+9K3+xXLT",
+        "LgxbN80CMu",
+        "M/ubw6ToTD",
+        "NACfNicI6z",
+        "NDJXdlcGT/",
+        "nDyaq/M7Oj",
+        "NiMdOw0Qq8",
+        "Nj4ZbS6pT4",
+        "Ovr8uG0WMB",
+        "ovZUtFenu1",
+        "peCCq2bu2H",
+        "Psg5poAwv9",
+        "q/uwLTb3Zf",
+        "qHdAJCQeqk",
+        "qlw7hIBZl4",
+        "QMdCnKFjGJ",
+        "qmok0YvdSc",
+        "R+zUWwugKD",
+        "rC47+Ug+im",
+        "rFCPTHsjzm",
+        "RLE+ZUZGys",
+        "rMhHZ09cRd",
+        "RtzfHJp5JN",
+        "SbnQ/ayTRX",
+        "scfgdMgq4h",
+        "SJ2nyiVhRr",
+        "spjqB5n4wF",
+        "SZgW8eaEGF",
+        "tKn2WkfF8G",
+        "TmAyIRkMOm",
+        "TmqQS2M3WB",
+        "txa5ut2JMc",
+        "tyy5wsJ6Ge",
+        "uy59YsgYnv",
+        "Vjl7poqENu",
+        "vXCeIi67rj",
+        "vXyDQyw/6h",
+        "xbxUcXfzq9",
+        "xh2bkrlyzo",
+        "xhTMmReVdy",
+        "XYrt9JrFUK",
+        "YXm6mC4PtN",
+        "Z98lmHNsmL",
+        "zL47/vC0tV"
+      ]
+    },
+    {
+      "file": "assets/v1/c24951e9f-B_j7AFYW.js",
+      "sha256": "33e6f5f9719b3ecb391c57ae07ce29eefdf0fcc567882e86c74312d4c9344410",
+      "ids": [
+        "+dSqqENVlS",
+        "+fp+DtoSjk",
+        "+nFdZWbwAB",
+        "0j1mAJ6NDs",
+        "0YKgctCVlO",
+        "1gWug2Ms4e",
+        "21dY2/KScU",
+        "356GNzCez5",
+        "3iaQ8ScsCz",
+        "3r//FeFPl3",
+        "43F6IZbDrZ",
+        "4VxrDUuqtc",
+        "5+tW8GNGYS",
+        "53D/7GCrz1",
+        "5L9cOoKCul",
+        "6JXmnwC7Vk",
+        "7C7jowD7fJ",
+        "7EeGoXCfmo",
+        "7pg6frPbXC",
+        "7znZDW62iy",
+        "8B8rxZNt9z",
+        "a4o50mhLBL",
+        "APY84wWUD1",
+        "AzukaUfeSB",
+        "BOuONVKI+L",
+        "cdhMJNekZQ",
+        "dvXOXysL6p",
+        "eibTnaMg7X",
+        "F2eynWh1KM",
+        "F5fScCuKz+",
+        "f96k6P6CWe",
+        "fYBIVTb/0n",
+        "Gki7FwvbVc",
+        "HRjGTjP3fe",
+        "i55h/Y/63q",
+        "iAO7HI6Vhi",
+        "ILlDXHSMVE",
+        "j4cDVMGpIa",
+        "KetPE4Tu42",
+        "LEJSZK6o/v",
+        "lMf2itLZ0D",
+        "LSYk2IRVwG",
+        "NcW67LgEkt",
+        "Nz3zI3ICwf",
+        "odZWLcWJ1J",
+        "OMQPoLLw5A",
+        "Op7CRtvL4Q",
+        "os2DPnVWre",
+        "r59ne9ePgr",
+        "rKFpfz55fK",
+        "s4gQZeU7D2",
+        "Sa7VUVHx6C",
+        "seA1PJfVoi",
+        "SNSpGB6EpT",
+        "T0PURBrLIF",
+        "TBmEdkWHOD",
+        "TdLvi6Lyxz",
+        "TrhMIbhFbH",
+        "Ty8ik+/Wn3",
+        "ujRFaUeV4/",
+        "ULF17c+6su",
+        "uP7tlXseas",
+        "UT9lrN46ua",
+        "UwGTf63ETG",
+        "vFiCPAqX2A",
+        "vyvqc1MiRx",
+        "WRlMAK2hN+",
+        "WVp7GWMCSj",
+        "Wy1OjXKew9",
+        "xh2bkrlyzo",
+        "xX14rECk4J",
+        "z3L7Q1AaJq",
+        "z4NoIKnfC+",
+        "zflqEthqRz",
+        "Zm3+ksrAQN",
+        "zQvWbUfIet",
+        "zv/vRnVi3+",
+        "ZXvM0jgUKH"
+      ]
+    },
+    {
+      "file": "assets/v1/c9bd7af9c-CY9ltYYz.js",
+      "sha256": "4d3193012e103184c5a8ec89c2e55d2a4a901528f5a37591fa11074dd95e1c2c",
+      "ids": [
+        "/3n0ZPCag0",
+        "/f6pq4oxTK",
+        "/QXeK7VsCe",
+        "/rvmwifJRL",
+        "/sZiHK3SsB",
+        "/t2ss+NYBy",
+        "/td9FaldiX",
+        "/uF5E5eGHl",
+        "/V89Z1BeEm",
+        "+1/fDNTEMc",
+        "+r+3aH0PJK",
+        "+tXqi3Eb5L",
+        "+Vl+aZzsgc",
+        "+ZLTl3VMv+",
+        "02CRrialZv",
+        "0Elg1nW+MA",
+        "0Q/Iz/G5fA",
+        "0VxKe+CEUz",
+        "0Z9DIZBF+Q",
+        "13CBxJ/bcg",
+        "1LBny5MvRa",
+        "1rcSX6fVan",
+        "1xD6G2AvUv",
+        "1zTO8814GH",
+        "2gsTFbSUQm",
+        "2N3JuXYdJ1",
+        "2TuH6kkELU",
+        "2ySX7d/Uua",
+        "2ZGJzXGfCl",
+        "3+KNWt99aW",
+        "392fJLLV+C",
+        "3EDSJgW2Of",
+        "3kbIhS7KZS",
+        "3wsVWFbC1x",
+        "3XKdnB+oH0",
+        "3YU0ZXVcGh",
+        "42YfXqKAm8",
+        "48wufnzmHa",
+        "4gvc9E404E",
+        "4nONiiddCv",
+        "4yHnUoKIXW",
+        "5BzdgzMy2F",
+        "5IiIILMqsp",
+        "5lh5JiLkPH",
+        "5lWiFABhlj",
+        "5mII/wNHZm",
+        "5q3qC0sC3r",
+        "5SRDVlkxjt",
+        "5v9NJw4/8D",
+        "5yU+1OWA8I",
+        "65lRW0A2LM",
+        "6BxHJr9tc5",
+        "6DN2BwXOYy",
+        "6ORByEv1yi",
+        "6sFvtToIFL",
+        "6tSBeh0FOe",
+        "6XzD/WRhU9",
+        "6zYo+XWLtA",
+        "72joCMPOfX",
+        "79P8UWosXQ",
+        "7Lc+3FoZqA",
+        "7P+BfHK5OP",
+        "7tJmPLpUEM",
+        "7UL9oLH1YX",
+        "8//Rlb3ezL",
+        "8cE5yDLWrt",
+        "8qZ4HE/bvM",
+        "8YoamsepZm",
+        "95stPqCnfu",
+        "9HxEyQqrpZ",
+        "9R4NPWEKk0",
+        "9U7wSIT+Qa",
+        "9WRlF4R2gm",
+        "a3O9KCw3pa",
+        "A8Z+ogYdKj",
+        "aAVIWlQbZM",
+        "aHuKOFRyRi",
+        "AJ2W7itqO2",
+        "aJhHX3roNZ",
+        "Ajmo+3Cu3b",
+        "amCMfntTXA",
+        "aojEGT2eHI",
+        "APq4i8rOrs",
+        "aRMrTXqUdm",
+        "aRsvyMHQOT",
+        "azulzVdSo+",
+        "B3/1ZH6UmD",
+        "b5SSWFxh30",
+        "bcLTbOQmXW",
+        "BeksOctXHz",
+        "BkXm6rb2UB",
+        "bljYQX0Hqq",
+        "bMYZHl9Csu",
+        "BNj0YDCyBr",
+        "BPi/T6wZmd",
+        "BSj/Of8bAe",
+        "BwhDNyll1N",
+        "BwJC4PMIXE",
+        "bXzpWpo1O9",
+        "c8OBCY4xp5",
+        "CE44iLafi+",
+        "cikaF2zAHh",
+        "CjQInDweK9",
+        "CvFYNqX88c",
+        "dAbHM3tAVv",
+        "DBrgiAQhWO",
+        "dCw1Idj3QJ",
+        "DndW4lKUHb",
+        "DueauMIubu",
+        "Dy2K0RI8KQ",
+        "e8cL7QKtK5",
+        "Eb1A9CoL58",
+        "Eb8Z1jhvdo",
+        "edlQjZe1R9",
+        "ehO02fx/+a",
+        "emX2q/drSm",
+        "epFV3SOuZv",
+        "EQpfkSbt5q",
+        "eUITT1QxWs",
+        "EuZ8XFTQzS",
+        "F/IKmdaRtF",
+        "f/RPdup9RQ",
+        "F0d7cYdnAj",
+        "F0n7kScz9m",
+        "F87E+ZPSHf",
+        "F8ftTrFYrH",
+        "FazwRldA7z",
+        "Fctjzeuc1b",
+        "fDWkASWSpq",
+        "fe9AdTFbT4",
+        "fiPvwYljok",
+        "fKsrKggBu1",
+        "fyPrl4HbZ6",
+        "G+wUf8zVX7",
+        "g1n9ba1ib/",
+        "g2pIGBO0mC",
+        "G6mEHz4Dy8",
+        "g6q/SIu503",
+        "GebYkabqA7",
+        "GfxVY6vEHo",
+        "gjhcMbSA41",
+        "gO2f8pKWqg",
+        "GoJddvDQya",
+        "GXGfcxHCuM",
+        "HAlOn1ZsuY",
+        "hginrA9NRb",
+        "hilZNlCQzf",
+        "hlG7w9W5Yw",
+        "Htfjk3on72",
+        "HZDqRPXplK",
+        "i6tXLlSSPC",
+        "i7aqRMUP4o",
+        "iCxvGkWlgx",
+        "iczV/4ep0J",
+        "iFsDVRnIHW",
+        "Imx87bFvln",
+        "IO39EcNXNs",
+        "IrEEMBs8TM",
+        "itifTpr4dO",
+        "IUjq8pzaqH",
+        "IV/+/51PZA",
+        "j1QBvuQXqu",
+        "JbZgn5c1WV",
+        "Jff654lhcV",
+        "JFkWAR82Xx",
+        "JFn99Puyxg",
+        "jg0S707KXx",
+        "Jo9oa/lvwG",
+        "JqiqNj0Ooi",
+        "jqQHYDj7Tz",
+        "jSxzRTbh1Z",
+        "JTAjM0f0bY",
+        "K3r6DQW7h+",
+        "K9CQtlSSRb",
+        "Ka0LgNAIVo",
+        "Kiq+7SceTJ",
+        "kJY2hEdwBC",
+        "kkLycG7gAr",
+        "KN7zKn8z4F",
+        "kQhdw1l79Y",
+        "KR30GhQ0bY",
+        "kUwUKkoPX1",
+        "KvieRck0xP",
+        "KWwyi1lkch",
+        "lB8rUF4WFP",
+        "lbr3Lq2Lnm",
+        "LDxqrSbuPU",
+        "ljpRBLtsMp",
+        "lRKp2BqrsL",
+        "lsX7TXAzgq",
+        "Lv0zJuL1jH",
+        "MCJ4fnclo6",
+        "mCrFK6gd8v",
+        "Mf532BYrge",
+        "MM28tlpfbU",
+        "MmisWi8T3N",
+        "MnpUD7ksb+",
+        "MO+HLkFaib",
+        "MpsZ34EpZH",
+        "MqhQ1b7z+j",
+        "MumjsBH2CG",
+        "mWo32bfooK",
+        "n3lXaRL7PC",
+        "n67HnSX1iP",
+        "N9FMshFgsu",
+        "NAcEavV8fL",
+        "NACfNicI6z",
+        "ndHh/LVykO",
+        "nDyaq/M7Oj",
+        "ngAL2kVzrx",
+        "NHZrLm6dLP",
+        "nmpevlUATU",
+        "nOKuI/Fg9S",
+        "noxLT++z8y",
+        "nR6dLhVwqy",
+        "nZCHBxEAlK",
+        "o0tDiNLMXL",
+        "oBCTbfiRjE",
+        "OBtsr+okHm",
+        "Oem48/OL9U",
+        "oh4cqdH35T",
+        "OhgOkHumT3",
+        "OKhRC6eWRw",
+        "oLE/XBJnEl",
+        "oSFuPbyHia",
+        "P/QBVVcPwF",
+        "P1QHV0AhYD",
+        "P2c8olBBMP",
+        "p556q3uvbn",
+        "pp8u1/1uNG",
+        "PUKNv7tUK3",
+        "Pw8m8AK26L",
+        "q4uRk5+09/",
+        "QfdbSIr/ZZ",
+        "Qifwwi0/7E",
+        "QN+HvdoR3x",
+        "QU/W+eha/0",
+        "R0OKOPz6C5",
+        "r2FytTWgGB",
+        "R4Q+mloTON",
+        "RBcB9hrW2h",
+        "Rd/NrmZbJ4",
+        "rELDbByu8U",
+        "RFCwI6lJ1a",
+        "RLdBYB4ZPv",
+        "rtaAC+FC2T",
+        "rWmiDOvhwM",
+        "rYZg4lHVFY",
+        "rZK6Dzdkmn",
+        "s1PeFLKojf",
+        "S45mlLLnp6",
+        "Sbwa3wLSNY",
+        "sFB1oyGxRN",
+        "sH/yjOxjoN",
+        "skIqlTyKHW",
+        "SM/PSyq5fS",
+        "SUYgJ2XuFk",
+        "SXs/JdYqcr",
+        "t1sw8xMIhx",
+        "T4VxQNSBvZ",
+        "tDUxGeDVgA",
+        "tFoC/56d4F",
+        "tNtwfvzWHJ",
+        "TPp5keYrfx",
+        "tRF6CXCuTR",
+        "tSSwUDuIFt",
+        "Tx2alpU2nm",
+        "uD2ILgBYyT",
+        "UfDkK7lgLJ",
+        "UfjBKbbwXY",
+        "uGsDUe7pB+",
+        "UJxDlySCTy",
+        "UlCJagZqPM",
+        "upH1jfhgVa",
+        "URaZZZOboV",
+        "UrQOENubHk",
+        "uWStYRX5jp",
+        "UXBn8cU8VI",
+        "V02rUvAsBz",
+        "vDNWSZRMlH",
+        "VN7XsV9XQO",
+        "vXCeIi67rj",
+        "vxwIaQClXr",
+        "VzsavX+WYm",
+        "WCIAidgueo",
+        "wd7HSIUYn5",
+        "wqnv5NOX0Z",
+        "WrEamH8oku",
+        "wsr0VHNgDM",
+        "xEtR4EqL0O",
+        "XgFMQ2uC6Q",
+        "XHlB3yiFsK",
+        "xhRkpHz/G8",
+        "XiB54yyk0q",
+        "Xpcy7impfB",
+        "xSeUCni457",
+        "XtT33as25O",
+        "y+3yULewki",
+        "Y2q5SU8kAQ",
+        "y9B3O29aGR",
+        "ydrhToQu/y",
+        "yehIwm0rQ6",
+        "YemQafct/1",
+        "yhU1etXT1A",
+        "yO1FnkKvxl",
+        "YP6AKL2drD",
+        "YtxGgOZEIf",
+        "yv2tywlD46",
+        "YyAB/Ltrj7",
+        "YZJzyEQEIv",
+        "ZdimF04I76",
+        "zHWyR/lP4N",
+        "zkCiPiQXCN",
+        "ZRLnx2Phqf",
+        "zu9kMqfe1c"
+      ]
     }
   ],
   "messages": {
@@ -7604,6 +8105,1054 @@
     },
     "Zxaja8rmIY": {
       "english": "The server didn’t get a valid client certificate"
+    },
+    "+FCGiLJHTI": {
+      "english": "This response ended early."
+    },
+    "3B5hPfNLJT": {
+      "english": "Paused: Your free usage has run out. Continue once it returns."
+    },
+    "4jmYxV5GT7": {
+      "english": "Used {count} integrations"
+    },
+    "4Knowf7LK6": {
+      "english": "This response was blocked by content filtering. Rephrase your message or try again."
+    },
+    "4pFdrGQtgC": {
+      "english": "Paused when your free usage ran out."
+    },
+    "6TObTF1h4r": {
+      "english": "{groups}, and {count, plural, one {# more step} other {# more steps}}"
+    },
+    "6TTmsA8sDu": {
+      "english": "added to"
+    },
+    "7mWV2uN0TO": {
+      "english": "{count, plural, one {# step blocked} other {# steps blocked}}"
+    },
+    "7oYEz5h4W/": {
+      "english": "Paused: Your usage limit resets {day} at {time}. Continue then."
+    },
+    "7w3FHlVG2e": {
+      "english": "Usage limit reached"
+    },
+    "8Wb1yCJBBv": {
+      "english": "Claude cannot yet access images from Google Docs."
+    },
+    "Ap9JE0Ewye": {
+      "english": "Turn on web search"
+    },
+    "Av+HIhgcO2": {
+      "english": "Web search is off, so links may not be accurate or up to date."
+    },
+    "AVde7yqKuz": {
+      "english": "{label} · {noteCount, plural, one {# note} other {# notes}}"
+    },
+    "BqDXXcOguu": {
+      "english": "Switch to auto mode"
+    },
+    "e8RTb49lY/": {
+      "english": "{count, plural, one {# tool didn’t run} other {# tools didn’t run}}"
+    },
+    "ed9xkB98Bv": {
+      "english": "Paused: Your usage limit resets at {time}. Continue then."
+    },
+    "eqEoVfDy/o": {
+      "english": "Couldn’t finish. Check if they arrived."
+    },
+    "F6kQr7iLnM": {
+      "english": "Screenshot preview"
+    },
+    "fbEpoFv1WC": {
+      "english": "Done: {label}"
+    },
+    "FuCrSPjYpQ": {
+      "english": "{count, plural, one {# failed} other {# failed}}"
+    },
+    "g4ev4yK3rY": {
+      "english": "Command failed"
+    },
+    "GYkT4yLj8M": {
+      "english": "{groups}, and {count, plural, one {# more tool} other {# more tools}}"
+    },
+    "h2O/ozC7jl": {
+      "english": "Web search turned on"
+    },
+    "Hx3tHutQMH": {
+      "english": "Web search is off for your organization. You can turn it on in Organization settings → Capabilities."
+    },
+    "I7BMQvuY2R": {
+      "english": "{summary}, {count, plural, one {# blocked} other {# blocked}}"
+    },
+    "IHp4Gt+vhm": {
+      "english": "Max effort uses your limits faster than High. Consider a lower effort setting."
+    },
+    "iItfuZoIcQ": {
+      "english": "Stopped because usage credits were needed. You can try again now."
+    },
+    "Iufn28MeR1": {
+      "english": "Hide steps"
+    },
+    "JdKi0BRzwN": {
+      "english": "Paused when your usage limit was reached. Continue to pick up where Claude stopped."
+    },
+    "JtrYJ8F4gT": {
+      "english": "Used {count} tools"
+    },
+    "K142ir0bdh": {
+      "english": "{collapsedCount, plural, one {# step} other {# steps}}"
+    },
+    "kaHjVLsMRU": {
+      "english": "Paused: Your free usage returns {day} at {time}. Continue then."
+    },
+    "kDl9O2T8pK": {
+      "english": "Claude couldn’t finish this response. Try again in a moment."
+    },
+    "KpjVNPN+vL": {
+      "english": "Web search is off for your organization. Ask your admin to turn it on."
+    },
+    "l+9K3+xXLT": {
+      "english": "This message was blocked by your organization’s policy."
+    },
+    "LgxbN80CMu": {
+      "english": "Paused: Your usage limit was reached. Continue once it resets."
+    },
+    "M/ubw6ToTD": {
+      "english": "Couldn’t tell if they were sent"
+    },
+    "NDJXdlcGT/": {
+      "english": "Democracy Works voting info"
+    },
+    "NiMdOw0Qq8": {
+      "english": "Paused when your free usage ran out. Continue to pick up where Claude stopped."
+    },
+    "Nj4ZbS6pT4": {
+      "english": "Used {name}"
+    },
+    "Ovr8uG0WMB": {
+      "english": "{label} in progress"
+    },
+    "ovZUtFenu1": {
+      "english": "Couldn’t finish. Check if it arrived."
+    },
+    "peCCq2bu2H": {
+      "english": "Stopped by a usage limit. You can try again now."
+    },
+    "qHdAJCQeqk": {
+      "english": "That didn’t go through."
+    },
+    "qlw7hIBZl4": {
+      "english": "This response didn’t load."
+    },
+    "QMdCnKFjGJ": {
+      "english": "Couldn’t tell if it was sent"
+    },
+    "qmok0YvdSc": {
+      "english": "That didn’t go through. Try again."
+    },
+    "R+zUWwugKD": {
+      "english": "Response couldn’t be sent. You can try again."
+    },
+    "rC47+Ug+im": {
+      "english": "Couldn’t load the scheduled task."
+    },
+    "rFCPTHsjzm": {
+      "english": "No reply yet. Claude may still be working on this response."
+    },
+    "RLE+ZUZGys": {
+      "english": "Your sign-in expired. Sign in again to continue."
+    },
+    "rMhHZ09cRd": {
+      "english": "Claude is busy right now. Try again in a moment."
+    },
+    "RtzfHJp5JN": {
+      "english": "Couldn’t check for a reply. Check again in a moment. Claude may still be working on this response."
+    },
+    "SbnQ/ayTRX": {
+      "english": "Paused: Your free usage returns at {time}. Continue then."
+    },
+    "SJ2nyiVhRr": {
+      "english": "Switch model and retry"
+    },
+    "spjqB5n4wF": {
+      "english": "Waiting for a previous response to finish..."
+    },
+    "tKn2WkfF8G": {
+      "english": "Couldn’t switch to auto mode. Choose it from the permissions menu, then try again."
+    },
+    "TmAyIRkMOm": {
+      "english": "{label}: {title}"
+    },
+    "TmqQS2M3WB": {
+      "english": "Edit prompt"
+    },
+    "txa5ut2JMc": {
+      "english": "{verbs} memory"
+    },
+    "tyy5wsJ6Ge": {
+      "english": "Check now"
+    },
+    "uy59YsgYnv": {
+      "english": "Switch to auto mode (Ant only)"
+    },
+    "vXyDQyw/6h": {
+      "english": "Your role doesn’t include web search. Ask your admin for access."
+    },
+    "xbxUcXfzq9": {
+      "english": "To run code, turn on “Create and edit files” in Settings > Capabilities."
+    },
+    "xhTMmReVdy": {
+      "english": "Working file hidden when shared"
+    },
+    "XYrt9JrFUK": {
+      "english": "Connection lost. Claude may still be working on this response."
+    },
+    "YXm6mC4PtN": {
+      "english": "{name} <rest>{count, plural, one {and # more} other {and # more}}</rest>"
+    },
+    "Z98lmHNsmL": {
+      "english": "Claude is temporarily unavailable. Try again in a moment."
+    },
+    "zL47/vC0tV": {
+      "english": "Paused when your usage limit was reached."
+    },
+    "+nFdZWbwAB": {
+      "english": "{failed, plural, one {# failed} other {# failed}}, {blocked, plural, one {# blocked} other {# blocked}}"
+    },
+    "0j1mAJ6NDs": {
+      "english": "and {count, plural, one {# more action} other {# more actions}}"
+    },
+    "43F6IZbDrZ": {
+      "english": "{n, plural, one {# failed} other {# failed}}"
+    },
+    "4VxrDUuqtc": {
+      "english": "the session"
+    },
+    "5L9cOoKCul": {
+      "english": "{meta} ({n, plural, one {# stopped} other {# stopped}})"
+    },
+    "6JXmnwC7Vk": {
+      "english": "received"
+    },
+    "7C7jowD7fJ": {
+      "english": "saved"
+    },
+    "8B8rxZNt9z": {
+      "english": "routine {name}"
+    },
+    "a4o50mhLBL": {
+      "english": "{n, plural, one {# blocked} other {# blocked}}"
+    },
+    "cdhMJNekZQ": {
+      "english": "{n, plural, one {an event} other {# events}}"
+    },
+    "F2eynWh1KM": {
+      "english": "{meta} ({failed, plural, one {# failed} other {# failed}}, {stopped, plural, one {# stopped} other {# stopped}})"
+    },
+    "HRjGTjP3fe": {
+      "english": "{n, plural, one {a code review event} other {# code review events}}"
+    },
+    "i55h/Y/63q": {
+      "english": "{meta} ({n, plural, one {# blocked} other {# blocked}})"
+    },
+    "iAO7HI6Vhi": {
+      "english": "{meta} ({n, plural, one {# failed} other {# failed}})"
+    },
+    "KetPE4Tu42": {
+      "english": "{meta} ({failed, plural, one {# failed} other {# failed}}, {blocked, plural, one {# blocked} other {# blocked}})"
+    },
+    "LSYk2IRVwG": {
+      "english": "{n, plural, one {a memory} other {# memories}}"
+    },
+    "NcW67LgEkt": {
+      "english": "compacted"
+    },
+    "rKFpfz55fK": {
+      "english": "{n, plural, one {a message} other {# messages}}"
+    },
+    "SNSpGB6EpT": {
+      "english": "{n, plural, one {a CI event} other {# CI events}}"
+    },
+    "TBmEdkWHOD": {
+      "english": "{more}, {outcomes}"
+    },
+    "TdLvi6Lyxz": {
+      "english": "recalled"
+    },
+    "Ty8ik+/Wn3": {
+      "english": "{n, plural, one {a GitHub event} other {# GitHub events}}"
+    },
+    "UT9lrN46ua": {
+      "english": "{n, plural, one {a scheduled check-in} other {# scheduled check-ins}}"
+    },
+    "UwGTf63ETG": {
+      "english": "scheduled task {name}"
+    },
+    "/3n0ZPCag0": {
+      "english": "Ended without sending Claude a report."
+    },
+    "/f6pq4oxTK": {
+      "english": "This session wasn’t started from a routine. Open a session that a routine started to see its run history here."
+    },
+    "/rvmwifJRL": {
+      "english": "Pick a file in the tree, or click a file path in the conversation."
+    },
+    "/sZiHK3SsB": {
+      "english": "No change needed"
+    },
+    "/t2ss+NYBy": {
+      "english": "A new side chat can’t open from this one, so nothing was sent. You can remove the command to ask in this side chat."
+    },
+    "/td9FaldiX": {
+      "english": "Stop requested. Claude will cancel it."
+    },
+    "/uF5E5eGHl": {
+      "english": "Another side chat is still starting, so a new one didn’t open. Try again in a moment."
+    },
+    "/V89Z1BeEm": {
+      "english": "Load earlier messages"
+    },
+    "+1/fDNTEMc": {
+      "english": "Switch artifact"
+    },
+    "+r+3aH0PJK": {
+      "english": "Search files…"
+    },
+    "+tXqi3Eb5L": {
+      "english": "Tab key indents"
+    },
+    "+Vl+aZzsgc": {
+      "english": "This session isn’t connected"
+    },
+    "02CRrialZv": {
+      "english": "Preview server: {name}"
+    },
+    "0Elg1nW+MA": {
+      "english": "Circular link to {target}"
+    },
+    "0Q/Iz/G5fA": {
+      "english": "Available once the device is ready"
+    },
+    "0VxKe+CEUz": {
+      "english": "Filter files…"
+    },
+    "13CBxJ/bcg": {
+      "english": "The search didn’t finish, so some matches may be missing."
+    },
+    "1xD6G2AvUv": {
+      "english": "Modified"
+    },
+    "1zTO8814GH": {
+      "english": "Previous finding"
+    },
+    "2N3JuXYdJ1": {
+      "english": "Copy plan"
+    },
+    "2TuH6kkELU": {
+      "english": "No runs yet"
+    },
+    "2ySX7d/Uua": {
+      "english": "Close files to the left"
+    },
+    "2ZGJzXGfCl": {
+      "english": "Loading output…"
+    },
+    "3+KNWt99aW": {
+      "english": "{count, plural, one {# task} other {# tasks}}"
+    },
+    "392fJLLV+C": {
+      "english": "Once: {description}"
+    },
+    "3EDSJgW2Of": {
+      "english": "Pick this file’s repository and branch again to see it here."
+    },
+    "3wsVWFbC1x": {
+      "english": "Cancelled"
+    },
+    "3XKdnB+oH0": {
+      "english": "Recently closed"
+    },
+    "3YU0ZXVcGh": {
+      "english": "Open HTML as preview"
+    },
+    "48wufnzmHa": {
+      "english": "{name} • {state}"
+    },
+    "4gvc9E404E": {
+      "english": "Claude sees this session. Nothing here is added to it."
+    },
+    "4yHnUoKIXW": {
+      "english": "Send a message to start it again and see its files."
+    },
+    "5BzdgzMy2F": {
+      "english": "This session is too long to load earlier messages"
+    },
+    "5IiIILMqsp": {
+      "english": "Updated {time}"
+    },
+    "5lh5JiLkPH": {
+      "english": "Next finding"
+    },
+    "5lWiFABhlj": {
+      "english": "Show the file tree to jump between files without leaving this pane. Files you open line up here as tabs."
+    },
+    "5mII/wNHZm": {
+      "english": "Couldn’t load this session’s files"
+    },
+    "5q3qC0sC3r": {
+      "english": "Download"
+    },
+    "5SRDVlkxjt": {
+      "english": "No artifacts match “{query}”"
+    },
+    "5v9NJw4/8D": {
+      "english": "By you"
+    },
+    "5yU+1OWA8I": {
+      "english": "More files"
+    },
+    "65lRW0A2LM": {
+      "english": "Ask a quick question"
+    },
+    "6BxHJr9tc5": {
+      "english": "Couldn’t load earlier messages"
+    },
+    "6ORByEv1yi": {
+      "english": "No files to show yet. Type to search."
+    },
+    "6sFvtToIFL": {
+      "english": "Starting session…"
+    },
+    "6tSBeh0FOe": {
+      "english": "Preview isn’t available for this file"
+    },
+    "6XzD/WRhU9": {
+      "english": "More matches in this file."
+    },
+    "6zYo+XWLtA": {
+      "english": "{count, plural, one {Attach this file} other {Attach these # files}}"
+    },
+    "72joCMPOfX": {
+      "english": "You can comment on the plan in plan mode, or when Claude asks you to approve it."
+    },
+    "79P8UWosXQ": {
+      "english": "Block"
+    },
+    "7Lc+3FoZqA": {
+      "english": "Side chat prompt"
+    },
+    "7P+BfHK5OP": {
+      "english": "Finding files"
+    },
+    "7UL9oLH1YX": {
+      "english": "Show the file tree to pick a file."
+    },
+    "8//Rlb3ezL": {
+      "english": "Only {count, plural, one {# match is} other {# matches are}} shown. Keep typing to narrow."
+    },
+    "8cE5yDLWrt": {
+      "english": "No finished tasks to clear."
+    },
+    "8qZ4HE/bvM": {
+      "english": "Copied to clipboard."
+    },
+    "8YoamsepZm": {
+      "english": "Unarchive this session to see any files"
+    },
+    "9R4NPWEKk0": {
+      "english": "No artifacts matching “{search}”"
+    },
+    "9U7wSIT+Qa": {
+      "english": "Invalid regular expression"
+    },
+    "a3O9KCw3pa": {
+      "english": "Files aren’t available for a session in a terminal"
+    },
+    "A8Z+ogYdKj": {
+      "english": "Run cancelled."
+    },
+    "aAVIWlQbZM": {
+      "english": "Underline"
+    },
+    "aHuKOFRyRi": {
+      "english": "Show whitespace"
+    },
+    "aJhHX3roNZ": {
+      "english": "Reopening the side chat…"
+    },
+    "amCMfntTXA": {
+      "english": "Loading artifact…"
+    },
+    "aojEGT2eHI": {
+      "english": "No activity yet"
+    },
+    "APq4i8rOrs": {
+      "english": "/{commandName} is available when Claude finishes this turn."
+    },
+    "aRMrTXqUdm": {
+      "english": "No repository selected"
+    },
+    "aRsvyMHQOT": {
+      "english": "Copy as Markdown"
+    },
+    "azulzVdSo+": {
+      "english": "Stops in {duration}"
+    },
+    "B3/1ZH6UmD": {
+      "english": "No output yet"
+    },
+    "b5SSWFxh30": {
+      "english": "{lines, plural, one {# line} other {# lines}}"
+    },
+    "BeksOctXHz": {
+      "english": "Couldn’t read this folder."
+    },
+    "bljYQX0Hqq": {
+      "english": "Hide file tree"
+    },
+    "bMYZHl9Csu": {
+      "english": "Moved the message back to the message box"
+    },
+    "BNj0YDCyBr": {
+      "english": "Auto save"
+    },
+    "BSj/Of8bAe": {
+      "english": "Files aren’t available in sessions shared with you"
+    },
+    "BwhDNyll1N": {
+      "english": "Output for {description}"
+    },
+    "BwJC4PMIXE": {
+      "english": "Couldn’t load run history"
+    },
+    "bXzpWpo1O9": {
+      "english": "Reading {file}"
+    },
+    "c8OBCY4xp5": {
+      "english": "This session is too long to check for a plan"
+    },
+    "cikaF2zAHh": {
+      "english": "Couldn’t cancel the run."
+    },
+    "CjQInDweK9": {
+      "english": "Available once the session starts"
+    },
+    "CvFYNqX88c": {
+      "english": "Rename side chat"
+    },
+    "dAbHM3tAVv": {
+      "english": "{toolUses, plural, one {# tool call} other {# tool calls}} · {tokenForm, select, one {1 token} other {{tokens} tokens}} · {duration}"
+    },
+    "DBrgiAQhWO": {
+      "english": "Git submodule"
+    },
+    "dCw1Idj3QJ": {
+      "english": "Files can’t be attached until the session finishes loading. Try again in a moment."
+    },
+    "DndW4lKUHb": {
+      "english": "Open a session to use side chat"
+    },
+    "DueauMIubu": {
+      "english": "No output captured."
+    },
+    "Dy2K0RI8KQ": {
+      "english": "Next <v>{countdown}</v>"
+    },
+    "e8cL7QKtK5": {
+      "english": "Ask about this"
+    },
+    "Eb1A9CoL58": {
+      "english": "File tree"
+    },
+    "Eb8Z1jhvdo": {
+      "english": "Command for {description}"
+    },
+    "edlQjZe1R9": {
+      "english": "Close other files"
+    },
+    "ehO02fx/+a": {
+      "english": "There is no file tree to collapse right now."
+    },
+    "emX2q/drSm": {
+      "english": "Sort by {label}"
+    },
+    "epFV3SOuZv": {
+      "english": "Files appear here when this session reconnects."
+    },
+    "EQpfkSbt5q": {
+      "english": "Finished"
+    },
+    "eUITT1QxWs": {
+      "english": "deleted"
+    },
+    "EuZ8XFTQzS": {
+      "english": "This session isn’t running"
+    },
+    "F/IKmdaRtF": {
+      "english": "Press Control+Shift+Left Arrow or Right Arrow to move the file"
+    },
+    "f/RPdup9RQ": {
+      "english": "Add folder to session"
+    },
+    "F0d7cYdnAj": {
+      "english": "Ask in side chat"
+    },
+    "F0n7kScz9m": {
+      "english": "Code review controls"
+    },
+    "F87E+ZPSHf": {
+      "english": "No matches. Hidden and ignored files are skipped."
+    },
+    "F8ftTrFYrH": {
+      "english": "Only the first {count, plural, one {# result is} other {# results are}} shown. Keep typing to narrow."
+    },
+    "Fctjzeuc1b": {
+      "english": "Show file tree"
+    },
+    "fDWkASWSpq": {
+      "english": "View artifact"
+    },
+    "fe9AdTFbT4": {
+      "english": "Choose folder"
+    },
+    "fKsrKggBu1": {
+      "english": "{count} failed"
+    },
+    "fyPrl4HbZ6": {
+      "english": "Close side chat"
+    },
+    "G+wUf8zVX7": {
+      "english": "The search didn’t finish. No matches so far."
+    },
+    "g1n9ba1ib/": {
+      "english": "Renamed"
+    },
+    "g2pIGBO0mC": {
+      "english": "Delete artifact?"
+    },
+    "G6mEHz4Dy8": {
+      "english": "Project files"
+    },
+    "g6q/SIu503": {
+      "english": "Sends when the side chat is ready"
+    },
+    "GebYkabqA7": {
+      "english": "Delete artifact"
+    },
+    "GfxVY6vEHo": {
+      "english": "Show file tree"
+    },
+    "gO2f8pKWqg": {
+      "english": "Re-run review"
+    },
+    "GoJddvDQya": {
+      "english": "Output unavailable"
+    },
+    "GXGfcxHCuM": {
+      "english": "Couldn’t load earlier agents"
+    },
+    "hginrA9NRb": {
+      "english": "Side chat tabs"
+    },
+    "hilZNlCQzf": {
+      "english": "Loading run history"
+    },
+    "hlG7w9W5Yw": {
+      "english": "Open in changes"
+    },
+    "Htfjk3on72": {
+      "english": "Go to file or search"
+    },
+    "HZDqRPXplK": {
+      "english": "Preview server stopped. Scheduled prompt stopped"
+    },
+    "i6tXLlSSPC": {
+      "english": "Stop this loop"
+    },
+    "i7aqRMUP4o": {
+      "english": "Stopped before finishing, at its limit of {turns, plural, one {# turn} other {# turns}}."
+    },
+    "iCxvGkWlgx": {
+      "english": "Press Delete or Backspace to close the side chat. A working side chat is stopped first."
+    },
+    "iczV/4ep0J": {
+      "english": "Click a file path in the conversation to open it."
+    },
+    "IO39EcNXNs": {
+      "english": "Conflict"
+    },
+    "IrEEMBs8TM": {
+      "english": "Listing this folder"
+    },
+    "itifTpr4dO": {
+      "english": "No working directory for this session"
+    },
+    "IUjq8pzaqH": {
+      "english": "Pick one of the open files."
+    },
+    "j1QBvuQXqu": {
+      "english": "Keep open"
+    },
+    "JbZgn5c1WV": {
+      "english": "Close file"
+    },
+    "Jff654lhcV": {
+      "english": "Collapse all folders"
+    },
+    "JFkWAR82Xx": {
+      "english": "Loading earlier messages"
+    },
+    "JFn99Puyxg": {
+      "english": "{count, plural, one {# item} other {# items}} selected"
+    },
+    "jg0S707KXx": {
+      "english": "Search artifacts"
+    },
+    "Jo9oa/lvwG": {
+      "english": "If Claude wrote a plan earlier in this session, it can’t be shown here."
+    },
+    "JqiqNj0Ooi": {
+      "english": "Something went wrong"
+    },
+    "jqQHYDj7Tz": {
+      "english": "Open files appear here"
+    },
+    "jSxzRTbh1Z": {
+      "english": "Plan comment"
+    },
+    "JTAjM0f0bY": {
+      "english": "Open files"
+    },
+    "K9CQtlSSRb": {
+      "english": "preview"
+    },
+    "Ka0LgNAIVo": {
+      "english": "Pick an open file above, or click a file path in the conversation."
+    },
+    "Kiq+7SceTJ": {
+      "english": "Link to {target}, outside the working directory"
+    },
+    "kJY2hEdwBC": {
+      "english": "Contains changes"
+    },
+    "kkLycG7gAr": {
+      "english": "Clear finished tasks"
+    },
+    "kQhdw1l79Y": {
+      "english": "Can’t attach this item"
+    },
+    "KR30GhQ0bY": {
+      "english": "Tab size"
+    },
+    "kUwUKkoPX1": {
+      "english": "You can ask Claude to run commands, or start a new session on this computer to use Terminal."
+    },
+    "KvieRck0xP": {
+      "english": "File contents"
+    },
+    "KWwyi1lkch": {
+      "english": "No file selected"
+    },
+    "lB8rUF4WFP": {
+      "english": "Your prompt can hold up to {max} replies. Send it, then add more."
+    },
+    "LDxqrSbuPU": {
+      "english": "Filter files"
+    },
+    "ljpRBLtsMp": {
+      "english": "Search result tools"
+    },
+    "lRKp2BqrsL": {
+      "english": "Broken link to {target}"
+    },
+    "lsX7TXAzgq": {
+      "english": "Cancel run"
+    },
+    "MCJ4fnclo6": {
+      "english": "Open source file"
+    },
+    "mCrFK6gd8v": {
+      "english": "{more, select, files {{matches, number}+ matches} matches {{matches, number}+ matches in {files, plural, one {# file} other {# files}}} other {{matches, plural, one {# match} other {# matches}} in {files, plural, one {# file} other {# files}}}}"
+    },
+    "MM28tlpfbU": {
+      "english": "No folder selected"
+    },
+    "MmisWi8T3N": {
+      "english": "Pick a file in the tree."
+    },
+    "MnpUD7ksb+": {
+      "english": "View details"
+    },
+    "MO+HLkFaib": {
+      "english": "{count, plural, one {# artifact} other {# artifacts}} matching “{query}”"
+    },
+    "MqhQ1b7z+j": {
+      "english": "Your edits to {name} have not been saved. Closing this window discards them."
+    },
+    "MumjsBH2CG": {
+      "english": "Artifacts from this session appear here."
+    },
+    "mWo32bfooK": {
+      "english": "Attached {count, plural, one {# item} other {# items}}"
+    },
+    "n3lXaRL7PC": {
+      "english": "Start a session to browse its files."
+    },
+    "n67HnSX1iP": {
+      "english": "Filter, or ? to search in files"
+    },
+    "N9FMshFgsu": {
+      "english": "Select an artifact to open it."
+    },
+    "NAcEavV8fL": {
+      "english": "Your edits to {name} have not been saved. Leaving this session discards them."
+    },
+    "ngAL2kVzrx": {
+      "english": "Browse the project beside your file"
+    },
+    "NHZrLm6dLP": {
+      "english": "Scrollback"
+    },
+    "nOKuI/Fg9S": {
+      "english": "Symbolic link"
+    },
+    "noxLT++z8y": {
+      "english": "Apply fixes"
+    },
+    "oBCTbfiRjE": {
+      "english": "{more, select, true {{count, number}+ matches} other {{count, plural, one {# match} other {# matches}}}} for “{query}”"
+    },
+    "OBtsr+okHm": {
+      "english": "Not a scheduled task run"
+    },
+    "Oem48/OL9U": {
+      "english": "Fixes applied"
+    },
+    "oh4cqdH35T": {
+      "english": "Output too large to show here"
+    },
+    "oSFuPbyHia": {
+      "english": "Scroll past end"
+    },
+    "P/QBVVcPwF": {
+      "english": "Show the file tree to collapse its folders."
+    },
+    "P1QHV0AhYD": {
+      "english": "Thinking…"
+    },
+    "P2c8olBBMP": {
+      "english": "Follow up…"
+    },
+    "pp8u1/1uNG": {
+      "english": "Needs permissions"
+    },
+    "Pw8m8AK26L": {
+      "english": "Finding {current} of {total}"
+    },
+    "q4uRk5+09/": {
+      "english": "This removes the artifact. This can’t be undone."
+    },
+    "Qifwwi0/7E": {
+      "english": "More side chats"
+    },
+    "QN+HvdoR3x": {
+      "english": "Stop this scheduled prompt"
+    },
+    "QU/W+eha/0": {
+      "english": "Preview tabs"
+    },
+    "R0OKOPz6C5": {
+      "english": "Press Delete or Backspace to close the file"
+    },
+    "r2FytTWgGB": {
+      "english": "Copy on select"
+    },
+    "R4Q+mloTON": {
+      "english": "Not a routine run"
+    },
+    "Rd/NrmZbJ4": {
+      "english": "Model <v>{model}</v>"
+    },
+    "RLdBYB4ZPv": {
+      "english": "Untracked"
+    },
+    "rtaAC+FC2T": {
+      "english": "No plan yet"
+    },
+    "rWmiDOvhwM": {
+      "english": "Loop: {description}"
+    },
+    "rYZg4lHVFY": {
+      "english": "Resize file tree"
+    },
+    "rZK6Dzdkmn": {
+      "english": "Added"
+    },
+    "s1PeFLKojf": {
+      "english": "Go up to project files"
+    },
+    "S45mlLLnp6": {
+      "english": "That message is no longer waiting"
+    },
+    "Sbwa3wLSNY": {
+      "english": "This message has attachments that can’t return to the input."
+    },
+    "sFB1oyGxRN": {
+      "english": "Reading a file"
+    },
+    "sH/yjOxjoN": {
+      "english": "Attach up to {limit, number}"
+    },
+    "skIqlTyKHW": {
+      "english": "Earlier messages were compacted"
+    },
+    "SM/PSyq5fS": {
+      "english": "There are no open folders to collapse."
+    },
+    "SUYgJ2XuFk": {
+      "english": "Ask a quick question…"
+    },
+    "SXs/JdYqcr": {
+      "english": "Show in file tree"
+    },
+    "t1sw8xMIhx": {
+      "english": "Cursor style"
+    },
+    "tDUxGeDVgA": {
+      "english": "Results update as you type. Press Down Arrow to go to results, and Up Arrow on the first result to return here."
+    },
+    "tFoC/56d4F": {
+      "english": "(Earlier output not shown)"
+    },
+    "tNtwfvzWHJ": {
+      "english": "Available once this tab opens a file."
+    },
+    "TPp5keYrfx": {
+      "english": "{title}: {status}"
+    },
+    "tRF6CXCuTR": {
+      "english": "Claude writes the plan here as it explores. Keep chatting."
+    },
+    "tSSwUDuIFt": {
+      "english": "Show earlier agents"
+    },
+    "Tx2alpU2nm": {
+      "english": "Type after ? to search in files"
+    },
+    "uD2ILgBYyT": {
+      "english": "A side chat in its own window can’t open another one, so nothing was sent. You can remove the command to ask in the same side chat."
+    },
+    "UfDkK7lgLJ": {
+      "english": "The input already has a draft. Clear it to pull this message back in."
+    },
+    "UfjBKbbwXY": {
+      "english": "Blink cursor"
+    },
+    "uGsDUe7pB+": {
+      "english": "Couldn’t search in files."
+    },
+    "UlCJagZqPM": {
+      "english": "Close all files"
+    },
+    "upH1jfhgVa": {
+      "english": "Unarchive this session to see any files"
+    },
+    "URaZZZOboV": {
+      "english": "Go up to {folder}"
+    },
+    "UrQOENubHk": {
+      "english": "Indent guides"
+    },
+    "uWStYRX5jp": {
+      "english": "Bar"
+    },
+    "UXBn8cU8VI": {
+      "english": "Waiting on background work"
+    },
+    "vDNWSZRMlH": {
+      "english": "Close findings bar"
+    },
+    "VN7XsV9XQO": {
+      "english": "Reopen “{name}”"
+    },
+    "vxwIaQClXr": {
+      "english": "Some entries may not be listed. Keep typing to narrow."
+    },
+    "VzsavX+WYm": {
+      "english": "Attached {name}"
+    },
+    "WCIAidgueo": {
+      "english": "Searching files"
+    },
+    "wd7HSIUYn5": {
+      "english": "Close files to the right"
+    },
+    "wqnv5NOX0Z": {
+      "english": "Applying fixes…"
+    },
+    "WrEamH8oku": {
+      "english": "In {path} at line {line}: `{snippet}` — explain what this does and where it’s used."
+    },
+    "wsr0VHNgDM": {
+      "english": "Files appear here"
+    },
+    "xEtR4EqL0O": {
+      "english": "Choose repository"
+    },
+    "XgFMQ2uC6Q": {
+      "english": "Searching for {pattern}"
+    },
+    "XHlB3yiFsK": {
+      "english": "Preview server stopped. Loop stopped"
+    },
+    "XiB54yyk0q": {
+      "english": "Select any text to leave a comment for Claude"
+    },
+    "Xpcy7impfB": {
+      "english": "Background task: {description}"
+    },
+    "xSeUCni457": {
+      "english": "Your edits to {name} have not been saved. Leaving this tab discards them."
+    },
+    "XtT33as25O": {
+      "english": "This isn’t available while reduced motion is on. To use it, turn off reduced motion in your system settings and set Motion to System in Settings → Appearance."
+    },
+    "y+3yULewki": {
+      "english": "Background tasks appear here"
+    },
+    "y9B3O29aGR": {
+      "english": "Starting side chat…"
+    },
+    "ydrhToQu/y": {
+      "english": "Needs your input"
+    },
+    "yehIwm0rQ6": {
+      "english": "Loading earlier agents"
+    },
+    "YemQafct/1": {
+      "english": "Link to {target}"
+    },
+    "yO1FnkKvxl": {
+      "english": "{status, select, failed {No result. The agent failed.} stopped {No result. The agent was stopped.} other {No result. The agent ended.}}"
+    },
+    "YP6AKL2drD": {
+      "english": "This session wasn’t started from a scheduled task. Open a session that a scheduled task started to see its run history here."
+    },
+    "yv2tywlD46": {
+      "english": "{author} · {updated}",
+      "retainReason": "仅有变量和分隔符。"
+    },
+    "YZJzyEQEIv": {
+      "english": "Reply in this session…"
+    },
+    "ZdimF04I76": {
+      "english": "Open test"
+    },
+    "zHWyR/lP4N": {
+      "english": "Folder is empty"
+    },
+    "zkCiPiQXCN": {
+      "english": "Files aren’t available in this session"
     }
   }
 }

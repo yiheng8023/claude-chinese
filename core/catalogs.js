@@ -4,9 +4,10 @@ const asar = require('@electron/asar');
 const { readMeta, baselineArtifacts, integrityRecords } = require('./asar-transaction');
 const retirements = require('../dict/catalog-retirements.json');
 
-/** Apply the reviewed retirement list only to the original archive it describes. */
+/** Apply each retirement list only to verified original archives. */
 function retiredTranslations(layer, headerSha256) {
-  return retirements.map(snapshot => snapshot[layer]).find(record => record?.headerSha256 === headerSha256)
+  return retirements.map(snapshot => snapshot[layer]).find(record =>
+    record?.headerSha256 === headerSha256 || record?.compatibleHeaderSha256s?.includes(headerSha256))
     ?? { ids: [], helpHashes: [] };
 }
 

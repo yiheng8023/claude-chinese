@@ -70,6 +70,10 @@ assert.equal(zh['7xQcYMI7wE'], '下一个待处理会话');
 assert.equal(zh.DAwBVhLq3m, zh['7xQcYMI7wE'], 'The Go menu and the command palette use the same waiting-session label');
 assert.equal(zh['356GNzCez5'], '已提交并推送');
 assert.equal(zh.vyvqc1MiRx, '{n, plural, one {一条命令} other {# 条命令}}');
+assert.equal(zh['3YU0ZXVcGh'], '以预览方式打开 HTML');
+assert.equal(zh['i55h/Y/63q'], '{meta}（{n, plural, other {# 项被阻止}}）');
+assert.equal(zh.APq4i8rOrs, 'Claude 完成本轮回复后即可使用 /{commandName}。');
+assert.equal(zh['FUvHAfJy+j'], '会话侧栏');
 const menuBadge = JS_LITERAL_PATCHES.find(patch => patch.id === 'effort-menu-recommended-badge');
 assert.equal(menuBadge.intlLayer, 'dynamic');
 assert.equal(require('../dict/dynamic-zh-CN.json')[menuBadge.intlKey], '推荐', 'The new native dynamic badge must have its translation');
@@ -90,6 +94,12 @@ assert.match(zh['6MB9DLuGiJ'], /wsl --shutdown.*停止正在运行的所有发�
 assert.match(require('../dict/zh-CN.json').OtlpCollectorAuthNoBearer, /请求头辅助脚本/);
 const sampleRetiredId = retired.ion.ids[0];
 const matchedRetirement = retiredTranslations('ion', retired.ion.headerSha256);
+for (const layer of ['shell', 'ion']) {
+  assert.ok(retired[layer].compatibleHeaderSha256s.length);
+  for (const header of retired[layer].compatibleHeaderSha256s) {
+    assert.deepEqual(retiredTranslations(layer, header), retired[layer]);
+  }
+}
 assert(!Object.hasOwn(mergeTranslations({}, zh, matchedRetirement.ids), sampleRetiredId));
 assert.equal(mergeTranslations({ [sampleRetiredId]: 'Active message' }, zh, matchedRetirement.ids)[sampleRetiredId], zh[sampleRetiredId]);
 assert.equal(mergeTranslations({}, zh, retiredTranslations('ion', 'different-header').ids)[sampleRetiredId], zh[sampleRetiredId]);

@@ -190,7 +190,8 @@ function applyAsarTransaction(info, options, applyStaged) {
     for (const item of artifacts) {
       if (hashFile(item.file) !== item.hash || (item.source !== item.file && hashFile(item.source) !== item.sourceHash)) throw new Error('准备期间客户端文件或备份发生变化，已取消安装，请重新运行。');
       snapshot(item.file);
-      snapshot(item.file + '.orig.bak');
+      const backup = item.file + '.orig.bak';
+      if (item.source !== backup) snapshot(backup);
     }
     if ((fs.existsSync(metaPath) ? hashFile(metaPath) : null) !== metaBefore) throw new Error('准备期间补丁记录发生变化，已取消安装。');
     snapshot(metaPath);
