@@ -81,7 +81,7 @@ All three English catalogs in 18.35363.2 match 18.35363.0. This update translate
 
 The 18.57950.2 update covers native menus, automatic compaction, browser previews and annotations, Auto mode setup, and third-party inference settings. It translates 26 new or revised help texts and supports the new built-in skill list structure. This build bundles Claude Code 2.1.341. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-57950-2) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-57950-1)
 
-`npm run audit:ui` checks 93 reviewed modules, 4,287 UI messages, and the original source fingerprints for 18.57950.2. For that build's verified original Win32 archives, the installer skips 1,624 removed messages and 13 superseded help texts. Account, model, and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
+`npm run audit:ui` checks 94 reviewed modules, 4,332 UI messages, and the original source fingerprints for 18.57950.2. For that build's verified original Win32 archives, the installer skips 1,624 removed messages and 13 superseded help texts. Account, model, and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
 
 For upstream updates, compare the English catalogs and original UI module sources. Review dialogs, submenus, and error states by feature, and use `tools/audit-inference-help.js` to check the expanded help for third-party inference.
 

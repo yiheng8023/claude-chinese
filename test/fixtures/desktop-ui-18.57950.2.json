@@ -4454,6 +4454,74 @@
         "Y2q5SU8kAQ",
         "YNV88pxR7S"
       ]
+    },
+    {
+      "file": "assets/v1/ce4f4374c-C5OiElyb.js",
+      "sha256": "d1540769692a874b66f89600f881e51c9b7b6d6494674941c70b198f1ff789e5",
+      "ids": [
+        "/jFmdFrLzq",
+        "+9Y66VlT9i",
+        "+G6/w5tqeq",
+        "3/unvtm/mm",
+        "4l6vz1/eZ5",
+        "4nePGa0Xe8",
+        "4nONiiddCv",
+        "64Hq/+q+KI",
+        "6FyefOPgs8",
+        "7m+xur1GM0",
+        "7nIe3545al",
+        "96GJ5wSQam",
+        "Ag1TzTm++9",
+        "aj+qRIDVw2",
+        "AJ2W7itqO2",
+        "aWZzyB3FYG",
+        "b0v+PuHcO2",
+        "cfNkVEwvig",
+        "cumvSICF35",
+        "D3yzl2PiJD",
+        "dl233Nel2Q",
+        "DQdW9E6p2Q",
+        "FPJlgifNwD",
+        "ftDYZo4V2C",
+        "geFUpymS6v",
+        "gkoSAmTJDl",
+        "gkvdf7tU5r",
+        "gwioL6TMsw",
+        "hjmtm/nNLv",
+        "ID9MKARV89",
+        "J2D0+ihfKQ",
+        "jBQAwvukAZ",
+        "JdqAgc2NFS",
+        "k/1sa+m76H",
+        "K3r6DQW7h+",
+        "kZ9zS9m/Yp",
+        "l7jQfhDtOr",
+        "lbr3Lq2Lnm",
+        "nCtIWRAHZS",
+        "NOMnBofwOT",
+        "nR6dLhVwqy",
+        "oIGoNawMHy",
+        "OKhRC6eWRw",
+        "pVa0LkY9SK",
+        "q/JBTY6wmN",
+        "QhJxtbMJfB",
+        "qHSVoA5wlM",
+        "rjl8lfaUv3",
+        "SR19nKO/BD",
+        "SthTYhQI7S",
+        "sV6iwgg5Ym",
+        "SVwJTM5AmL",
+        "T4VxQNSBvZ",
+        "TAhu9Eo5/u",
+        "u8an7PeWN6",
+        "UmH4IX1ER9",
+        "V3UhnzboW0",
+        "vLAPJDu9y6",
+        "WiK8lbCHYS",
+        "WSsMvxMSFD",
+        "XP5vxiZixk",
+        "XzejZSc1R2"
+      ]
     }
   ],
   "messages": {
@@ -5810,6 +5878,18 @@
     },
     "YNV88pxR7S": {
       "english": "By invitation"
+    },
+    "aj+qRIDVw2": {
+      "english": "Keep awake for this session"
+    },
+    "b0v+PuHcO2": {
+      "english": "Session ID"
+    },
+    "cfNkVEwvig": {
+      "english": "Edit environment"
+    },
+    "u8an7PeWN6": {
+      "english": "Terminal (copy command)"
     }
   }
 }

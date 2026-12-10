@@ -82,7 +82,7 @@
 
 18.57950.2 补齐原生菜单、自动压缩、浏览器预览与标注、自动模式引导和第三方推理配置，补译 26 篇新增或改写的折叠说明，并适配新版内置技能列表。该版随附 Claude Code 2.1.341。[桌面端更新日志](https://claude.com/docs/cowork/changelog#v18-57950-2) · [配置更新日志](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-57950-1)
 
-`npm run audit:ui` 核查 18.57950.2 的 93 个已审阅模块、4,287 条界面消息及原始源码指纹。匹配该版的 Win32 原始归档时，安装跳过 1,624 条已移除的词条和 13 篇已停用的说明旧稿。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
+`npm run audit:ui` 核查 18.57950.2 的 94 个已审阅模块、4,332 条界面消息及原始源码指纹。匹配该版的 Win32 原始归档时，安装跳过 1,624 条已移除的词条和 13 篇已停用的说明旧稿。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
 
 上游更新时同时对照英文词库和界面模块的原始源码。补译按界面入口核对弹窗、子菜单和异常状态，第三方推理的折叠正文另用 `tools/audit-inference-help.js` 验证。
 

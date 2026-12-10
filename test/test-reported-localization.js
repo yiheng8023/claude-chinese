@@ -38,6 +38,7 @@ const labels = {
   Jff654lhcV: '折叠所有文件夹', KR30GhQ0bY: '制表符宽度',
   'SM/PSyq5fS': '没有已展开的文件夹可供折叠。', '42YfXqKAm8': '新建侧边会话',
   '+YWOIDd3uX': '新建分区', yAKpn3XCPe: '侧面板',
+  'aj+qRIDVw2': '在此会话中防止电脑休眠', u8an7PeWN6: '终端（复制命令）',
   stSAN8ehvO: '创建产物后，它们会显示在这里。', kL3sk2lqth: '自动压缩阈值',
   WuSMZ8CGlY: '自动', zvcsz7dzFQ: '会立即压缩',
   Xgq3l5FCB8: '画笔', xZ87eA5X6R: '隐藏标注工具',
@@ -58,6 +59,7 @@ const labels = {
   fz0z4cb6fQ: '套餐', 'P6EE/aQ7SS': 'Token 用量', ZON8uMn14w: '个 Token'
 };
 for (const [id, text] of Object.entries(labels)) assert.equal(zh[id], text, `Reported UI label ${id}`);
+assert(zh.ZbjF00UhIF.includes(`「${zh['aj+qRIDVw2']}」`), 'The archive tooltip names the current keep-awake menu item');
 assert.equal(zh.qbSSn3IFFx, '已允许申请提高限额', 'Limit increase settings must not display a slash-command tooltip');
 assert.equal(zh['3/wF0Go5Hm'], '斜杠命令', 'The command menu translates its label');
 assert.equal(zh['SRfvtxpa+5'], '仅在本地会话中可用', 'Local-only command availability uses its own message');
