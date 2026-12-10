@@ -17,6 +17,7 @@ const v5LatestFixture = require('./fixtures/inference-help-5.11492.json');
 const v6Fixture = require('./fixtures/inference-help-6.6395.json');
 const v628899Fixture = require('./fixtures/inference-help-6.28899.json');
 const v1835363Fixture = require('./fixtures/inference-help-18.35363.0.json');
+const v1857950Fixture = require('./fixtures/inference-help-18.57950.2.json');
 const retired = require('../dict/catalog-retirements.json').find(row => row.clientVersion === v1835363Fixture.clientVersion);
 
 function protectedParts(text) {
@@ -36,6 +37,10 @@ const labels = {
   PC56sEVf9Z: '在日历中的每场会议前提供简短资料，涵盖与会者、背景和议程。',
   Jff654lhcV: '折叠所有文件夹', KR30GhQ0bY: '制表符宽度',
   'SM/PSyq5fS': '没有已展开的文件夹可供折叠。', '42YfXqKAm8': '新建侧边会话',
+  '+YWOIDd3uX': '新建分区', yAKpn3XCPe: '侧面板',
+  stSAN8ehvO: '创建产物后，它们会显示在这里。', kL3sk2lqth: '自动压缩阈值',
+  WuSMZ8CGlY: '自动', zvcsz7dzFQ: '会立即压缩',
+  Xgq3l5FCB8: '画笔', xZ87eA5X6R: '隐藏标注工具',
   '65lRW0A2LM': '问个简单问题', myljfhoK3X: '选择环境',
   '8DbsasU3Hw': '跳转到行', PTtw6MZuiL: '创建分区',
   '9WSR22vPgm': '保存为环境', fs9XMzW72m: '删除所有会话',
@@ -57,6 +62,7 @@ assert.equal(zh.qbSSn3IFFx, '已允许申请提高限额', 'Limit increase setti
 assert.equal(zh['3/wF0Go5Hm'], '斜杠命令', 'The command menu translates its label');
 assert.equal(zh['SRfvtxpa+5'], '仅在本地会话中可用', 'Local-only command availability uses its own message');
 assert.match(zh.z7VbR5tywS, /(?:^|\s)\/fork(?=\s|$)/, 'The command help preserves the /fork spelling');
+assert.match(zh['8Ay0x6KYWg'], /\/auto-mode-setup\b/, 'Auto mode setup keeps the command spelling');
 assert.equal(zh.OHBd9phuGo, '已归档');
 assert.equal(zh.qSMN007JE4, '全部');
 assert.equal(zh['CZffe+47ba'], '不限时间');
@@ -65,6 +71,7 @@ assert.equal(zh['Lbrx/FOelI'], '休眠');
 assert.equal(zh['3RTPOl/2lY'], 'settings.json');
 assert.match(zh.KrvxKoClp1, /如果文件尚不存在，打开时会创建。$/);
 assert.equal(require('../dict/zh-CN.json')['X1Mdz+moJM'], '重置窗口位置');
+assert.equal(require('../dict/zh-CN.json')['ltL+qSk7Rn'], '服务器返回了空白页面');
 assert.equal(zh.WSsMvxMSFD, zh.Q2QyZ42lOG, 'Both session nesting menus use the same label');
 assert.equal(zh['7xQcYMI7wE'], '下一个待处理会话');
 assert.equal(zh.DAwBVhLq3m, zh['7xQcYMI7wE'], 'The Go menu and the command palette use the same waiting-session label');
@@ -104,6 +111,20 @@ assert(!Object.hasOwn(mergeTranslations({}, zh, matchedRetirement.ids), sampleRe
 assert.equal(mergeTranslations({ [sampleRetiredId]: 'Active message' }, zh, matchedRetirement.ids)[sampleRetiredId], zh[sampleRetiredId]);
 assert.equal(mergeTranslations({}, zh, retiredTranslations('ion', 'different-header').ids)[sampleRetiredId], zh[sampleRetiredId]);
 
+const skillPatch = JS_LITERAL_PATCHES.find(rule => rule.id === 'builtin-api-skills-zh-description');
+for (const titleField of ['', '...e.display_name&&{title:e.display_name},']) {
+  const original = 'function map(e){return{skillId:e.id,skillName:e.name,' + titleField +
+    'skillDescription:e.description,creatorType:e.creator_type,updatedAt:e.updated_at}}';
+  const localized = original.replace(skillPatch.enPattern, skillPatch.zhSnippet);
+  assert.notEqual(localized, original);
+  const map = vm.runInNewContext(localized + '; map');
+  const skill = { id: 'docx', name: 'docx', display_name: 'My skill', description: 'custom' };
+  assert.equal(map(skill).skillDescription, 'custom');
+  assert.match(map({ ...skill, creator_type: 'anthropic' }).skillDescription, /Word 文档/);
+  assert.equal(map(skill).title, titleField ? skill.display_name : undefined);
+  assert.equal(localized.replace(skillPatch.zhPattern, skillPatch.restoreEn), original);
+}
+
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-help-render-'));
 assert.equal(path.dirname(root), path.resolve(os.tmpdir()));
 try {
@@ -133,7 +154,7 @@ try {
   assert.equal(zh['IxbsWX4wj4'], '添加标头');
   assert.equal(zh['79IWiafC91'], '标头');
   assert.equal(zh['vUjsX7qaCx'], '页眉');
-  for (const english of new Set([fixture, currentFixture, latestFixture, v5Fixture, v5LatestFixture, v6Fixture, v628899Fixture].flatMap(resolveFixtureDocuments))) {
+  for (const english of new Set([fixture, currentFixture, latestFixture, v5Fixture, v5LatestFixture, v6Fixture, v628899Fixture, v1857950Fixture].flatMap(resolveFixtureDocuments))) {
     assert(Object.hasOwn(translatedDocs, english), `Missing complete help body: ${english.split('\n')[0]}`);
     const translated = translatedDocs[english];
     assert(/\p{Script=Han}/u.test(translated), 'Help prose must be translated');

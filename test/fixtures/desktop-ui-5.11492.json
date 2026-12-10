@@ -10380,8 +10380,7 @@
       "english": "The connection dropped, and {host} now presents a key that doesn’t match your known_hosts file. If the machine was reinstalled or re-keyed, choose Review new key. If nothing changed, don’t trust the new key: something may be intercepting the connection."
     },
     "iMqNPgt4vE": {
-      "english": "AWS — Messages API",
-      "retainReason": "产品或协议名称、格式占位符、技术键值、路径、URL、示例标识符；保留原值"
+      "english": "AWS — Messages API"
     },
     "iMWhUP6yz2": {
       "english": "Blocks Outlook email and Word, Excel, PowerPoint, PDF and MP4 files in OneDrive and SharePoint with these Purview labels."
@@ -11423,8 +11422,7 @@
       "english": "This lets long tasks finish. Your computer can sleep as usual now."
     },
     "lErb/t5fGZ": {
-      "english": "{tool} ({permission})",
-      "retainReason": "产品或协议名称、格式占位符、技术键值、路径、URL、示例标识符；保留原值"
+      "english": "{tool} ({permission})"
     },
     "lf3xK1KDea": {
       "english": "Export this session’s transcript"
@@ -11763,8 +11761,7 @@
       "english": "GitHub OAuth app client ID (device flow must be enabled on the app)."
     },
     "McpBuiltinGithubHost": {
-      "english": "GitHub Enterprise Server URL",
-      "retainReason": "完整词条为 GitHub Enterprise Server 产品名加 URL 技术缩写，无通用英文词需翻译"
+      "english": "GitHub Enterprise Server URL"
     },
     "McpBuiltinGithubHostHint": {
       "english": "Leave blank for github.com. For GitHub Enterprise Server, your instance’s base URL."

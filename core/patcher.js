@@ -528,10 +528,10 @@ const JS_LITERAL_PATCHES = [
     description: '官方云端/组织内置技能列表 (creator_type=anthropic) 前端中文简介无损映射',
     enGuard: 'creator_type',
     zhGuard: 'creator_type',
-    enPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,skillDescription:\1\.description,creatorType:\1\.creator_type,/g,
-    zhSnippet: 'return{skillId:$1.id,skillName:$1.name,skillDescription:($1.creator_type==="anthropic"&&{"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。"}[$1.name])||$1.description,creatorType:$1.creator_type,',
-    zhPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,skillDescription:\(\1\.creator_type==="anthropic"&&\{"docx":"[^"]+",[^}]+\}\[\1\.name\]\)\|\|\1\.description,creatorType:\1\.creator_type,/g,
-    restoreEn: 'return{skillId:$1.id,skillName:$1.name,skillDescription:$1.description,creatorType:$1.creator_type,',
+    enPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{title:\1\.display_name\},)?)skillDescription:\1\.description,creatorType:\1\.creator_type,/g,
+    zhSnippet: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:($1.creator_type==="anthropic"&&{"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。"}[$1.name])||$1.description,creatorType:$1.creator_type,',
+    zhPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{title:\1\.display_name\},)?)skillDescription:\(\1\.creator_type==="anthropic"&&\{"docx":"[^"]+",[^}]+\}\[\1\.name\]\)\|\|\1\.description,creatorType:\1\.creator_type,/g,
+    restoreEn: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:$1.description,creatorType:$1.creator_type,',
     intlKey: null
   },
   {
