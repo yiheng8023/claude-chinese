@@ -5,6 +5,7 @@ const path = require('node:path');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { artifactPaths, hashFile, readMeta, verifyIntegrity } = require('../core/asar-transaction');
+const { bootstrapFile, patchFirstPaint } = require('../core/first-paint');
 
 function verifyClient(customPath) {
   const info = getClaudeInstallation(customPath);
@@ -33,6 +34,15 @@ function verifyClient(customPath) {
     if (code.includes('zh:"zh-CN","zh-CN":"zh-CN","zh-Hans":"zh-CN"')) registered++;
   }
   assert.equal(registered, 1, '主进程中文语言注册');
+  const startupChecks = [];
+  if (info.version === '19.9903.1') {
+    const ion = path.join(res, 'ion-dist.asar');
+    const entry = path.join('assets', 'v1', bootstrapFile);
+    const original = asar.extractFile(ion + '.orig.bak', entry).toString('utf8');
+    const installed = asar.extractFile(ion, entry).toString('utf8');
+    assert(installed !== original && installed === patchFirstPaint(bootstrapFile, original), '首帧词库加载补丁');
+    startupChecks.push('desktop-catalog-priming');
+  }
   function fuseWire(file) {
     const buffer = fs.readFileSync(file);
     const index = buffer.indexOf('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX');
@@ -42,7 +52,7 @@ function verifyClient(customPath) {
   const exe = path.join(path.dirname(res), 'claude.exe');
   assert.deepEqual(fuseWire(exe), fuseWire(exe + '.orig.bak'), '熔丝向量保持原样');
   return { verified: true, clientVersion: info.version, toolkitVersion: meta.toolkitVersion,
-    resourcesPath: res, checks: ['actual-file-hashes', 'original-backups', 'embedded-asar-integrity', 'english-bytes-preserved', 'shell-locale-registered', 'fuses-unchanged'] };
+    resourcesPath: res, checks: ['actual-file-hashes', 'original-backups', 'embedded-asar-integrity', 'english-bytes-preserved', 'shell-locale-registered', 'fuses-unchanged', ...startupChecks] };
 }
 
 if (require.main === module) {

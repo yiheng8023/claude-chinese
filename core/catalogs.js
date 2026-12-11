@@ -4,11 +4,31 @@ const asar = require('@electron/asar');
 const { readMeta, baselineArtifacts, integrityRecords } = require('./asar-transaction');
 const retirements = require('../dict/catalog-retirements.json');
 
+// New snapshots store only ID changes relative to an earlier reviewed build.
+// Help hashes are complete per build. Never inherit a header or its aliases.
+const snapshots = new Map();
+for (const row of retirements) {
+  const snapshot = { ...row };
+  if (row.inheritIds) {
+    const previous = snapshots.get(row.previousVersion);
+    if (!previous) throw Error(`Missing retirement baseline for ${row.clientVersion}`);
+    for (const layer of ['shell', 'ion']) {
+      const ids = new Set([...previous[layer].ids, ...row[layer].ids]);
+      for (const id of row[layer].restoredIds || []) ids.delete(id);
+      snapshot[layer] = { ...row[layer], ids: [...ids] };
+    }
+  }
+  snapshots.set(row.clientVersion, snapshot);
+}
+
 /** Apply each retirement list only to verified original archives. */
 function retiredTranslations(layer, headerSha256) {
-  return retirements.map(snapshot => snapshot[layer]).find(record =>
-    record?.headerSha256 === headerSha256 || record?.compatibleHeaderSha256s?.includes(headerSha256))
-    ?? { ids: [], helpHashes: [] };
+  for (const snapshot of snapshots.values()) {
+    const record = snapshot[layer];
+    if (headerSha256 && (record?.headerSha256 === headerSha256 ||
+      record?.compatibleHeaderSha256s?.includes(headerSha256))) return record;
+  }
+  return { ids: [], helpHashes: [] };
 }
 
 function mergeTranslations(base, translated, retiredIds) {

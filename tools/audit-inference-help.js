@@ -15,7 +15,9 @@ const fixtures = [
   require('../test/fixtures/inference-help-6.28899.json'),
   require('../test/fixtures/inference-help-18.19841.1.json'),
   require('../test/fixtures/inference-help-18.35363.0.json'),
-  require('../test/fixtures/inference-help-18.57950.2.json')
+  require('../test/fixtures/inference-help-18.57950.2.json'),
+  require('../test/fixtures/inference-help-19.9903.0.json'),
+  require('../test/fixtures/inference-help-19.9903.1.json')
 ].flatMap(fixture => [fixture, ...(fixture.variants || []).map(variant => ({ ...fixture, ...variant }))]);
 const translations = require('../dict/long-docs-zh-CN.json');
 const hashText = text => crypto.createHash('sha256').update(text).digest('hex');

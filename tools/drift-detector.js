@@ -8,6 +8,7 @@ const { getClaudeInstallation } = require('../core/msix-detector');
 const { JS_LITERAL_PATCHES, safeTest } = require('../core/patcher');
 
 const asar = require('@electron/asar');
+const { hasNativeTranslation } = require('./native-translation');
 
 function runDriftDetection(customEnPath = null, options = {}) {
   const { readOfficialCatalog } = require('../core/catalogs');
@@ -88,7 +89,7 @@ function runDriftDetection(customEnPath = null, options = {}) {
           status = 'ACTIVE_PATCHED';
         } else if (sources.some(source => safeTest(patch.enPattern, source))) {
           status = 'MATCHED_UNPATCHED';
-        } else if (patch.intlKey && (patch.intlLayer === 'dynamic' ? dynamicEn[patch.intlKey] && dynamicZh[patch.intlKey] : upstreamDict[patch.intlKey] && zhDict[patch.intlKey])) {
+        } else if (hasNativeTranslation(patch, allJsContent, upstreamDict, zhDict, dynamicEn, dynamicZh)) {
           status = 'UPSTREAM_STANDARDIZED';
         }
 

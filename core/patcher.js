@@ -10,6 +10,7 @@ const { execSync, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const asar = require('@electron/asar');
 const { patchShellLocale } = require('./shell-locale');
+const { patchFirstPaint } = require('./first-paint');
 const { patchShellDeveloperUi } = require('./shell-developer-ui');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
@@ -250,6 +251,12 @@ function closeClaude(info) {
   }
 }
 
+// 19.9903 uses one native label map for the picker and both session menus.
+const outputStyleMessages = {
+  '7Aqe2/LqFL': 'Default', fP3lpE6jZm: 'Concise', PU7g6ODOnN: 'Explanatory',
+  '8oYUR2OjUo': 'Learning', UVxHtW9jAk: 'Proactive'
+};
+
 /**
  * 官方未暴露 i18n key 的硬编码 UI 字符串补丁注册表
  * 配备可感知命中统计 (Hit Counter) 与漂移告警 (Drift Alert) 机制
@@ -418,7 +425,7 @@ const JS_LITERAL_PATCHES = [
     zhSnippet: 'for(let $1 of[...$2,...$3]){let $4=$1.toLowerCase();if($1.length!==0&&!$5.has($4)){$5.add($4);let zhLabels={"default":"默认","concise":"简洁","explanatory":"详尽","learning":"启发","proactive":"主动"};let lbl=zhLabels[$4]||$1;$6.push({value:$1,label:lbl})}}',
     zhPattern: /zhLabels=\{"default":"默认","concise":"简洁"/g,
     restoreEn: 'for(let $1 of[...$2,...$3]){let $4=$1.toLowerCase();$1.length===0||$5.has($4)||($5.add($4),$6.push({value:$1,label:$1}))}',
-    intlKey: 'outStyleMap'
+    intlMessages: outputStyleMessages
   },
   {
     id: 'submenu-output-style-label-mapping',
@@ -429,7 +436,7 @@ const JS_LITERAL_PATCHES = [
     zhSnippet: '$1.map(($2,$3)=>$4($5.Item,{$6checked:$2.checked,checkedRole:"radio",onClick:()=>{$7(),$2.onSelect()},children:(function(l){var m={"default":"默认","Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"};return m[l]||l;})($2.label)},$3))',
     zhPattern: /([\w$]+)\.map\(\(([\w$]+),([\w$]+)\)=>([\w$]+)\(([\w$]+)\.Item,\{(labelDir:"auto",)?checked:\2\.checked,checkedRole:"radio",onClick:\(\)=>\{([\w$]+)\(\),\2\.onSelect\(\)\},children:\(function\(l\)\{var m=\{"default":"默认","Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"\};return m\[l\]\|\|l;\}\)\(\2\.label\)\},\3\)\)/g,
     restoreEn: '$1.map(($2,$3)=>$4($5.Item,{$6checked:$2.checked,checkedRole:"radio",onClick:()=>{$7(),$2.onSelect()},children:$2.label},$3))',
-    intlKey: 'subOutStyleMap'
+    intlMessages: outputStyleMessages
   },
   {
     id: 'session-async-output-style-mapping',
@@ -440,7 +447,7 @@ const JS_LITERAL_PATCHES = [
     zhSnippet: 'function $1($2,$3,$4){var _osm={"Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"};if($2!=="default")return _osm[$2]||$2;let $5=$3.formatMessage({defaultMessage:"Default",id:"7Aqe2/LqFL"});',
     zhPattern: /function ([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{var _osm=\{"Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"\};if\(\2!=="default"\)return _osm\[\2\]\|\|\2;let ([a-zA-Z0-9_$]+)=\3\.formatMessage\(\{defaultMessage:"Default",id:"7Aqe2\/LqFL"\}\);/g,
     restoreEn: 'function $1($2,$3,$4){if($2!=="default")return $2;let $5=$3.formatMessage({defaultMessage:"Default",id:"7Aqe2/LqFL"});',
-    intlKey: 'sessionAsyncOutStyleMap'
+    intlMessages: outputStyleMessages
   },
   {
     id: 'sidebar-view-all-tooltip',
@@ -621,8 +628,8 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
       }
     }
 
-    let newContent = content;
-    let modified = false;
+    let newContent = isAsarMode ? patchFirstPaint(file, content) : content;
+    let modified = newContent !== content;
 
     // 1. 语言白名单正则放宽追加 ,"zh-CN"]
     if (newContent.includes('"en-US"')) {
@@ -1063,7 +1070,7 @@ function applyPatchDirect(options, stagedAsar = false) {
     const warnings = [];
     for (const patch of JS_LITERAL_PATCHES) {
       if (patch.files && !patch.files.some(file => scopedFiles.has(file))) continue;
-      if (patchHits[patch.id] === 0 && !patch.intlKey) {
+      if (patchHits[patch.id] === 0 && !patch.intlKey && !patch.intlMessages) {
         warnings.push(`[硬编码补丁未命中] ${patch.id} (${patch.description}): 上游代码结构可能已发生变更`);
       }
     }

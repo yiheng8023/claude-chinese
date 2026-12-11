@@ -7,6 +7,7 @@ const path = require('path');
 const os = require('os');
 const { applyPatch, restorePatch, JS_LITERAL_PATCHES, safeTest } = require('../core/patcher');
 const { getClaudeInstallation } = require('../core/msix-detector');
+const { hasNativeTranslation } = require('./native-translation');
 
 function runCompatibilityMatrix(options = {}) {
   console.log('====================================================');
@@ -100,7 +101,7 @@ function runCompatibilityMatrix(options = {}) {
       } else if (sources.some(source => safeTest(patch.enPattern, source))) {
         status = 'ACTIVE_READY';
         activeHits++;
-      } else if (patch.intlKey && (patch.intlLayer === 'dynamic' ? dynamicEn[patch.intlKey] && dynamicZh[patch.intlKey] : ionEn[patch.intlKey] && ionZh[patch.intlKey])) {
+      } else if (hasNativeTranslation(patch, allJs, ionEn, ionZh, dynamicEn, dynamicZh)) {
         status = 'UPSTREAM_STANDARDIZED';
         standardizedCount++;
       } else {

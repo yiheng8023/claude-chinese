@@ -69,7 +69,7 @@ function markupSignature(text) {
   return parts.sort().join('\n');
 }
 
-function validateReview(review, translated) {
+function validateReview(review, translated, dynamic = {}) {
   if (!review.sourceFiles?.length || !Object.keys(review.messages || {}).length) throw Error('Empty UI review');
   const referenced = new Set();
   for (const file of review.sourceFiles) {
@@ -78,8 +78,9 @@ function validateReview(review, translated) {
   }
   for (const [id, record] of Object.entries(review.messages)) {
     if (!referenced.delete(id)) throw Error(`Unreferenced UI review message: ${id}`);
-    if (!Object.hasOwn(translated, id)) throw Error(`Missing UI translation: ${id}`);
-    const text = translated[id];
+    const dictionary = record.layer === 'dynamic' ? dynamic : translated;
+    if (!Object.hasOwn(dictionary, id)) throw Error(`Missing UI translation: ${id}`);
+    const text = dictionary[id];
     if (typeof text !== 'string' || !text.trim()) throw Error(`Empty UI translation: ${id}`);
     const pair = validatePair(id, record.english, text);
     if (!pair.valid) throw Error(`Invalid UI translation ${id}: ${pair.errors.join('; ')}`);

@@ -12,9 +12,12 @@ const snapshots = [
   require('../test/fixtures/desktop-ui-6.28899.6.json'),
   require('../test/fixtures/desktop-ui-18.19841.1.json'),
   require('../test/fixtures/desktop-ui-18.35363.0.json'),
-  require('../test/fixtures/desktop-ui-18.57950.2.json')
+  require('../test/fixtures/desktop-ui-18.57950.2.json'),
+  require('../test/fixtures/desktop-ui-19.9903.0.json'),
+  require('../test/fixtures/desktop-ui-19.9903.1.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
+const dynamic = require('../dict/dynamic-zh-CN.json');
 const messages = {};
 const reviewedIds = new Map();
 const reviews = snapshots.map(snapshot => {
@@ -30,7 +33,7 @@ const reviews = snapshots.map(snapshot => {
 }).reverse();
 
 function auditUiCoverage(info = getClaudeInstallation()) {
-  const counts = reviews.map(review => validateReview(review, translated));
+  const counts = reviews.map(review => validateReview(review, translated, dynamic));
   const reviewedFiles = new Set(reviews.flatMap(review => review.sourceFiles.map(record => record.file)));
   const scoped = require('../dict/scoped-ui-zh-CN.json');
   for (const record of scoped) {

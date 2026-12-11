@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const crypto = require('node:crypto');
 const { patchJsFiles, packAsarSync, JS_LITERAL_PATCHES } = require('../core/patcher');
 const { retiredTranslations, mergeTranslations } = require('../core/catalogs');
+const { hasNativeTranslation } = require('../tools/native-translation');
 const { auditInferenceHelp, resolveFixtureDocuments } = require('../tools/audit-inference-help');
 const zh = require('../dict/ion-zh-CN.json');
 const translatedDocs = require('../dict/long-docs-zh-CN.json');
@@ -18,6 +19,7 @@ const v6Fixture = require('./fixtures/inference-help-6.6395.json');
 const v628899Fixture = require('./fixtures/inference-help-6.28899.json');
 const v1835363Fixture = require('./fixtures/inference-help-18.35363.0.json');
 const v1857950Fixture = require('./fixtures/inference-help-18.57950.2.json');
+const v19Fixtures = [require('./fixtures/inference-help-19.9903.0.json'), require('./fixtures/inference-help-19.9903.1.json')];
 const retired = require('../dict/catalog-retirements.json').find(row => row.clientVersion === v1835363Fixture.clientVersion);
 
 function protectedParts(text) {
@@ -31,6 +33,24 @@ function protectedParts(text) {
 }
 
 const labels = {
+  yg7hCzm7lg: '在侧边栏显示', ghioPlDq4x: '已自动关闭', 'KmZGokg/4C': '已关闭',
+  'vXX3bY6A/C': '先回退到此处，再发送编辑后的消息', jlXY1qCwxf: '回退到此处',
+  'x+veFm1mg9': '发送时会回退到此处', xPrBeIYyem: '回退并发送',
+  EcywJAdvxf: '回退并发送编辑后的消息？', 'o48+uwPSEx': '仅回退对话，文件保持原样。',
+  D3idYvSLF9: '设置', dvr19kcO16: '配置第三方推理', lm0lb3nOJM: '我的 Claude',
+  'fJNj3+uHty': '新建分区', vS5md8GpLr: '新建分区', '5xkWpa1rVR': '新建环境',
+  YxxUA60sT0: '新建环境', bz16qO90l5: '新建环境', cLjxg1Jvsh: '新建环境',
+  HWE0OVebZ5: '文件夹', q1Cd7mwNKK: '分区', rOZptgrtp0: '工作区', K7kuIZkkhY: '环境',
+  'knT+SNLC/R': '移至文件夹', S6P7VPVyVT: '移至分区', mLyz7hxj2b: '将会话移至文件夹',
+  'FbbFN8iQ9+': '将会话移至分区', 'j5P4C7qmjr': '要新建环境吗？', LXwSCn3BGu: '创建环境',
+  'XAHe3+PZvG': '创建环境', 'CdNqolGBse': '新建文件夹', 'sMDUSpVWrd': '分组依据',
+  '64p+4x5FQf': '连接器', jFSXzjWZPj: '连接器', gbCKHa5HyY: '技能',
+  '/LaGrOfG+E': '筛选你的插件', a1uNOwOcPO: '暂无插件', Uti9bGkYCA: '由你创建',
+  'GYcpyyfcf+': '存储文件夹',
+  u2ts2oC47Y: '受信任的文件夹', pwA1vWyDel: '搜索会话', Vk8gzCWEU9: '已于 {time} 压缩',
+  'Fa9/R7HZD+': '简报', '3iyTdW9juF': '邮件分类', RdPldf0Fji: '系统健康检查',
+  GlMj2BEvru: '问题分类', g3kQxNOL13: 'PR 审查摘要', KVaaV6V6h1: '依赖更新检查',
+  neecnpXH1U: '起草发行说明', kLH2DJIS8k: '不稳定测试跟踪',
   DajEsL0bgK: '文件树位置', MmisWi8T3N: '在文件树中选择一个文件。', yKiRiVmLd5: '自动',
   DbN79DWvpd: '左侧', UfWUHzL0CF: '右侧', HIc5BpkJZP: '新建会话',
   IYqnbutkNe: '定时任务仅在电脑处于唤醒状态并联网时运行。',
@@ -59,6 +79,29 @@ const labels = {
   fz0z4cb6fQ: '套餐', 'P6EE/aQ7SS': 'Token 用量', ZON8uMn14w: '个 Token'
 };
 for (const [id, text] of Object.entries(labels)) assert.equal(zh[id], text, `Reported UI label ${id}`);
+assert.equal(zh['PSqc+fDHA7'], `${zh.ghioPlDq4x} · {reason}`);
+assert(zh.JTZVDHtXfD.includes(`“${zh.RHEKezBvK7}”`));
+assert(zh['7++lCFayNC'].includes(`“${zh.SglOFFr414}”`));
+assert(zh.puCVBxU7hn.includes(`“${zh.O3AYBjYC3g}”`));
+for (const [id, english] of Object.entries({
+  yg7hCzm7lg: 'Show in sidebar', ghioPlDq4x: 'Turned off automatically',
+  'vXX3bY6A/C': 'Rewinds to here, then sends your edit'
+})) {
+  const review = require('./fixtures/desktop-ui-19.9903.1.json');
+  assert.equal(review.messages[id].english, english);
+  assert(review.sourceFiles.some(file => file.ids?.includes(id)), `Missing source module for ${english}`);
+}
+assert.equal(require('../dict/zh-CN.json').jO7VoK4TtU, zh['42YfXqKAm8'], 'Native and renderer side chat actions');
+assert.equal(zh.dvr19kcO16, zh.on79ZcGd72, 'Setup opens the third-party inference configuration');
+assert.match(zh.EUNG8kCIO9, /<aupLink>Anthropic 使用规范<\/aupLink>/);
+assert.match(zh.gMyEweCG72, /<link>插件<\/link>/);
+assert.match(zh['0sOiYMHfZ/'], /不会自动添加到新会话/);
+assert.match(zh['sI8m4VnN/q'], /<b>[^<]+<\/b> <meta>\{group\}<\/meta> <b>[^<]+\{name\}<\/b>/);
+assert.match(zh['5I0K4hnYve'], /危险命令.*无需询问/);
+for (const id of ['c5iGGebNhg', 'jxo2Hzkmkc', 'nTUfXdTF9h', 'Rq5R0U6psI',
+  'L5fSntp2ig', 'gtm9a/tT6v', 'KvFk8QuGe7', 'uj+aroeUVk', '5JbTL6LpVU', 'Lnbw3pq+rU', 'gKO8vMZH0A', 'drxqOcB89Y']) {
+  assert.match(zh[id], /\p{Script=Han}/u, `Permission or template description ${id}`);
+}
 assert(zh.ZbjF00UhIF.includes(`「${zh['aj+qRIDVw2']}」`), 'The archive tooltip names the current keep-awake menu item');
 assert.equal(zh.qbSSn3IFFx, '已允许申请提高限额', 'Limit increase settings must not display a slash-command tooltip');
 assert.equal(zh['3/wF0Go5Hm'], '斜杠命令', 'The command menu translates its label');
@@ -112,6 +155,28 @@ for (const layer of ['shell', 'ion']) {
 assert(!Object.hasOwn(mergeTranslations({}, zh, matchedRetirement.ids), sampleRetiredId));
 assert.equal(mergeTranslations({ [sampleRetiredId]: 'Active message' }, zh, matchedRetirement.ids)[sampleRetiredId], zh[sampleRetiredId]);
 assert.equal(mergeTranslations({}, zh, retiredTranslations('ion', 'different-header').ids)[sampleRetiredId], zh[sampleRetiredId]);
+for (const [index, help] of v19Fixtures.entries()) {
+  const row = require('../dict/catalog-retirements.json').find(item => item.clientVersion === help.clientVersion);
+  const ion = retiredTranslations('ion', row.ion.headerSha256);
+  assert.equal(retiredTranslations('shell', row.shell.headerSha256).ids.length, 166);
+  assert.equal(ion.ids.length, index === 0 ? 2082 : 2081);
+  assert.equal(ion.ids.includes('qdwlAMIQoT'), index === 0, 'The hotfix reintroduced the session detail label');
+  assert(!ion.ids.includes('1CiyV+eCJe'), 'A restored ID must survive later deltas');
+  assert(!ion.ids.includes('OfqjM2Yfl0'));
+  assert.equal(ion.helpHashes.length, index === 0 ? 33 : 37);
+  assert(!ion.helpHashes.some(hash => help.documentHashes.includes(hash)));
+  assert.equal(help.helpReferences, 224);
+  assert.equal(resolveFixtureDocuments(help).length, 218);
+}
+const nativeStyles = JS_LITERAL_PATCHES.filter(patch => patch.intlMessages);
+assert.equal(nativeStyles.length, 3);
+const stylesSource = '{default:{defaultMessage:"Default",id:"7Aqe2/LqFL"},Concise:{defaultMessage:"Concise",id:"fP3lpE6jZm"},Explanatory:{defaultMessage:"Explanatory",id:"PU7g6ODOnN"},Learning:{defaultMessage:"Learning",id:"8oYUR2OjUo"},Proactive:{defaultMessage:"Proactive",id:"UVxHtW9jAk"}}';
+for (const rule of nativeStyles) {
+  const en = rule.intlMessages;
+  assert(hasNativeTranslation(rule, stylesSource, en, zh));
+  assert(!hasNativeTranslation(rule, stylesSource.replace('Concise:', 'Other:'), en, zh));
+  assert(!hasNativeTranslation(rule, stylesSource, en, { ...zh, fP3lpE6jZm: 'Concise' }));
+}
 
 const skillPatch = JS_LITERAL_PATCHES.find(rule => rule.id === 'builtin-api-skills-zh-description');
 for (const titleField of ['', '...e.display_name&&{title:e.display_name},']) {
@@ -156,7 +221,7 @@ try {
   assert.equal(zh['IxbsWX4wj4'], '添加标头');
   assert.equal(zh['79IWiafC91'], '标头');
   assert.equal(zh['vUjsX7qaCx'], '页眉');
-  for (const english of new Set([fixture, currentFixture, latestFixture, v5Fixture, v5LatestFixture, v6Fixture, v628899Fixture, v1857950Fixture].flatMap(resolveFixtureDocuments))) {
+  for (const english of new Set([fixture, currentFixture, latestFixture, v5Fixture, v5LatestFixture, v6Fixture, v628899Fixture, v1857950Fixture, ...v19Fixtures].flatMap(resolveFixtureDocuments))) {
     assert(Object.hasOwn(translatedDocs, english), `Missing complete help body: ${english.split('\n')[0]}`);
     const translated = translatedDocs[english];
     assert(/\p{Script=Han}/u.test(translated), 'Help prose must be translated');

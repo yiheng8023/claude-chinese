@@ -16,7 +16,7 @@
 </p>
 
 
-用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。Windows 适配版本为 **18.57950.2**。
+用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。Windows 适配版本为 **19.9903.1**。
 
 > **Windows 10 / 11（x64）** 请从 [Anthropic 下载 Claude Desktop Win32（Squirrel）版](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect)，然后按 [Windows 快速开始](#windows) 安装汉化。
 
@@ -40,7 +40,7 @@
 
 本项目专注客户端界面汉化。四层资源分别是 Shell 原生菜单、Ion/Web UI、动态模型说明与折叠长文档。第三方推理配置页面属于汉化范围；模型路由、凭据管理和账号功能继续由客户端及 CC Switch 等原有工具负责。
 
-本轮适配官网 Squirrel 版 Windows **18.57950.2**。Linux 支持官方 x64 `.deb` 的 ASAR 布局，macOS/Linux 继续支持既有散装资源布局。
+本轮适配官网 Squirrel 版 Windows **19.9903.1**。Linux 支持官方 x64 `.deb` 的 ASAR 布局，macOS/Linux 继续支持既有散装资源布局。
 
 ---
 
@@ -62,7 +62,7 @@
 
 补丁会修改 ASAR 及 Windows 主程序内的完整性记录，**原发布者数字签名会因此失效**，安全软件或设备策略可能拒绝此操作。本项目保留 Electron Fuse 4，不关闭系统防护；无法写入时不创建第二个客户端。已覆盖临时写入失败、替换被拒、回滚及单文件替换后的进程中止测试。多个文件并非原子提交；发现未完成事务时会停止后续修改并保留恢复记录。断电、替换系统调用中止或外部进程同时写入不属于已验证的自动回滚保证。请保留原版备份。
 
-安装汉化后，可在目标客户端的语言选择中选“中文（中国）”。
+如果安装后仍显示英文，打开左下角账户菜单，选择 **Language → 中文（中国）**。如果语言窗口停留在加载状态，保存工作后关闭该窗口，按 **F5** 重新加载。此方法已在 Windows 19.9903.1 的第三方推理模式下验证，退出客户端后通过原快捷方式重新启动仍显示中文。
 
 安装脚本会在缺少依赖时执行 `npm ci --ignore-scripts`。首次直接使用 CLI 前，请运行 `npm ci`，然后用 `node cli.js install` 或 `npm run patch` 安装汉化。
 
@@ -82,7 +82,11 @@
 
 18.57950.2 补齐原生菜单、自动压缩、浏览器预览与标注、自动模式引导和第三方推理配置，补译 26 篇新增或改写的折叠说明，并适配新版内置技能列表。该版随附 Claude Code 2.1.341。[桌面端更新日志](https://claude.com/docs/cowork/changelog#v18-57950-2) · [配置更新日志](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-57950-1)
 
-`npm run audit:ui` 核查 18.57950.2 的 94 个已审阅模块、4,332 条界面消息及原始源码指纹。匹配该版的 Win32 原始归档时，安装跳过 1,624 条已移除的词条和 13 篇已停用的说明旧稿。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
+19.9903.0 和 19.9903.1 共新增 146 条外壳文案、1,228 条界面文案、1 条动态文案和 34 篇第三方推理配置说明。19.9903.1 的本地中文界面会提前加载词库，首帧最多等待 2 秒。词库就绪后立即显示，加载失败或超时仍可回退到英文。
+
+账户菜单中的 **设置**（Settings）打开常规设置，**配置第三方推理**（Setup）打开独立的推理配置窗口。侧栏的“分区”用于手动整理会话，“文件夹”可作为自动分组依据。“工作区”和“环境”保留各自含义。应用名和快捷键标识（如 Windows Terminal、Backspace）保留原文。
+
+`npm run audit:ui` 核查 19.9903.1 的 126 个已审阅模块、6,142 条界面消息及原始源码指纹。匹配该版的 Win32 原始归档时，安装跳过 2,247 条已移除的词条和 37 篇已停用的说明旧稿。账号、模型与服务端下发文案取决于运行环境。`Unified Claude` 和 `Ultracode` 等官方功能名保留英文。
 
 上游更新时同时对照英文词库和界面模块的原始源码。补译按界面入口核对弹窗、子菜单和异常状态，第三方推理的折叠正文另用 `tools/audit-inference-help.js` 验证。
 
@@ -94,7 +98,7 @@ Code 的 `Routines` 是 `Scheduled tasks` 的旧名，同一功能的标题、�
 
 #### Windows
 
-1. 下载并安装上方链接中的官方 Win32 版。启动 Claude 后，从“关于”确认本轮适配的版本 **18.57950.2**。
+1. 下载并安装上方链接中的官方 Win32 版。启动 Claude 后，从“关于”确认本轮适配的版本 **19.9903.1**。
 2. 保存工作并完全退出 Claude，再运行本项目的 `install.bat`。如果还装着 MSIX，可用 `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"` 显式选择 Win32。恢复英文时运行 `uninstall.bat`，如使用了 `--path`，请传入相同路径。
 3. 平时通过开始菜单或快捷方式启动。可选命令 `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` 会创建一个指向 Squirrel 官方启动入口的快捷方式。Claude 更新后，重新运行汉化安装脚本即可。
 
