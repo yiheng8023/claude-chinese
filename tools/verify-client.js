@@ -5,7 +5,7 @@ const path = require('node:path');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { artifactPaths, hashFile, readMeta, verifyIntegrity } = require('../core/asar-transaction');
-const { bootstrapFile, patchFirstPaint } = require('../core/first-paint');
+const { bootstrapFiles, patchFirstPaint } = require('../core/first-paint');
 
 function verifyClient(customPath) {
   const info = getClaudeInstallation(customPath);
@@ -35,7 +35,8 @@ function verifyClient(customPath) {
   }
   assert.equal(registered, 1, '主进程中文语言注册');
   const startupChecks = [];
-  if (info.version === '19.9903.1') {
+  const bootstrapFile = bootstrapFiles.get(info.version);
+  if (bootstrapFile) {
     const ion = path.join(res, 'ion-dist.asar');
     const entry = path.join('assets', 'v1', bootstrapFile);
     const original = asar.extractFile(ion + '.orig.bak', entry).toString('utf8');

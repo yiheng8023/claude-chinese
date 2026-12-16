@@ -3,6 +3,17 @@ const path = require('node:path');
 const asar = require('@electron/asar');
 const { readMeta, baselineArtifacts, integrityRecords } = require('./asar-transaction');
 const retirements = require('../dict/catalog-retirements.json');
+const variants = require('../dict/ion-source-variants.json');
+
+// The same ID can describe different products across desktop versions.
+// Only use a revised translation for the exact English text we reviewed.
+function matchIonTranslations(english, translations) {
+  const result = { ...translations };
+  for (const [id, variant] of Object.entries(variants)) {
+    if (english[id] === variant.english) result[id] = variant.translation;
+  }
+  return result;
+}
 
 // New snapshots store only ID changes relative to an earlier reviewed build.
 // Help hashes are complete per build. Never inherit a header or its aliases.
@@ -70,4 +81,4 @@ function readOfficialCatalog(info, layer = 'ion') {
   return fs.existsSync(file) ? { dictionary: JSON.parse(fs.readFileSync(file, 'utf8')), source: file, scope: 'installed-client' } : null;
 }
 
-module.exports = { readOfficialCatalog, retiredTranslations, mergeTranslations };
+module.exports = { readOfficialCatalog, retiredTranslations, mergeTranslations, matchIonTranslations };

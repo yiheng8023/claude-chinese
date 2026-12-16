@@ -15,7 +15,7 @@ const { patchShellDeveloperUi } = require('./shell-developer-ui');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
-const { retiredTranslations, mergeTranslations } = require('./catalogs');
+const { retiredTranslations, mergeTranslations, matchIonTranslations } = require('./catalogs');
 const { validatePair, validateSyntax } = require('../tools/icu-validator');
 const { scopedUiPatches, matchesFile } = require('./scoped-ui');
 
@@ -546,10 +546,10 @@ const JS_LITERAL_PATCHES = [
     description: '模型推理强度滑块刻度 Recommended 徽标汉化 (Recommended ➔ 推荐)',
     enGuard: 'badge?.message',
     zhGuard: 'm==="Recommended"?"推荐"',
-    enPattern: /([\w$]+)=([\w$]+)\[([\w$]+)\]\?\.badge\?\.message(?=,[\w$]+=(?:J4\(|[\w$]+\([^;]{0,150}?"effortLevelBadged"))/g,
+    enPattern: /([\w$]+)=([\w$]+)\[([\w$]+)\]\?\.badge\?\.message(?=,[\w$]+=(?:J4\(|[\w$]+\([^;]{0,150}?"effortLevelBadged")|\?\?"",\w+=\2\[\3\]\?\.name\?\?""[^;]{0,120}?"effortLevelBadged")/g,
     zhSnippet: '$1=(function(m){return m==="Recommended"?"推荐":m})($2[$3]?.badge?.message)',
     zhPattern: /\(function\(m\)\{return m==="Recommended"\?"推荐":m\}\)\(([a-zA-Z0-9_$]+)\[([a-zA-Z0-9_$]+)\]\?\.badge\?\.message\)/g,
-    restoreEn: '$1=$2[$3]?.badge?.message',
+    restoreEn: '$1[$2]?.badge?.message',
     intlKey: null
   },
   {
@@ -559,8 +559,8 @@ const JS_LITERAL_PATCHES = [
     zhGuard: 'message==="Recommended"?"推荐"',
     enPattern: /(?:([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\.badge\?\.message\?\2\.badge:void 0)(?=,([a-zA-Z0-9_$]+)=(?:[a-zA-Z0-9_$]+\([^)]+\)|[a-zA-Z0-9_$]+\(\2\)))/g,
     zhSnippet: '$1=$2.badge?.message?{...$2.badge,message:$2.badge.message==="Recommended"?"推荐":$2.badge.message}:void 0',
-    zhPattern: /\{(?:\.\.\.[a-zA-Z0-9_$]+\.badge,)?message:[a-zA-Z0-9_$]+\.badge\.message==="Recommended"\?"推荐":[a-zA-Z0-9_$]+\.badge\.message\}/g,
-    restoreEn: '$1=$2.badge?.message?$2.badge:void 0',
+    zhPattern: /\{(?:\.\.\.[a-zA-Z0-9_$]+\.badge,)?message:([\w$]+)\.badge\.message==="Recommended"\?"推荐":\1\.badge\.message\}/g,
+    restoreEn: '$1.badge',
     intlKey: 'XPiJIxyAVt',
     intlLayer: 'dynamic'
   }
@@ -876,8 +876,9 @@ function applyPatchDirect(options, stagedAsar = false) {
         } catch (e) {}
       }
 
-      verifyPairs(baseEn, zhDict);
-      const merged = Object.assign({}, baseEn, zhDict);
+      const matched = zhDict === ionZh ? matchIonTranslations(baseEn, zhDict) : zhDict;
+      verifyPairs(baseEn, matched);
+      const merged = Object.assign({}, baseEn, matched);
       fs.writeFileSync(path.join(targetDir, 'zh-CN.json'), JSON.stringify(merged), 'utf8');
       return merged;
     };
@@ -916,8 +917,9 @@ function applyPatchDirect(options, stagedAsar = false) {
               if (isEnUsClean(c)) baseIonEn = JSON.parse(c);
             } catch (e) {}
           }
-          verifyPairs(baseIonEn, ionZh);
-          const mergedIon = mergeTranslations(baseIonEn, ionZh, retiredIon.ids);
+          const matched = matchIonTranslations(baseIonEn, ionZh);
+          verifyPairs(baseIonEn, matched);
+          const mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids);
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.json'), JSON.stringify(mergedIon), 'utf8');
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.overrides.json'), '{}\n', 'utf8');
           // Keep the official English catalog available as a real fallback.

@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
 const { patchJsFiles, packAsarSync, JS_LITERAL_PATCHES } = require('../core/patcher');
-const { retiredTranslations, mergeTranslations } = require('../core/catalogs');
+const { retiredTranslations, mergeTranslations, matchIonTranslations } = require('../core/catalogs');
 const { hasNativeTranslation } = require('../tools/native-translation');
 const { auditInferenceHelp, resolveFixtureDocuments } = require('../tools/audit-inference-help');
 const zh = require('../dict/ion-zh-CN.json');
@@ -169,11 +169,57 @@ for (const [index, help] of v19Fixtures.entries()) {
   assert.equal(resolveFixtureDocuments(help).length, 218);
 }
 const nativeStyles = JS_LITERAL_PATCHES.filter(patch => patch.intlMessages);
+{
+  const current = require('./fixtures/desktop-ui-19.28495.1.json');
+  const help = require('./fixtures/inference-help-19.28495.1.json');
+  assert.equal(resolveFixtureDocuments(help).length, 225);
+  const variants = require('../dict/ion-source-variants.json');
+  const { validatePair } = require('../tools/icu-validator');
+  for (const [id, { english, translation }] of Object.entries(variants)) {
+    assert(Object.hasOwn(zh, id));
+    assert(validatePair(id, english, translation).valid, id);
+  }
+  const key = '+MH0VdRCHz';
+  assert.equal(matchIonTranslations({ [key]: 'Claude' }, zh)[key], 'Claude');
+  assert.equal(matchIonTranslations({ [key]: 'Cowork' }, zh)[key], 'Cowork');
+  assert.equal(matchIonTranslations({}, zh)[key], 'Cowork');
+  assert.equal(zh[key], 'Cowork');
+  assert.equal(zh.FLQIBvtPPO, '权限模式 · 本次会话');
+  assert.equal(zh.xkFqt8HCCM, '调整顺序');
+  assert.equal(zh.QN9AL2Nzpe, zh.fGhwMpK3XG, 'Both new-session entry points should agree');
+  for (const [id, label] of Object.entries({
+    QN9AL2Nzpe: '从头开始', '6f7CnsPPHQ': '个性化问候',
+    SGBkQO2soY: '在此浏览器或应用中，用您的名字向您问好。',
+    '0yN2BZJNeh': '调整顺序', Q4wxIPw3sG: '左移', wM9fkQZrGd: '右移',
+    '2ybHqnnB4O': '左移', 'rZ1B/OLmT7': '右移',
+    gXFSFZlGVY: '在侧边栏显示', gtnMnydDY8: '先回退到此处，再发送编辑后的消息',
+    ghioPlDq4x: '已自动关闭', 'aj+qRIDVw2': '在此会话中防止电脑休眠', I4eqdupW3I: '隐藏分区'
+  })) {
+    assert.equal(zh[id], label);
+    assert(current.sourceFiles.some(file => file.ids?.includes(id) || file.idsFrom &&
+      require('./fixtures/desktop-ui-19.9903.1.json').sourceFiles.some(old => old.file === file.idsFrom && old.ids?.includes(id))), id);
+  }
+  const slider = JS_LITERAL_PATCHES.find(patch => patch.id === 'effort-slider-recommended-badge');
+  const badge = 'j=i[A]?.badge?.message??"",M=i[A]?.name??"",N=N2($,5,j,M,0)||($[7]={name:M,badge:j}),P=cV("effortLevelBadged",N)';
+  const patched = badge.replace(slider.enPattern, slider.zhSnippet);
+  assert(patched.includes('推荐'));
+  assert.equal(patched.replace(slider.zhPattern, slider.restoreEn), badge);
+  const unrelated = badge.replace('effortLevelBadged', 'other');
+  assert.equal(unrelated.replace(slider.enPattern, slider.zhSnippet), unrelated);
+  const menu = JS_LITERAL_PATCHES.find(patch => patch.id === 'effort-menu-recommended-badge');
+  const option = 'a=b.badge?.message?b.badge:void 0,c=d(b)';
+  const localized = option.replace(menu.enPattern, menu.zhSnippet);
+  assert(localized.includes('推荐'));
+  assert.equal(localized.replace(menu.zhPattern, menu.restoreEn), option);
+}
 assert.equal(nativeStyles.length, 3);
 const stylesSource = '{default:{defaultMessage:"Default",id:"7Aqe2/LqFL"},Concise:{defaultMessage:"Concise",id:"fP3lpE6jZm"},Explanatory:{defaultMessage:"Explanatory",id:"PU7g6ODOnN"},Learning:{defaultMessage:"Learning",id:"8oYUR2OjUo"},Proactive:{defaultMessage:"Proactive",id:"UVxHtW9jAk"}}';
 for (const rule of nativeStyles) {
   const en = rule.intlMessages;
   assert(hasNativeTranslation(rule, stylesSource, en, zh));
+  const compiled = 'M7(cy("default","Default","7Aqe2/LqFL","Concise","Concise","fP3lpE6jZm","Explanatory","Explanatory","PU7g6ODOnN","Learning","Learning","8oYUR2OjUo","Proactive","Proactive","UVxHtW9jAk"))';
+  assert(hasNativeTranslation(rule, compiled, en, zh));
+  assert(!hasNativeTranslation(rule, compiled.replace('fP3lpE6jZm', 'unknown'), en, zh));
   assert(!hasNativeTranslation(rule, stylesSource.replace('Concise:', 'Other:'), en, zh));
   assert(!hasNativeTranslation(rule, stylesSource, en, { ...zh, fP3lpE6jZm: 'Concise' }));
 }

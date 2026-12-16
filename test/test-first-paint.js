@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { patchFirstPaint, bootstrapFile } = require('../core/first-paint');
+const { patchFirstPaint, bootstrapFile, bootstrapFiles } = require('../core/first-paint');
 
 // Desktop skips the HTML preloader. Exercise the two points where the renderer
 // used to return before fetching the catalog or waiting for its result.
@@ -9,6 +9,8 @@ var zf=!1,hl,fg;
 function DH(e){if(zf)return;zf=!0;let t=window.__I18N_CATALOG_PRELOAD__;if(!t?.responses||t.locale!==e)return;let n=D9(e);for(let e of[n.base,n.dynamic])if(!t.responses[e])return;hl=e;let r=[n.base,n.dynamic].map(e=>t.responses[e]),i=to(e),a={locale:e,promise:i,expected:r.length};fg=a;i.then(data=>a.data=data,()=>{})}
 function VX(e){let t=fg;if(!t)return Promise.resolve();let n=performance.now();if(e!=="armed")return aQ(e,n,0),Promise.resolve();if(t.settled)return aQ("settled",n,0),Promise.resolve();if(document.prerendering===!0||document.visibilityState==="hidden")return aQ("hidden",n,0),Promise.resolve();let r=n+500;return performance.now()>=r?Promise.resolve():t.promise.catch(()=>{})}
 `;
+const firstTrySource = "var zf=!1,tM,fg;function DH(e){if(zf)return;zf=!0;let t=window.__I18N_CATALOG_PRELOAD__;if(!t?.responses||t.locale!==e)return;let n=D9(e),r=t.responses[n.base],i=t.responses[n.dynamic];if(!r||!i)return;tM=e;let a=oC(e),o={locale:e,promise:a,firstTry:Promise.all([r,i,a.then(e=>{o.data=e})]).then(()=>\"seeded\",()=>\"failed\")};fg=o}async function VX(e){if(!fg)return;let t=performance.now(),n=e,r=(e===\"armed\"?500:0)+(window.__I18N_CATALOG_PRELOAD__?.heldMs??0);r&&(n=fg.data?\"settled\":document.visibilityState===\"hidden\"?\"hidden\":await wP(fg.firstTry,r,\"cap\")),performance.measure?.(\"i18n:catalog_gate\",{start:t,detail:{outcome:n}})}";
+
 async function render(code, locale, gate, { desktop = true, preload, fail, url, hidden, prerendering, elapsed = 0 } = {}) {
   const window = { claudeAppBindings: desktop ? {} : undefined, __I18N_CATALOG_PRELOAD__: preload,
     location: url && new URL(url) };
@@ -23,6 +25,8 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
       return language === 'zh-CN' ? '新建会话' : language;
     }
   });
+  context.oC = context.to;
+  context.wP = (promise, limit, fallback) => elapsed >= limit ? fallback : promise;
   vm.runInContext(code, context);
   context.DH(locale);
   context.DH(locale);
@@ -31,6 +35,21 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
 }
 
 (async () => {
+  const currentFile = bootstrapFiles.get('19.28495.1');
+  const current = patchFirstPaint(currentFile, firstTrySource);
+  const local = { url: 'app://localhost/epitaxy', hidden: true, desktop: false, elapsed: 650 };
+  assert.deepEqual(await render(firstTrySource, 'zh-CN', 'armed', local), ['New session', 0]);
+  for (const gate of ['armed', 'signed_out', 'off_route']) {
+    assert.deepEqual(await render(current, 'zh-CN', gate, local), ['新建会话', 1]);
+  }
+  assert.deepEqual(await render(current, 'zh-CN', 'armed', { ...local, fail: true }), ['New session', 1]);
+  assert.deepEqual(await render(current, 'zh-CN', 'armed', { ...local, elapsed: 2000 }), ['New session', 1]);
+  assert.deepEqual(await render(current, 'zh-CN', 'armed', { url: 'https://localhost/' }), ['New session', 0]);
+  assert.deepEqual(await render(current, 'en-US', 'armed', local), ['New session', 0]);
+  const web = { preload: { locale: 'fr-FR', responses: { base: {}, dynamic: {} }, heldMs: 100 }, elapsed: 550 };
+  assert.deepEqual(await render(current, 'fr-FR', 'armed', web), ['fr-FR', 1]);
+  assert.equal(patchFirstPaint(currentFile, current), current);
+  assert.throws(() => patchFirstPaint(currentFile, firstTrySource.replace('firstTry,r', 'other,r')), /首帧/);
   const patched = patchFirstPaint(bootstrapFile, source);
   assert.deepEqual(await render(source, 'zh-CN', 'armed'), ['New session', 0]);
   for (const gate of ['armed', 'signed_out', 'off_route']) {

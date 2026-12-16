@@ -2,6 +2,10 @@
 // Prime the existing catalog loader and let the bounded render gate
 // observe its promise even on routes without a signed-in web account.
 const bootstrapFile = 'shared-50-BKK4XyBa.js';
+const bootstrapFiles = new Map([
+  ['19.9903.1', bootstrapFile],
+  ['19.28495.1', 'shared-32-CLCvoFlx.js']
+]);
 const preload = 'let t=window.__I18N_CATALOG_PRELOAD__;' +
   'if(!t?.responses||t.locale!==e)return;let n=D9(e);for(let e of[n.base,n.dynamic])if(!t.responses[e])return;' +
   'hl=e;let r=[n.base,n.dynamic].map(e=>t.responses[e]),i=to(e),a={locale:e,promise:i,';
@@ -24,8 +28,27 @@ const wait = `let zhLocal=t.locale==="zh-CN"&&${localApp};` +
   'if(document.prerendering===!0||(!zhLocal&&document.visibilityState==="hidden"))' +
   'return aQ("hidden",n,0),Promise.resolve();let r=n+(zhLocal?2000:500);';
 
+// 19.28495 waits on firstTry, which includes the two HTML preload promises.
+// When the local desktop skips preload, let the native loader fetch both.
+const currentPreload = 'let t=window.__I18N_CATALOG_PRELOAD__;if(!t?.responses||t.locale!==e)return;' +
+  'let n=D9(e),r=t.responses[n.base],i=t.responses[n.dynamic];if(!r||!i)return;tM=e;let a=oC(e),o={locale:e,promise:a,';
+const currentPrime = 'let t=window.__I18N_CATALOG_PRELOAD__;' +
+  `let zhLocal=e==="zh-CN"&&${localApp};if(!zhLocal&&(!t?.responses||t.locale!==e))return;` +
+  'let n=D9(e),responses=t?.locale===e?t.responses:void 0,r=responses?.[n.base],i=responses?.[n.dynamic];' +
+  'if(!zhLocal&&(!r||!i))return;tM=e;let a=oC(e),o={locale:e,promise:a,';
+const currentGate = 'r=(e==="armed"?500:0)+(window.__I18N_CATALOG_PRELOAD__?.heldMs??0);' +
+  'r&&(n=fg.data?"settled":document.visibilityState==="hidden"?"hidden":await wP(fg.firstTry,r,"cap"))';
+const currentWait = `zhLocal=fg.locale==="zh-CN"&&${localApp}&&document.prerendering!==!0,` +
+  'r=zhLocal?2000:(e==="armed"?500:0)+(window.__I18N_CATALOG_PRELOAD__?.heldMs??0);' +
+  'r&&(n=fg.data?"settled":!zhLocal&&document.visibilityState==="hidden"?"hidden":await wP(fg.firstTry,r,"cap"))';
+
 function patchFirstPaint(file, source) {
-  if (file !== bootstrapFile) return source;
+  if (file === bootstrapFile) return replacePair(source, preload, prime, gate, wait);
+  if (file === bootstrapFiles.get('19.28495.1')) return replacePair(source, currentPreload, currentPrime, currentGate, currentWait);
+  return source;
+}
+
+function replacePair(source, preload, prime, gate, wait) {
   const once = text => source.includes(text) && source.indexOf(text) === source.lastIndexOf(text);
   if (once(prime) && once(wait) && !source.includes(preload) && !source.includes(gate)) return source;
   if (!once(preload) || !once(gate) || source.includes(prime) || source.includes(wait)) {
@@ -34,4 +57,4 @@ function patchFirstPaint(file, source) {
   return source.replace(preload, prime).replace(gate, wait);
 }
 
-module.exports = { patchFirstPaint, bootstrapFile };
+module.exports = { patchFirstPaint, bootstrapFile, bootstrapFiles };

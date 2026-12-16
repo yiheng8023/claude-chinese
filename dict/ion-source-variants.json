@@ -1,0 +1,522 @@
+{
+  "+9vYUSkAfk": {
+    "english": "{taskCount, plural, one {# session has a task} other {# sessions have tasks}} that may also be deleted.",
+    "translation": "{taskCount, plural, one {# 个会话包含 任务} other {# 个会话包含 任务}}，这些任务也可能被删除。"
+  },
+  "+MH0VdRCHz": {
+    "english": "Claude",
+    "translation": "Claude"
+  },
+  "+PMqUNutxd": {
+    "english": "Change location for Claude files?",
+    "translation": "更改Claude文件的位置？"
+  },
+  "+bt9+eulkK": {
+    "english": "The VM isn’t connected. It may still be starting up.",
+    "translation": "任务 虚拟机未连接，可能仍在启动中。"
+  },
+  "+d/ZHiTBCA": {
+    "english": "Couldn’t load Claude. Check your connection and try again.",
+    "translation": "无法加载 Claude。请检查你的网络连接后重试。"
+  },
+  "/Lv5usi1o2": {
+    "english": "Enter the base URL. Claude appends /v1/logs and /v1/metrics automatically — if you include one of those suffixes, it will be removed on save.",
+    "translation": "输入基础 URL。Claude 会自动追加 /v1/logs 和 /v1/metrics——如果您包含其中某个后缀，保存时会被移除。"
+  },
+  "/vyAevbknR": {
+    "english": "Start a task once to set it up, then open this file again.",
+    "translation": "启动一次 任务以完成设置，然后重新打开此文件。"
+  },
+  "/xtcJzrGDc": {
+    "english": "Claude in the cloud is turned off for your role. Ask your admin if you need it back.",
+    "translation": "您当前的角色已关闭云端 Claude。如果需要恢复，请咨询您的管理员。"
+  },
+  "0+Aj0ugFBR": {
+    "english": "Token usage on this device across Claude and Code.",
+    "translation": "此设备上 Claude 和 Code 的 Token 用量。"
+  },
+  "0VJ03441aq": {
+    "english": "The VM didn’t respond.",
+    "translation": "任务 虚拟机没有响应。"
+  },
+  "0kNsW2IlRC": {
+    "english": "Terminals in your {orgName} sessions will close, and running Claude Code sessions and tasks may stop. Unsent chat, Code, and Claude drafts will be deleted.",
+    "translation": "{orgName} 会话中的终端会关闭，运行中的 Claude Code 会话和任务可能停止。未发送的聊天、Code 和 Claude 草稿将被删除。"
+  },
+  "0mSl6T8WRH": {
+    "english": "<b>0</b> Claude & Code sessions in this range",
+    "translation": "此范围内有 <b>0</b> 个 Claude & Code 会话"
+  },
+  "0t5elTQonP": {
+    "english": "Zero Data Retention (ZDR) does not cover artifacts. Artifacts are available in chat and Claude, but not in Claude Code with ZDR.",
+    "translation": "零数据保留（ZDR）不涵盖产物。产物可用于聊天和 Claude，但无法用于启用 ZDR 的 Claude Code。"
+  },
+  "1ATgHQhgyL": {
+    "english": "Includes Claude Code and Claude",
+    "translation": "包含 Claude Code 和 Claude"
+  },
+  "1gedvXbdcu": {
+    "english": "Claude is generally available. Your network egress settings apply to all sessions.",
+    "translation": "Claude 已普遍可用。你的网络出口设置适用于所有会话。"
+  },
+  "1m8v9zsHNC": {
+    "english": "Claude uses connectors to browse websites, manage tasks, and more.",
+    "translation": "Claude 使用连接器浏览网站、管理任务等。"
+  },
+  "1qJaMHXS+B": {
+    "english": "Claude’s browser always keeps you signed in",
+    "translation": "Claude 模式的浏览器始终保持登录状态"
+  },
+  "2PX0a5yxRY": {
+    "english": "Claude settings updated.",
+    "translation": "Claude 设置已更新。"
+  },
+  "2QF7xrKrSb": {
+    "english": "Claude’s workspace requires Claude Desktop to be installed via a modern installer",
+    "translation": "Claude 工作区 要求通过现代安装程序安装 Claude Desktop"
+  },
+  "2kJKZjvNz4": {
+    "english": "Looking for Claude Desktop or Claude usage?",
+    "translation": "正在查找Claude Desktop或Claude的使用情况？"
+  },
+  "2pI1qXmklN": {
+    "english": "This task is from Claude.",
+    "translation": "此任务来自 Claude。"
+  },
+  "3zoYYPGhRW": {
+    "english": "Claude saved these instructions in a file on this computer and may have edited them during sessions. Read them before adding: once added they apply to all your chats, and you can edit them under Instructions for Claude. If you add these, instructions that were saved only on another computer, or under another organization on this one, are cleared the next time Claude starts a session there.",
+    "translation": "Claude 已将这些指令保存在此计算机的文件中，并可能在会话期间对其进行了编辑。添加前请阅读：一旦添加，它们将适用于您的所有对话，您可以在“给 Claude 的指令”下对其进行编辑。如果您添加这些指令，仅保存在另一台计算机上或此计算机上另一组织下的指令将在 Claude 下次在那里启动会话时被清除。"
+  },
+  "4JFJ+9M97K": {
+    "english": "Claude reuses <docsLink>Claude Code’s OTel events schema</docsLink> via the Claude Agent SDK. <learnMoreLink>Learn more</learnMoreLink>",
+    "translation": "Claude 通过 Claude Agent SDK 复用<docsLink>Claude Code 的 OTel 事件架构</docsLink>。<learnMoreLink>了解更多</learnMoreLink>"
+  },
+  "51DhvTY0YH": {
+    "english": "Token usage on this device across Claude and Code. Costs aren’t shown — your organization is billed at its own provider rates.",
+    "translation": "此设备上 Claude 和 Code 的 Token 用量。费用按组织的服务商费率结算，此处不显示。"
+  },
+  "5LSHpITkck": {
+    "english": "Try Claude, and access the best models, unlimited projects, connectors, and more.",
+    "translation": "试用 Claude，访问最佳模型、无限项目、连接器等更多功能。"
+  },
+  "5UZ7woP+0X": {
+    "english": "Trusted folders",
+    "translation": "受信任的文件夹"
+  },
+  "6vxCyHtxqT": {
+    "english": "Customize Claude for me",
+    "translation": "为我自定义 Claude"
+  },
+  "7BkU20KRFT": {
+    "english": "Claude’s workspace requires Windows 10 build 2004 or later. Update your operating system to use this feature.",
+    "translation": "Claude 工作区 需要 Windows 10 版本 2004 或更高版本。请更新操作系统以使用此功能。"
+  },
+  "8atvXi6YHL": {
+    "english": "Bring a project you made in Chat over to Claude.",
+    "translation": "将在 Chat 中创建的项目导入 Claude。"
+  },
+  "8zM7Nid3ps": {
+    "english": "Plugins are only available in tasks and Code",
+    "translation": "插件仅适用于任务和 Code"
+  },
+  "9+0Y1CW4+p": {
+    "english": "Failed to update Claude settings.",
+    "translation": "更新 Claude 设置失败。"
+  },
+  "9QCgKpKXtL": {
+    "english": "Goes to the task that published this artifact",
+    "translation": "前往发布此产物的任务"
+  },
+  "9QOsx1rUjR": {
+    "english": "We brought your global instructions over from Claude.",
+    "translation": "我们已将您的全局指令从 Claude 迁移过来。"
+  },
+  "9gb9zJxWZY": {
+    "english": "Claude and Claude in the cloud",
+    "translation": "Claude 与云端 Claude"
+  },
+  "Ab1WEkfTH1": {
+    "english": "Instructions here apply to all sessions. Use this for preferences, conventions, or context that Claude should always know.",
+    "translation": "此处的指令适用于所有会话。可用于设置 Claude 应始终了解的偏好、惯例或上下文。"
+  },
+  "AkXGCFumOh": {
+    "english": "Claude",
+    "translation": "Claude"
+  },
+  "BONVRN/bh5": {
+    "english": "Still checking Claude availability. Try again in a moment.",
+    "translation": "仍在检查 Claude 的可用性。请稍后重试。"
+  },
+  "Bnp4Gkzu5a": {
+    "english": "With Shared, every session and the Claude tab use the same logins.",
+    "translation": "采用“共享”模式时，所有会话和 Claude 标签页共用登录状态。"
+  },
+  "BwZDjUXe82": {
+    "english": "What would you like Claude to do?",
+    "translation": "您希望 Claude 做什么？"
+  },
+  "DD4hxrkFe6": {
+    "english": "Plugins run locally and aren’t available in Chat. Switch to Claude or Code to use plugins.",
+    "translation": "插件在本地运行，无法在聊天中使用。请切换到 Claude 或 Code 以使用插件。"
+  },
+  "DR0E/lpZzL": {
+    "english": "Token usage and estimated cost on this device across Claude and Code.",
+    "translation": "此设备上 Claude 和 Code 的 Token 用量和预估费用。"
+  },
+  "DjvrGlkTYr": {
+    "english": "Includes Claude, plus:",
+    "translation": "包含 Claude，外加："
+  },
+  "DmFaTeeY4N": {
+    "english": "Friends can try both Claude and Claude Code.",
+    "translation": "朋友可以试用 Claude 和 Claude Code。"
+  },
+  "DuKKwQJrUn": {
+    "english": "I want to make a live artifact. Explain what live artifacts are in Claude, then look at my connectors (MCP servers), and ask me a few questions to figure out what kind of live artifact would be most useful for me.",
+    "translation": "我想创建一个实时产物。先解释 Claude 中的实时产物是什么，然后查看我的连接器(MCP 服务器)，再问我几个问题，以确定哪种实时产物对我最有用。"
+  },
+  "EG8vVCL0zO": {
+    "english": "Try Claude with a free week of Pro",
+    "translation": "免费试用一周 Pro 体验 Claude"
+  },
+  "ElnDv39eAw": {
+    "english": "Claude memory",
+    "translation": "Claude 记忆"
+  },
+  "FUSut23kcP": {
+    "english": "Claude’s workspace requires a newer Linux distribution. Update your operating system to use this feature.",
+    "translation": "Claude 工作区 需要更新的 Linux 发行版。请更新你的操作系统以使用此功能。"
+  },
+  "GJElfXQeyr": {
+    "english": "Access to Claude, the desktop tool for anyone to automate knowledge work.",
+    "translation": "访问 Claude，这是一款让任何人都能自动化知识工作的桌面工具。"
+  },
+  "GgkQ9tQZNo": {
+    "english": "Import cookies from your browser so your sites open signed in, here and across Claude and Code.",
+    "translation": "从您的浏览器导入 Cookie，以便您在此处以及 Claude 和 Code 中打开网站时保持登录状态。"
+  },
+  "H2gd/n5tZS": {
+    "english": "Couldn’t copy your Claude data to the new location. See logs for details.",
+    "translation": "无法将您的 Claude 数据复制到新位置。详情请查看日志。"
+  },
+  "HS5y16IC13": {
+    "english": "Claude",
+    "translation": "Claude"
+  },
+  "HSAWjiux3h": {
+    "english": "If safeguards flag a message, Claude switches to another model so you can keep going. When off, the chat or session pauses. Covers chats, Claude and Claude Code cloud sessions.",
+    "translation": "消息被安全机制标记时，Claude 会切换模型以便继续。关闭后，聊天或会话会暂停。适用于聊天、Claude 和 Claude Code 云端会话。"
+  },
+  "I/A0hIpbXd": {
+    "english": "Send a friend a free week of Claude. If they love it and subscribe, you’ll get {rewardAmount} in usage credits to keep building. <termsLink>Terms apply</termsLink>",
+    "translation": "赠送朋友一周免费 Claude。如果他们喜欢并订阅，你将获得 {rewardAmount} 用量额度继续创作。<termsLink>条款适用</termsLink>"
+  },
+  "I0HTnhb+h8": {
+    "english": "Copy settings from Claude",
+    "translation": "从 Claude 复制设置"
+  },
+  "IS8GSgN4wj": {
+    "english": "This lets Code and Claude run in the desktop app, and Code on any SSH hosts you use.",
+    "translation": "这将允许 Code 和 Claude 在桌面应用中运行，也允许 Code 在你使用的 SSH 主机上运行。"
+  },
+  "IoQ1RE7jPR": {
+    "english": "Network folders (UNC paths) can’t be used for your Claude data. Choose a folder on this device.",
+    "translation": "网络文件夹（UNC 路径）不能用于您的 Claude 数据。请在此设备上选择一个文件夹。"
+  },
+  "K7PVS6gBvo": {
+    "english": "This deletes the memories Claude uses in tasks and projects on this device. Sessions you started earlier keep what they’ve read and may save new memories.",
+    "translation": "这将删除 Claude 在此设备的任务和项目中使用的记忆。此前启动的会话会保留已读取的记忆，也可能保存新记忆。"
+  },
+  "KHcVkM5L7W": {
+    "english": "A one-time credit for Claude Code and Claude, applied before your usage limits. After it’s used up, both features draw from your normal usage.",
+    "translation": "Claude Code 和 Claude 的一次性额度，优先于常规用量消耗。用完后，这两项功能将使用常规用量。"
+  },
+  "KHqk5HJthy": {
+    "english": "This folder contains Claude’s app data and can’t be shared with this session. Try a specific folder inside Documents instead, or change where Claude files are stored in Settings.",
+    "translation": "此文件夹包含 Claude 的应用数据，无法与此会话共享。请改用“文档”下的具体文件夹，或在“设置”中更改 Claude 文件的存储位置。"
+  },
+  "KnFs8T1kDz": {
+    "english": "Claude navigates, clicks buttons, and fills forms in your browser. Works in Claude.",
+    "translation": "Claude 在你的浏览器中导航、点击按钮和填写表单。适用于 Claude。"
+  },
+  "KodPa0kb+n": {
+    "english": "Update the desktop app to access Claude and start handing off longer tasks.",
+    "translation": "更新桌面应用以访问 Claude 并开始交接更长期的任务。"
+  },
+  "KuN3CT5EtL": {
+    "english": "For security, Code and Claude need a newer version of Claude. Download it from claude.com/download.",
+    "translation": "出于安全考虑，Code 和 Claude 需要更新版本的 Claude。请前往 claude.com/download 下载。"
+  },
+  "L/5BVdXEId": {
+    "english": "Claude and all Code sessions share cookies",
+    "translation": "Claude 与所有 Code 会话共享 Cookie"
+  },
+  "LGqEPh4QGA": {
+    "english": "Let Claude use a built-in browser to open websites, read pages, and fill in forms in Claude and Claude Code. When off, the built-in browser and its tools are removed from Claude, and the browser in Claude Code on the latest desktop app opens only local development servers. Claude in Chrome is not affected.",
+    "translation": "允许 Claude 使用内置浏览器在 Claude 和 Claude Code 中打开网站、读取页面并填写表单。关闭后，内置浏览器及其工具将从 Claude 中移除，且最新桌面版应用中 Claude Code 的浏览器将仅打开本地开发服务器。Chrome 中的 Claude 不受影响。"
+  },
+  "ML2Fg1r7Jy": {
+    "english": "Claude is currently disabled for your organization but you can still preemptively set or clear monitoring settings.",
+    "translation": "Claude 目前在你的组织中已禁用，但你仍然可以预先设置或清除监控设置。"
+  },
+  "MOsmDhGx0f": {
+    "english": "Claude is still loading. Try again in a moment.",
+    "translation": "Claude 仍在加载中。请稍后重试。"
+  },
+  "MWMcUEVJ7V": {
+    "english": "This task will run on your computer. Claude in the cloud is temporarily unavailable.",
+    "translation": "此任务将在你的电脑上运行。云端 Claude 暂时不可用。"
+  },
+  "MbOQlDwmQ1": {
+    "english": "You’ve got a{br}Claude guest pass",
+    "translation": "您获得了一张{br}Claude 访客通行证"
+  },
+  "MoAjWUV0jP": {
+    "english": "Browser tabs keep cookies and logins across restarts in one saved browser shared by every session and the Claude tab. Per session gives each Code session its own copy instead, so sessions never see each other’s logins.",
+    "translation": "浏览器标签页重启后仍保留 Cookie 和登录状态，所有会话和 Claude 标签页共用同一个浏览器。采用“按会话”模式时，每个 Code 会话使用独立副本，无法看到彼此的登录状态。"
+  },
+  "N7nbvKl9FU": {
+    "english": "Bring a project you made in Chat over to Claude. Changes in Claude won’t affect your project in Chat.",
+    "translation": "将您在对话 (Chat) 中创建的项目迁移到 Claude。在 Claude 中的更改不会影响您在对话中的原项目。"
+  },
+  "NNcFW0Jd7l": {
+    "english": "Once you use Claude or Code on this device, token usage will show up here.",
+    "translation": "在此设备上使用 Claude 或 Code 后，这里会显示 Token 用量。"
+  },
+  "OrR+n/FoqE": {
+    "english": "Deleted the memories Claude used in tasks and projects on this device.",
+    "translation": "已删除 Claude 在此设备的任务和项目中使用的记忆。"
+  },
+  "P0diaMkAw3": {
+    "english": "Claude would like to <bold>Claude</bold> in a folder",
+    "translation": "Claude 想要在文件夹中进行 <bold>Claude</bold> 协作"
+  },
+  "Ps0CoiNXOT": {
+    "english": "Tasks",
+    "translation": "任务"
+  },
+  "Qz02hK4DCU": {
+    "english": "Claude isn’t available right now. Try again later.",
+    "translation": "Claude 当前不可用。请稍后重试。"
+  },
+  "R9htWj7Tp0": {
+    "english": "Upgrade to use Claude for long-running tasks",
+    "translation": "升级以使用 Claude 处理长时间运行的任务"
+  },
+  "Rb1I2O5EWd": {
+    "english": "Claude’s workspace isn’t available on this platform.",
+    "translation": "Claude 工作区 在当前平台上不可用。"
+  },
+  "ScgtRVYidp": {
+    "english": "Claude’s workspace isn’t available on this device.",
+    "translation": "Claude 工作区 在此设备上不可用。"
+  },
+  "Sj/OjKB5QX": {
+    "english": "Claude works best in the desktop app",
+    "translation": "Claude 在桌面应用中效果最佳"
+  },
+  "Tuu08EHZLE": {
+    "english": "Give feedback about Claude",
+    "translation": "提供关于 Claude 的反馈"
+  },
+  "Ui+/0N6FbW": {
+    "english": "Claude’s workspace on Windows requires a machine with x64 support. Windows on Arm based machines are not currently supported. (Coming Soon)",
+    "translation": "Windows 上的 Claude 工作区 需要支持 x64 的机器。暂不支持基于 Arm 的 Windows 设备。(即将推出)"
+  },
+  "V6+nefylmL": {
+    "english": "Send a guest pass to a friend. They’ll get a free week to try Claude. <termsLink>Terms apply</termsLink>",
+    "translation": "向好友发送访客通行证。对方将获得一周免费试用 Claude 的机会。<termsLink>适用条款</termsLink>"
+  },
+  "V9cTJxPim4": {
+    "english": "Claude monitoring",
+    "translation": "Claude 监控"
+  },
+  "VEd/2tNs+u": {
+    "english": "Claude is now in your browser",
+    "translation": "Claude 现已支持在浏览器中使用"
+  },
+  "VUxrggcY9h": {
+    "english": "Claude is now in your browser.",
+    "translation": "Claude 现已支持在浏览器中使用。"
+  },
+  "WD3l3Z+wbq": {
+    "english": "Claude is available in the Claude desktop app.",
+    "translation": "Claude 可在 Claude 桌面应用中使用。"
+  },
+  "WUR4bhePMC": {
+    "english": "Claude will keep these in mind for this and any of your associated accounts across tasks within <aupLink>Anthropic’s guidelines</aupLink>. <learnMoreLink>Learn more</learnMoreLink>",
+    "translation": "在 <aupLink>Anthropic 使用规范</aupLink> 允许的范围内，Claude 会在 任务中针对此账户及您的任何关联账户牢记这些指令。<learnMoreLink>了解更多</learnMoreLink>"
+  },
+  "WWqxeUpKCQ": {
+    "english": "Allow Claude to generate memory from your chats and sessions.",
+    "translation": "允许 Claude 从你的聊天和会话中生成记忆。"
+  },
+  "Webvv9XNLt": {
+    "english": "With Claude, Claude tackles complex tasks independently. It can organize files, draft docs, and more.",
+    "translation": "使用 Claude，Claude 可独立处理复杂任务。它能整理文件、起草文档等。"
+  },
+  "Wh+puSVCet": {
+    "english": "I want to set up a scheduled task. Briefly explain how scheduled tasks work in Claude, then ask me a few questions to figure out what I’d like Claude to do and when it should run.",
+    "translation": "我想设置一个定时任务。请简要说明 Claude 中定时任务的工作原理，然后问我几个问题以了解我希望 Claude 做什么以及应该在何时运行。"
+  },
+  "Y04KI1rjbe": {
+    "english": "Continue without Claude",
+    "translation": "不使用 Claude 继续"
+  },
+  "YS8I5dzI4J": {
+    "english": "Couldn’t start the task. Tasks aren’t available for this org yet.",
+    "translation": "无法启动任务。此组织暂时无法使用任务。"
+  },
+  "YeGDgoxCdD": {
+    "english": "Set up Claude to hand off tasks so you can focus on other work",
+    "translation": "设置 Claude 以交接任务，让你专注于其他工作"
+  },
+  "Z3oXcH7Vy+": {
+    "english": "The workspace (virtual machine) is counted under Runtime.",
+    "translation": "工作区（虚拟机）的存储用量计入“运行环境”。"
+  },
+  "ZHwK1vUCIT": {
+    "english": "‘Always allow’ is disabled for Claude by your organization admin. It is still available in Chat mode.",
+    "translation": "您的组织管理员已为 Claude 禁用“始终允许”。该选项在对话模式下仍然可用。"
+  },
+  "ZOQ43/L2E3": {
+    "english": "Get the most out of Claude with more usage for ambitious projects",
+    "translation": "��过更多用量满足雄心勃勃的项目需求，充分发挥 Claude 的价值"
+  },
+  "a60i9TGvlb": {
+    "english": "Claude’s workspace requires a supported CPU architecture on Linux.",
+    "translation": "Claude 工作区 在 Linux 上需要受支持的 CPU 架构。"
+  },
+  "aVNuWWtPdr": {
+    "english": "Artifacts are interactive pages that open in the desktop app’s sidebar on your connected desktop. <b>Cancel</b> to skip creating it.",
+    "translation": "产物是在桌面应用侧边栏中打开的交互式页面。选择<b>取消</b>可跳过创建。"
+  },
+  "bL5xSAmnhm": {
+    "english": "Update the desktop app to kick off tasks from your phone.",
+    "translation": "更新桌面应用以从手机启动 任务。"
+  },
+  "bSwtKn04os": {
+    "english": "Create artifact",
+    "translation": "创建 任务 产物"
+  },
+  "c45gvWzdxz": {
+    "english": "If safeguards flag a message, Claude switches to another model so you can keep going. When off, the chat or session pauses. Covers chats and tasks.",
+    "translation": "消息被安全机制标记时，Claude 会切换模型以便继续。关闭后，聊天或会话会暂停。适用于聊天和任务。"
+  },
+  "ciLKOe5nmN": {
+    "english": "Claude files",
+    "translation": "Claude 文件"
+  },
+  "deYXGlbyFa": {
+    "english": "Agents are only available in tasks and Code.",
+    "translation": "智能体仅适用于任务和 Code。"
+  },
+  "escxFJBmff": {
+    "english": "Claude Code and Claude credit",
+    "translation": "Claude Code 和 Claude 额度"
+  },
+  "i6cWi1ktJX": {
+    "english": "Claude would like to <bold>Claude</bold> in:",
+    "translation": "Claude 想要在以下位置进行 <bold>Claude</bold> 协作："
+  },
+  "ikcJfvGZqW": {
+    "english": "Enable Claude to configure this setting.",
+    "translation": "启用 Claude 以配置此设置。"
+  },
+  "jBch8p3Rzj": {
+    "english": "Space Claude uses on this computer. Tasks that run in the cloud aren’t included.",
+    "translation": "Claude 在此计算机上占用的空间。在云端运行的 任务不计入在内。"
+  },
+  "jOY1Gy+4Ti": {
+    "english": "Claude’s workspace requires macOS 14.0 (Sonoma) or later. Update your operating system to use this feature.",
+    "translation": "Claude 工作区 需要 macOS 14.0 (Sonoma) 或更高版本。请更新您的操作系统以使用此功能。"
+  },
+  "jldiCn8nSD": {
+    "english": "/{skill} isn’t available in {surface, select, chat {Chat} cowork {Claude} other {this mode}}",
+    "translation": "/{skill} 在{surface, select, chat {聊天} cowork {Claude} other {此模式}}中不可用"
+  },
+  "jp9NW95hOO": {
+    "english": "This deletes the cookies, sign-ins, and site data the browser saves for every Code session and the Claude tab. You’ll need to sign in to sites again.",
+    "translation": "这将删除浏览器为所有 Code 会话和 Claude 标签页保存的 Cookie、登录状态和站点数据。你需要重新登录这些站点。"
+  },
+  "ku/nJbM87i": {
+    "english": "Claude’s workspace requires hardware virtualization. This device does not support it. If you are running inside a virtual machine, you might need to enable nested virtualization.",
+    "translation": "Claude 工作区 需要硬件虚拟化。此设备不支持。如果你在虚拟机内运行，可能需要启用嵌套虚拟化。"
+  },
+  "la/kX21r6k": {
+    "english": "Try in Claude",
+    "translation": "在 Claude 中尝试"
+  },
+  "m/DmtCOPfJ": {
+    "english": "Task details",
+    "translation": "任务详情"
+  },
+  "n7enimetNu": {
+    "english": "{hostname} will be automatically added to Claude’s <link>network egress allowlist</link>.",
+    "translation": "{hostname} 将自动添加到 Claude 的<link>网络出站允许名单</link>中。"
+  },
+  "p5gDBGQSbr": {
+    "english": "{versions, plural, =0 {The workspace and Claude Code downloads.} one {The workspace and # installed Claude Code version.} other {The workspace and # installed Claude Code versions.}}",
+    "translation": "{versions, plural, =0 {工作区和 Claude Code 下载文件。} other {工作区和 # 个已安装的 Claude Code 版本。}}"
+  },
+  "pB+VXtyYcB": {
+    "english": "Claude’s workspace requires a Mac with Apple Silicon (M1 or later). Intel-based Macs are not currently supported.",
+    "translation": "Claude 工作区 需要使用搭载 Apple Silicon(M1 或更新版本)的 Mac。目前不支持基于 Intel 的 Mac。"
+  },
+  "pXnYFOsv9N": {
+    "english": "Claude will keep these in mind for this and any of your associated accounts across chats and tasks within <aupLink>Anthropic’s guidelines</aupLink>. <learnMoreLink>Learn more</learnMoreLink>",
+    "translation": "在 <aupLink>Anthropic 使用规范</aupLink> 允许的范围内，Claude 会在对话与 任务 中针对此账户及您的任何关联账户牢记这些指令。<learnMoreLink>了解更多</learnMoreLink>"
+  },
+  "qmkxYRgq9p": {
+    "english": "Hooks are only available in tasks and Code.",
+    "translation": "钩子仅适用于任务和 Code。"
+  },
+  "rEz5yyruud": {
+    "english": "Add instructions for Claude to follow in all sessions...",
+    "translation": "添加 Claude 在所有 会话中遵循的指令…"
+  },
+  "sKkmIkznup": {
+    "english": "Your organization doesn’t allow tasks on this computer.",
+    "translation": "您的组织不允许在此电脑上执行 任务。"
+  },
+  "stZapqQ2d4": {
+    "english": "Claude’s local virtual machine needs additional setup on this device.",
+    "translation": "Claude 的本地虚拟机在此设备上需要完成额外配置。"
+  },
+  "um6GGGQ3wq": {
+    "english": "Gift a week of Claude",
+    "translation": "赠送一周 Claude"
+  },
+  "v2Dz0Lii2v": {
+    "english": "Open in Claude",
+    "translation": "在 Claude 中打开"
+  },
+  "vF0faJ3D+Q": {
+    "english": "Let members keep Claude running on their computer to work on tasks in the background. They can send instructions from any signed-in device, and Claude can access files, apps, and websites on their computer without direct supervision.",
+    "translation": "让成员保持 Claude 在其计算机上运行，以便在后台处理任务。他们可以从任何已登录设备发送指令，Claude 可以在无人监督的情况下访问其计算机上的文件、应用和网站。"
+  },
+  "vMopjtjSBy": {
+    "english": "Run more tasks at once",
+    "translation": "同时运行更多 任务"
+  },
+  "xi2NxiZh10": {
+    "english": "Claude",
+    "translation": "Claude"
+  },
+  "xio82JKxPe": {
+    "english": "Sets Keep cookies to Shared for Code and Claude",
+    "translation": "为 Code 和 Claude 将保留 Cookie 设置为共享"
+  },
+  "xtNPaNIMLT": {
+    "english": "Tasks aren’t enabled for your organization",
+    "translation": "你的组织尚未启用任务"
+  },
+  "zft0NHq3YV": {
+    "english": "Close your running sessions first, then try again.",
+    "translation": "请先关闭正在运行的 会话，然后重试。"
+  },
+  "F7CBmrsW6u": {
+    "english": "Don’t just chat. Claude.",
+    "translation": "不止于聊天，还有 Claude。"
+  }
+}
