@@ -16,6 +16,15 @@ assert(fs.existsSync(zhFile), 'zh-CN.json 文件必须存在');
 const base = JSON.parse(fs.readFileSync(baseFile, 'utf8'));
 const zh = JSON.parse(fs.readFileSync(zhFile, 'utf8'));
 
+// ICU syntax remains valid when a damaged UTF-8 character replaces a word.
+for (const file of fs.readdirSync(path.dirname(zhFile)).filter(name =>
+  name.endsWith('zh-CN.json') || name === 'ion-source-variants.json')) {
+  const entries = JSON.parse(fs.readFileSync(path.join(path.dirname(zhFile), file), 'utf8'));
+  for (const [id, value] of Object.entries(entries)) {
+    assert(!JSON.stringify(value).includes('\uFFFD'), `译文含替换字符: ${file} / ${id.slice(0, 50)}`);
+  }
+}
+
 const baseKeys = Object.keys(base);
 const zhKeys = Object.keys(zh);
 

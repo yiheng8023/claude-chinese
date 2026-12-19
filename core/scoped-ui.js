@@ -15,4 +15,14 @@ const scopedUiPatches = records.map((record, index) => ({
   restoreEn: () => record.before
 }));
 const matchesFile = (patch, file) => !patch.files || patch.files.includes(file);
-module.exports = { scopedUiPatches, matchesFile, scopedSourceFiles };
+
+// A bundle without any of the literal guards cannot match a guarded rule.
+// Fall back to the normal scan if a new rule has an unguarded pattern.
+function buildPatchGuard(patches) {
+  const guards = new Set(patches.flatMap(patch => [patch.enGuard, patch.zhGuard]));
+  if ([...guards].some(guard => !guard)) return () => true;
+  const pattern = new RegExp([...guards].map(escape).join('|'));
+  return text => pattern.test(text);
+}
+
+module.exports = { scopedUiPatches, matchesFile, scopedSourceFiles, buildPatchGuard };

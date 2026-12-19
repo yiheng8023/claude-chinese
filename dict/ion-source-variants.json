@@ -359,6 +359,10 @@
     "english": "I want to set up a scheduled task. Briefly explain how scheduled tasks work in Claude, then ask me a few questions to figure out what I’d like Claude to do and when it should run.",
     "translation": "我想设置一个定时任务。请简要说明 Claude 中定时任务的工作原理，然后问我几个问题以了解我希望 Claude 做什么以及应该在何时运行。"
   },
+  "Xbp8wFUZuT": {
+    "english": "This task will run on your computer. Claude in the cloud is temporarily unavailable.",
+    "translation": "此任务将在你的电脑上运行。云端 Claude 暂时不可用。"
+  },
   "Y04KI1rjbe": {
     "english": "Continue without Claude",
     "translation": "不使用 Claude 继续"
@@ -381,7 +385,7 @@
   },
   "ZOQ43/L2E3": {
     "english": "Get the most out of Claude with more usage for ambitious projects",
-    "translation": "��过更多用量满足雄心勃勃的项目需求，充分发挥 Claude 的价值"
+    "translation": "为大型项目获取更多用量，充分发挥 Claude 的作用"
   },
   "a60i9TGvlb": {
     "english": "Claude’s workspace requires a supported CPU architecture on Linux.",

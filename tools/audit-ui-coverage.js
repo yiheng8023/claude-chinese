@@ -3,9 +3,9 @@ const path = require('node:path');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
-const { validateReview, validateSources } = require('./ui-coverage');
+const { hash, validateReview, validateSources } = require('./ui-coverage');
 const { scopedSourceFiles } = require('../core/scoped-ui');
-const { matchIonTranslations } = require('../core/catalogs');
+const { matchIonTranslations, mergeTranslations, retiredTranslations } = require('../core/catalogs');
 const snapshots = [
   require('../test/fixtures/desktop-ui-5.11492.json'),
   require('../test/fixtures/desktop-ui-6.6395.json'),
@@ -16,7 +16,8 @@ const snapshots = [
   require('../test/fixtures/desktop-ui-18.57950.2.json'),
   require('../test/fixtures/desktop-ui-19.9903.0.json'),
   require('../test/fixtures/desktop-ui-19.9903.1.json'),
-  require('../test/fixtures/desktop-ui-19.28495.1.json')
+  require('../test/fixtures/desktop-ui-19.28495.1.json'),
+  require('../test/fixtures/desktop-ui-19.39161.4.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');
@@ -41,9 +42,12 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   });
   const reviewedFiles = new Set(reviews.flatMap(review => review.sourceFiles.map(record => record.file)));
   const scoped = require('../dict/scoped-ui-zh-CN.json');
+  const byFile = new Map();
   for (const record of scoped) {
     for (const file of scopedSourceFiles(record)) {
       if (!reviewedFiles.has(file)) throw Error(`Unreviewed literal module: ${file}`);
+      if (!byFile.has(file)) byFile.set(file, []);
+      byFile.get(file).push(record);
     }
   }
   if (!info.resourcesPath || !fs.existsSync(path.join(info.resourcesPath, 'ion-dist.asar'))) {
@@ -56,13 +60,24 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   const review = reviews[index];
   const source = baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath)).find(x => x.name === 'ion-dist.asar').source;
   asar.uncacheAll();
-  const read = file => asar.extractFile(source, path.normalize(file)).toString('utf8');
-  validateSources(review, read, JSON.parse(read('i18n/en-US.json')));
-  const currentFiles = new Set(review.sourceFiles.map(record => record.file));
-  for (const record of scoped) {
-    for (const file of scopedSourceFiles(record)) {
-      if (currentFiles.has(file) && !read(file).includes(record.before)) throw Error(`Scoped UI literal changed: ${record.english}`);
+  // Check the exact literal contexts while the module is already in memory.
+  const read = file => {
+    const text = asar.extractFile(source, path.normalize(file)).toString('utf8');
+    for (const record of byFile.get(file) || []) {
+      if (!text.includes(record.before)) throw Error(`Scoped UI literal changed: ${record.english}`);
     }
+    return text;
+  };
+  const files = asar.listPackage(source).map(file => file.replaceAll('\\', '/').replace(/^\//, ''));
+  const english = JSON.parse(read('i18n/en-US.json'));
+  validateSources(review, read, english, files);
+  const policy = retiredTranslations('ion', hash(asar.getRawHeader(source).headerString));
+  if (policy.extraIds) {
+    // Validate what will actually ship, including IDs referenced only by JS.
+    const merged = mergeTranslations(english, matchIonTranslations(english, translated), policy.ids, policy.extraIds);
+    const dynamicEn = JSON.parse(read('i18n/dynamic/en-US.json'));
+    const mergedDynamic = mergeTranslations(dynamicEn, dynamic, [], policy.dynamicExtraIds);
+    validateReview(review, merged, mergedDynamic);
   }
   return { scope: 'reviewed-desktop-modules', ...counts[index], clientVersion: info.version, installedSourceChecked: true };
 }

@@ -5,10 +5,31 @@ const path = require('node:path');
 const acorn = require('acorn');
 const { patchJsFiles, JS_LITERAL_PATCHES } = require('../core/patcher');
 const records = require('../dict/scoped-ui-zh-CN.json');
-const { scopedUiPatches, scopedSourceFiles } = require('../core/scoped-ui');
+const { scopedUiPatches, scopedSourceFiles, buildPatchGuard } = require('../core/scoped-ui');
+const guard = buildPatchGuard([{ enGuard: 'a.b?[x]', zhGuard: '名称($)' }]);
+assert(!guard('axbxx'));
+assert(guard('prefix a.b?[x] suffix'));
+assert(guard('名称($)') && guard('名称($)'), 'Chinese guards must match on repeated calls');
+assert(buildPatchGuard([{ enGuard: 'x' }])('y'), 'An unguarded rule must use the full scan');
+const globalRules = JS_LITERAL_PATCHES.filter(patch => !patch.files);
+const globalGuard = buildPatchGuard(globalRules);
+for (const rule of globalRules) {
+  assert(globalGuard(rule.enGuard) && globalGuard(rule.zhGuard), rule.id);
+}
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-scoped-ui-'));
 try {
+  const contexts = new Map();
   for (const [index, record] of records.entries()) {
+    for (const name of scopedSourceFiles(record)) {
+      const previous = contexts.get(name) || [];
+      // A whole menu and its individual labels must not both claim the same source.
+      for (const other of previous) {
+        assert(!other.before.includes(record.before) && !record.before.includes(other.before),
+          `Overlapping scoped rules in ${name}: ${record.english} / ${other.english}`);
+      }
+      previous.push(record);
+      contexts.set(name, previous);
+    }
     const dir = path.join(root, String(index)); fs.mkdirSync(dir);
     const file = path.join(dir, path.posix.basename(record.file));
     const before = /^(?:[\w$]+)=/.test(record.before)

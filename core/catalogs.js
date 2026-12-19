@@ -15,8 +15,8 @@ function matchIonTranslations(english, translations) {
   return result;
 }
 
-// New snapshots store only ID changes relative to an earlier reviewed build.
-// Help hashes are complete per build. Never inherit a header or its aliases.
+// Older snapshots use retirement deltas. Full reviews list only extra IDs
+// referenced outside the English catalogs. Never inherit archive headers.
 const snapshots = new Map();
 for (const row of retirements) {
   const snapshot = { ...row };
@@ -42,7 +42,14 @@ function retiredTranslations(layer, headerSha256) {
   return { ids: [], helpHashes: [] };
 }
 
-function mergeTranslations(base, translated, retiredIds) {
+function mergeTranslations(base, translated, retiredIds = [], extraIds) {
+  if (extraIds) {
+    const merged = { ...base };
+    for (const id of [...Object.keys(base), ...extraIds]) {
+      if (Object.hasOwn(translated, id)) merged[id] = translated[id];
+    }
+    return merged;
+  }
   const merged = { ...base, ...translated };
   for (const id of retiredIds) {
     if (!Object.hasOwn(base, id)) delete merged[id];

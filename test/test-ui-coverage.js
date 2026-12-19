@@ -4,6 +4,12 @@ const { collectMessages, validateReview, validateSources, hash } = require('../t
 const source = String.raw`const re=/["']/; const ignored="A"; const x={id:'not-in-catalog',defaultMessage:'Unchanged UI text'}; format({defaultMessage:'Menu label',id:'menu'}); format({id:'known'}); const t={id:'template',defaultMessage:\`Static label\`}; // 'comment'` .replaceAll('\\`', '`');
 const catalog = { known: 'Existing label' };
 const actual = collectMessages(source, catalog);
+const compiled = 'labels("run", "Run", "abcDE012+/", "server", "Started a server at", "je/IrpfQzV")';
+const partial = { 'abcDE012+/': 'Run' };
+assert.deepEqual(collectMessages(compiled, partial), { ...partial, 'je/IrpfQzV': 'Started a server at' });
+assert.deepEqual(collectMessages(compiled, {}), {}, 'Unrelated argument lists are not message tables');
+assert.deepEqual(collectMessages(compiled.replace('"server"', 'userValue'), partial), partial);
+assert.throws(() => collectMessages(compiled, { ...partial, 'je/IrpfQzV': 'Other' }), /disagreement/);
 assert.deepEqual(actual, { known: 'Existing label', menu: 'Menu label', 'not-in-catalog': 'Unchanged UI text', template: 'Static label' });
 const review = { sourceFiles: [{ file: 'assets/v1/review.js', sha256: hash(source), ids: Object.keys(actual) }],
   messages: Object.fromEntries(Object.entries(actual).map(([id, english]) => [id, { english }])) };
@@ -13,6 +19,19 @@ const dynamicReview = { ...review, messages: { ...review.messages, menu: { engli
 assert.throws(() => validateReview(dynamicReview, zh), /Missing UI translation: menu/);
 validateReview(dynamicReview, { ...zh, menu: undefined }, { menu: zh.menu });
 validateSources(review, () => source, catalog);
+{
+  const shared = { ...review, requireSharedModules: true };
+  const extra = 'assets/v1/shared-27-new.js';
+  const files = [review.sourceFiles[0].file, extra, 'assets/v1/unrelated.js'];
+  const read = value => file => file === extra ? value : source;
+  assert.throws(() => validateSources(shared, read(''), catalog), /Missing source inventory/);
+  validateSources(shared, read('export const css = "styles";'), catalog, files);
+  // Production menus can refer to a catalog ID as the third argument without a descriptor.
+  assert.throws(() => validateSources(shared, read('format("row", "Existing label", "known")'), catalog, files),
+    /Unreviewed shared UI module: assets\/v1\/shared-27-new/);
+  assert.throws(() => validateSources(shared, read('format({id:"other",defaultMessage:"New action"})'), catalog, files),
+    /Unreviewed shared UI module/);
+}
 assert.throws(() => validateReview({ sourceFiles: [], messages: {} }, {}), /Empty/);
 assert.throws(() => validateReview(review, { ...zh, menu: undefined }), /Empty/);
 assert.throws(() => validateReview(review, { ...zh, menu: '   ' }), /Empty/);

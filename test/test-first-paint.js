@@ -47,6 +47,19 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   assert.deepEqual(await render(current, 'zh-CN', 'armed', { url: 'https://localhost/' }), ['New session', 0]);
   assert.deepEqual(await render(current, 'en-US', 'armed', local), ['New session', 0]);
   const web = { preload: { locale: 'fr-FR', responses: { base: {}, dynamic: {} }, heldMs: 100 }, elapsed: 550 };
+  const wordsFile = bootstrapFiles.get('19.39161.4');
+  const wordsSource = 'var eL=false,v3=()=>true;' + firstTrySource.replaceAll('tM', 'GE')
+    .replace('r=t.responses[n.base]', 'r=t.words?Promise.resolve():t.responses[n.base]')
+    .replace('e==="armed"?500', 'e==="armed"||!eL&&v3(fg.locale)!==void 0?500');
+  const primed = patchFirstPaint(wordsFile, wordsSource);
+  const cached = { ...web, preload: { ...web.preload, words: {}, responses: { dynamic: {} } } };
+  assert.deepEqual(await render(primed, 'fr-FR', 'off_route', cached), ['fr-FR', 1]);
+  assert.deepEqual(await render(primed, 'zh-CN', 'off_route', local), ['新建会话', 1]);
+  assert.deepEqual(await render(primed, 'zh-CN', 'armed', { ...local, elapsed: 2000 }), ['New session', 1]);
+  assert.deepEqual(await render(primed, 'zh-CN', 'armed', { ...local, fail: true }), ['New session', 1]);
+  assert.deepEqual(await render(primed, 'en-US', 'armed', local), ['New session', 0]);
+  assert.equal(patchFirstPaint(wordsFile, primed), primed);
+  assert.throws(() => patchFirstPaint(wordsFile, firstTrySource), /首帧/);
   assert.deepEqual(await render(current, 'fr-FR', 'armed', web), ['fr-FR', 1]);
   assert.equal(patchFirstPaint(currentFile, current), current);
   assert.throws(() => patchFirstPaint(currentFile, firstTrySource.replace('firstTry,r', 'other,r')), /首帧/);

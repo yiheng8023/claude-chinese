@@ -17,7 +17,7 @@ const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
 const { retiredTranslations, mergeTranslations, matchIonTranslations } = require('./catalogs');
 const { validatePair, validateSyntax } = require('../tools/icu-validator');
-const { scopedUiPatches, matchesFile } = require('./scoped-ui');
+const { scopedUiPatches, matchesFile, buildPatchGuard } = require('./scoped-ui');
 
 const getHash = (str) => crypto.createHash('sha256').update(str).digest('hex');
 
@@ -567,11 +567,20 @@ const JS_LITERAL_PATCHES = [
 ];
 JS_LITERAL_PATCHES.push(...scopedUiPatches);
 
+// Most bundles have no scoped labels. Resolve the small set of named files
+// once, preserving the same rule order for installation and loose-file restore.
+const globalPatches = JS_LITERAL_PATCHES.filter(patch => !patch.files);
+const mayMatchGlobal = buildPatchGuard(globalPatches);
+const filePatches = new Map();
+for (const file of new Set(JS_LITERAL_PATCHES.flatMap(patch => patch.files || []))) {
+  filePatches.set(file, JS_LITERAL_PATCHES.filter(patch => matchesFile(patch, file)));
+}
+
 /**
  * 遍历注入指定目录下的所有 JS 文件 (语言白名单放宽、硬编码补丁、折叠长文档拦截与 AST 语法自检)
  */
 function patchJsFiles(assetsDirectory, patchHits, options = {}) {
-  const { isAsarMode = false, fileManifest = {}, scopedFiles = new Set(), retiredHelp = [] } = options;
+  const { isAsarMode = false, fileManifest = {}, scopedFiles = new Set(), retiredHelp = [], activeHelp } = options;
   if (!assetsDirectory || !fs.existsSync(assetsDirectory)) return { count: 0, error: null };
 
   const jsFiles = fs.readdirSync(assetsDirectory).filter(f => f.endsWith('.js') && !f.endsWith('.orig.bak'));
@@ -579,10 +588,11 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
   const regexAdd = /\["en-US"(?:,"[a-zA-Z0-9_-]+")+\]/g;
   const longDocsPath = path.join(__dirname, '../dict/long-docs-zh-CN.json');
   const longDocs = fs.existsSync(longDocsPath) ? JSON.parse(fs.readFileSync(longDocsPath, 'utf8')) : null;
-  if (longDocs && retiredHelp.length) {
-    const retired = new Set(retiredHelp);
+  if (longDocs && (activeHelp || retiredHelp.length)) {
+    const hashes = new Set(activeHelp || retiredHelp);
     for (const text of Object.keys(longDocs)) {
-      if (retired.has(getHash(text))) delete longDocs[text];
+      const listed = hashes.has(getHash(text));
+      if (activeHelp ? !listed : listed) delete longDocs[text];
     }
   }
   const longDocsHeader = longDocs ? `var __ZH_DOCS__=${JSON.stringify(longDocs)},__ZH_CACHE__=Object.create(null);` : '';
@@ -591,8 +601,8 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
   const zFnAssignRegex = /function\s+([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{return\s+Object\.assign\(\{text:\2\},\3\)\}/g;
 
   let jsPatchedCount = 0;
-
   for (const file of jsFiles) {
+    const activePatches = filePatches.get(file) || globalPatches;
     scopedFiles.add(file);
     const fullPath = path.join(assetsDirectory, file);
     const bakPath = `${fullPath}.orig.bak`;
@@ -613,8 +623,7 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
       const isOurPatched = (fileManifest[file] && getCurrentHash() === fileManifest[file].patchedHash) ||
                            current.includes(',"zh-CN"]') ||
                            current.includes('var __ZH_DOCS__=') ||
-                           JS_LITERAL_PATCHES.some(p => {
-                             if (!matchesFile(p, file)) return false;
+                           activePatches.some(p => {
                              const guard = p.zhGuard || p.enGuard;
                              if (guard && !current.includes(guard)) return false;
                              return safeTest(p.zhPattern, current);
@@ -643,8 +652,8 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
     }
 
     // 2. 结构化硬编码补丁注入与命中统计
-    for (const patch of JS_LITERAL_PATCHES) {
-      if (!matchesFile(patch, file)) continue;
+    const candidates = activePatches === globalPatches && !mayMatchGlobal(newContent) ? [] : activePatches;
+    for (const patch of candidates) {
       const hasEnGuard = !patch.enGuard || newContent.includes(patch.enGuard);
       const hasZhGuard = !patch.zhGuard || newContent.includes(patch.zhGuard);
       if (!hasEnGuard && !hasZhGuard) {
@@ -898,7 +907,9 @@ function applyPatchDirect(options, stagedAsar = false) {
 
         // 3. 注入前端 JS 资源
         const tmpAssets = path.join(tmpExtractDir, 'assets', 'v1');
-        const patchRes = patchJsFiles(tmpAssets, patchHits, { isAsarMode: true, scopedFiles, retiredHelp: retiredIon.helpHashes });
+        const patchRes = patchJsFiles(tmpAssets, patchHits, {
+          isAsarMode: true, scopedFiles, retiredHelp: retiredIon.helpHashes, activeHelp: retiredIon.activeHelpHashes
+        });
         if (patchRes.error) {
           return { success: false, error: patchRes.error };
         }
@@ -919,7 +930,7 @@ function applyPatchDirect(options, stagedAsar = false) {
           }
           const matched = matchIonTranslations(baseIonEn, ionZh);
           verifyPairs(baseIonEn, matched);
-          const mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids);
+          const mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids, retiredIon.extraIds);
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.json'), JSON.stringify(mergedIon), 'utf8');
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.overrides.json'), '{}\n', 'utf8');
           // Keep the official English catalog available as a real fallback.
@@ -935,7 +946,7 @@ function applyPatchDirect(options, stagedAsar = false) {
             } catch (e) {}
           }
           verifyPairs(baseDynEn, dynZh);
-          const mergedDyn = Object.assign({}, baseDynEn, dynZh);
+          const mergedDyn = mergeTranslations(baseDynEn, dynZh, [], retiredIon.dynamicExtraIds);
           fs.writeFileSync(path.join(tmpDyn, 'zh-CN.json'), JSON.stringify(mergedDyn), 'utf8');
           // Keep dynamic/en-US.json unchanged as well.
         }
@@ -973,7 +984,7 @@ function applyPatchDirect(options, stagedAsar = false) {
               }
               verifyPairs(baseAppZh, shellZh);
               const retiredShell = retiredTranslations('shell', getRawHeaderSha256(appAsarPath));
-              const mergedApp = mergeTranslations(baseAppZh, shellZh, retiredShell.ids);
+              const mergedApp = mergeTranslations(baseAppZh, shellZh, retiredShell.ids, retiredShell.extraIds);
               const compactApp = JSON.stringify(mergedApp);
               fs.writeFileSync(appZhPath, compactApp, 'utf8');
               fs.writeFileSync(path.join(appI18nDir, 'zh-Hans.json'), compactApp, 'utf8');
@@ -1251,6 +1262,7 @@ function restorePatchUnlocked(options) {
     if (fs.existsSync(assetsDir)) {
       const jsFiles = fs.readdirSync(assetsDir).filter(f => f.endsWith('.js') && !f.endsWith('.orig.bak'));
       for (const file of jsFiles) {
+        const activePatches = filePatches.get(file) || globalPatches;
         const fullPath = path.join(assetsDir, file);
         const bakPath = `${fullPath}.orig.bak`;
 
@@ -1261,8 +1273,7 @@ function restorePatchUnlocked(options) {
           const isOurPatched = (fileManifest[file] && currentHash === fileManifest[file].patchedHash) ||
                                current.includes(',"zh-CN"]') ||
                                current.includes('var __ZH_DOCS__=') ||
-                               JS_LITERAL_PATCHES.some(p => {
-                                 if (!matchesFile(p, file)) return false;
+                               activePatches.some(p => {
                                  const guard = p.zhGuard || p.enGuard;
                                  if (guard && !current.includes(guard)) return false;
                                  return safeTest(p.zhPattern, current);
@@ -1277,7 +1288,7 @@ function restorePatchUnlocked(options) {
           let content = fs.readFileSync(fullPath, 'utf8');
           const hasAnyZhFeature = content.includes(',"zh-CN"]') ||
                                   content.includes('__ZH_DOCS__') ||
-                                  JS_LITERAL_PATCHES.some(p => matchesFile(p, file) && p.zhGuard && content.includes(p.zhGuard));
+                                  activePatches.some(p => p.zhGuard && content.includes(p.zhGuard));
           if (!hasAnyZhFeature) {
             continue;
           }
@@ -1287,8 +1298,7 @@ function restorePatchUnlocked(options) {
             content = content.replace(',"zh-CN"]', ']');
             modified = true;
           }
-          for (const patch of JS_LITERAL_PATCHES) {
-            if (!matchesFile(patch, file)) continue;
+          for (const patch of activePatches) {
             if ((!patch.zhGuard || content.includes(patch.zhGuard)) && safeTest(patch.zhPattern, content)) {
               content = content.replace(patch.zhPattern, patch.restoreEn);
               modified = true;

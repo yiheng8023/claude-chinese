@@ -168,6 +168,58 @@ for (const [index, help] of v19Fixtures.entries()) {
   assert.equal(help.helpReferences, 224);
   assert.equal(resolveFixtureDocuments(help).length, 218);
 }
+{
+  const current = require('./fixtures/desktop-ui-19.39161.4.json');
+  const ion = require('../dict/catalog-retirements.json').find(row => row.clientVersion === current.clientVersion).ion;
+  assert.equal(current.requireSharedModules, true);
+  const picker = current.sourceFiles.find(file => file.file.includes('/cd34402bb-'));
+  const sidebar = current.sourceFiles.find(file => file.file.includes('/shared-27-'));
+  const labels = [
+    [picker, 'M2L6PYIb+a', 'Recent', '最近'],
+    [picker, 'rhzb4TUbV+', 'Couldn’t load branches', '无法加载分支'],
+    [sidebar, 'IqyBJRfRu/', 'Lists in full', '完整列表'],
+    [sidebar, '6Q1v7FDVHN', 'Terminal sessions', '终端会话'],
+    [current.sourceFiles.find(file => file.file.includes('/c432d56b4-')), '5G+AHNgMTR', 'Terminal sessions', '终端会话']
+  ];
+  const base = Object.fromEntries(labels.map(([, id, english]) => [id, english]));
+  const merged = mergeTranslations(base, matchIonTranslations(base, zh), ion.ids, ion.extraIds);
+  for (const [file, id, english, translation] of labels) {
+    assert(file.ids.includes(id), id);
+    assert.equal(current.messages[id].english, english);
+    assert.equal(merged[id], translation);
+  }
+  for (const id of ['DqyGIE2qIM', 'EzljiDtWk2', 'M2L6PYIb+a', 'fjm/l1jE62', 'iXpep1vGVo']) assert.equal(zh[id], '最近', id);
+  for (const id of ['1oSgb4C6UR', '29OOipYKDc', '62nsdyMyIO', 'FsVDHZdwH3', 'OUy0GZrkce', 'TI7ANk95H7', 'pFCCcRfIoo']) assert.equal(zh[id], '重试', id);
+  assert.equal(zh['3Y7pYU5W5A'], '没有最近使用的文件夹');
+  assert.equal(zh.zOtgVycaRs, '没有其他最近使用的文件夹');
+  // These fallbacks occur only in compiled tables, outside en-US.json.
+  assert.equal(merged['je/IrpfQzV'], '服务器已启动，地址为');
+  assert.equal(merged.zXHjbWxplF, '通过邮件邀请');
+  assert.match(merged['QlSw2Nct6O'], /GitHub 允许列表/);
+  assert.equal(zh.sHRXIdTx3F, '自动充值');
+  assert.equal(zh['+kGCBQXRwJ'], '自动充值已开启');
+  assert.match(zh['iI+5t3BMbZ'], /立即.*扣款.*\{amount\}.*税费/);
+  // All of these can pass an ICU check even if nearby translations are shifted.
+  for (const [id, label] of Object.entries({
+    'q+uBnWx4Cq': '没有匹配的文档。', q79ToqmdbE: '音频设置', 'qDLLxsKn/m': '插件市场同步失败',
+    'qV+TFmE3ks': '付款失败', qs1y2yKQaa: '切换账户', 'quEvpG+W0m': '管理插件', r1RQpT54GL: '启用 Dispatch'
+  })) assert.equal(zh[id], label, id);
+  const cloud = 'Xbp8wFUZuT';
+  assert.match(matchIonTranslations({ [cloud]: current.messages[cloud].english }, zh)[cloud], /云端 Claude/);
+  assert.match(zh[cloud], /云端 Cowork/);
+  const importMenu = current.sourceFiles.find(file => file.file.includes('/cce09bf6c-'));
+  for (const [id, reason] of [
+    ['IWjBDBbA+o', '此会话无法导入'],
+    ['MY28IqWiwL', '第三方提供商或网关'],
+    ['RAPjNiBU2L', '远程控制或 Dispatch'],
+    ['YIWJ/1Wi+k', '没有文件夹'],
+    ['pxVIcdt7wn', '共享文件夹的侧边会话']
+  ]) {
+    assert(importMenu.ids.includes(id), id);
+    assert(zh[id].startsWith('来自个人账户的此会话为只读。') && zh[id].includes(reason), id);
+  }
+  assert.match(zh['xWh8BvMx8K'], /<code>claude --resume<\/code>/);
+}
 const nativeStyles = JS_LITERAL_PATCHES.filter(patch => patch.intlMessages);
 {
   const current = require('./fixtures/desktop-ui-19.28495.1.json');
@@ -267,7 +319,26 @@ try {
   assert.equal(zh['IxbsWX4wj4'], '添加标头');
   assert.equal(zh['79IWiafC91'], '标头');
   assert.equal(zh['vUjsX7qaCx'], '页眉');
-  for (const english of new Set([fixture, currentFixture, latestFixture, v5Fixture, v5LatestFixture, v6Fixture, v628899Fixture, v1857950Fixture, ...v19Fixtures].flatMap(resolveFixtureDocuments))) {
+  const recent = [require('./fixtures/inference-help-19.28495.1.json'), require('./fixtures/inference-help-19.39161.4.json')];
+  const reviewed = require('../dict/catalog-retirements.json').find(row => row.clientVersion === recent[1].clientVersion);
+  const policy = retiredTranslations('ion', reviewed.ion.headerSha256);
+  assert.deepEqual(policy.activeHelpHashes, recent[1].documentHashes);
+  for (const extras of [policy.extraIds, policy.dynamicExtraIds, retiredTranslations('shell', reviewed.shell.headerSha256).extraIds]) {
+    const extra = extras[0];
+    assert(extra);
+    assert.deepEqual(mergeTranslations({ active: 'Active', fallback: 'Fallback' },
+      { active: '活跃', [extra]: '模块引用', stale: '过期' }, [], extras),
+    { active: '活跃', fallback: 'Fallback', [extra]: '模块引用' });
+  }
+  const latestAssets = path.join(root, 'reviewed');
+  fs.mkdirSync(latestAssets);
+  const factory = path.join(latestAssets, 'factory.js');
+  fs.writeFileSync(factory, 'function _(e,t){return{text:e,...t}};globalThis.docs=__ZH_DOCS__;');
+  assert.equal(patchJsFiles(latestAssets, {}, { isAsarMode: true, activeHelp: policy.activeHelpHashes }).error, null);
+  const latestContext = vm.createContext({});
+  vm.runInContext(fs.readFileSync(factory, 'utf8'), latestContext);
+  assert.deepEqual(Object.keys(latestContext.docs).sort(), resolveFixtureDocuments(recent[1]).sort());
+  for (const english of new Set([fixture, currentFixture, latestFixture, v5Fixture, v5LatestFixture, v6Fixture, v628899Fixture, v1857950Fixture, ...v19Fixtures, ...recent].flatMap(resolveFixtureDocuments))) {
     assert(Object.hasOwn(translatedDocs, english), `Missing complete help body: ${english.split('\n')[0]}`);
     const translated = translatedDocs[english];
     assert(/\p{Script=Han}/u.test(translated), 'Help prose must be translated');

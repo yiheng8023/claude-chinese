@@ -32,6 +32,17 @@ function collectMessages(source, catalog = {}) {
     messages.set(id, english);
   }
   walk(ast, node => {
+    // Compiled label tables use (key, fallback, ID, ...). One recognized
+    // descriptor anchors the table even when other IDs have no catalog entry.
+    if (node.type === 'CallExpression' && node.arguments.length >= 6 && node.arguments.length % 3 === 0) {
+      const args = node.arguments;
+      const isTable = args.every((arg, i) => i % 3 === 2
+        ? /^[A-Za-z0-9+/]{10}$/.test(staticText(arg) || '')
+        : staticText(arg) !== null);
+      if (isTable && args.some((arg, i) => i % 3 === 2 && Object.hasOwn(catalog, staticText(arg)))) {
+        for (let i = 2; i < args.length; i += 3) add(staticText(args[i]), staticText(args[i - 1]));
+      }
+    }
     // Real descriptors can be missing from the upstream English catalog.
     if (node.type === 'ObjectExpression') {
       const props = new Map(node.properties.filter(p => p.type === 'Property' && !p.computed)
@@ -112,7 +123,18 @@ function validateReview(review, translated, dynamic = {}) {
   return { modules: review.sourceFiles.length, messages: Object.keys(review.messages).length,
     retainedEnglish: Object.values(review.messages).filter(x => x.retainReason).length };
 }
-function validateSources(review, readSource, catalog) {
+function validateSources(review, readSource, catalog, files) {
+  if (review.requireSharedModules) {
+    // A new shared chunk can carry menu labels even when all tracked modules still match.
+    if (!files) throw Error('Missing source inventory for shared UI review');
+    const reviewed = new Set(review.sourceFiles.map(record => record.file));
+    for (const file of files) {
+      if (!/^assets\/v1\/shared-[^/]+\.js$/.test(file) || reviewed.has(file)) continue;
+      if (Object.keys(collectMessages(readSource(file), catalog)).length) {
+        throw Error(`Unreviewed shared UI module: ${file}`);
+      }
+    }
+  }
   for (const record of review.sourceFiles) {
     const source = readSource(record.file);
     if (hash(source) !== record.sha256) throw Error(`UI source changed; review required: ${record.file}`);
