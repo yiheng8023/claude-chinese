@@ -27,6 +27,16 @@ function verifyClient(customPath) {
     assert.deepEqual(asar.extractFile(path.join(res, archive), entry), asar.extractFile(path.join(res, archive + '.orig.bak'), entry), `${archive}/${entry} 英文原始字节`);
   }
   const app = path.join(res, 'app.asar');
+  const nativeChecks = [];
+  const originalLocales = new Set(asar.listPackage(app + '.orig.bak').map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
+  for (const locale of ['zh-Hans', 'zh-Hant']) {
+    const entry = 'resources/i18n/' + locale + '.json';
+    if (originalLocales.has(entry)) {
+      assert.deepEqual(asar.extractFile(app, path.normalize(entry)), asar.extractFile(app + '.orig.bak', path.normalize(entry)),
+        locale + ' 原生词库字节');
+      nativeChecks.push(locale + '-bytes-preserved');
+    }
+  }
   const localeFiles = asar.listPackage(app).filter(file => file.endsWith('.js') && file.includes('build'));
   let registered = 0;
   for (const file of localeFiles) {
@@ -53,7 +63,8 @@ function verifyClient(customPath) {
   const exe = path.join(path.dirname(res), 'claude.exe');
   assert.deepEqual(fuseWire(exe), fuseWire(exe + '.orig.bak'), '熔丝向量保持原样');
   return { verified: true, clientVersion: info.version, toolkitVersion: meta.toolkitVersion,
-    resourcesPath: res, checks: ['actual-file-hashes', 'original-backups', 'embedded-asar-integrity', 'english-bytes-preserved', 'shell-locale-registered', 'fuses-unchanged', ...startupChecks] };
+    resourcesPath: res, checks: ['actual-file-hashes', 'original-backups', 'embedded-asar-integrity', 'english-bytes-preserved',
+      ...nativeChecks, 'shell-locale-registered', 'fuses-unchanged', ...startupChecks] };
 }
 
 if (require.main === module) {

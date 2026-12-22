@@ -1,3 +1,20 @@
+const { validatePair } = require('../tools/icu-validator');
+
+// Use this build's Simplified Chinese only for gaps. Never pull in obsolete
+// IDs, override reviewed translations or weaken ICU/markup checks.
+function shellWithNativeFallback(english, simplified, overrides) {
+  const base = { ...english };
+  if (!simplified || typeof simplified !== 'object' || Array.isArray(simplified)) return base;
+  for (const [id, source] of Object.entries(english)) {
+    if (Object.hasOwn(overrides, id) || !Object.hasOwn(simplified, id)) continue;
+    const text = simplified[id];
+    if (typeof text !== 'string' || !/\p{Script=Han}/u.test(text)) continue;
+    if (/<\/?[a-zA-Z]/.test(source) || /<\/?[a-zA-Z]/.test(text)) continue;
+    if (validatePair(id, source, text).valid) base[id] = text;
+  }
+  return base;
+}
+
 /** Register Chinese in the desktop IPC locale catalog without changing fallback. */
 function patchShellLocale(content) {
   let mapCount = 0;
@@ -14,4 +31,4 @@ function patchShellLocale(content) {
   return { content: patched, mapCount };
 }
 
-module.exports = { patchShellLocale };
+module.exports = { patchShellLocale, shellWithNativeFallback };

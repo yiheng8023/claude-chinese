@@ -4,7 +4,7 @@ const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
 const { hash, validateReview, validateSources } = require('./ui-coverage');
-const { scopedSourceFiles } = require('../core/scoped-ui');
+const { records: scoped, scopedSourceFiles } = require('../core/scoped-ui');
 const { matchIonTranslations, mergeTranslations, retiredTranslations } = require('../core/catalogs');
 const snapshots = [
   require('../test/fixtures/desktop-ui-5.11492.json'),
@@ -17,7 +17,8 @@ const snapshots = [
   require('../test/fixtures/desktop-ui-19.9903.0.json'),
   require('../test/fixtures/desktop-ui-19.9903.1.json'),
   require('../test/fixtures/desktop-ui-19.28495.1.json'),
-  require('../test/fixtures/desktop-ui-19.39161.4.json')
+  require('../test/fixtures/desktop-ui-19.39161.4.json'),
+  require('../test/fixtures/desktop-ui-19.39161.7.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');
@@ -41,7 +42,6 @@ function auditUiCoverage(info = getClaudeInstallation()) {
     return validateReview(review, matchIonTranslations(english, translated), dynamic);
   });
   const reviewedFiles = new Set(reviews.flatMap(review => review.sourceFiles.map(record => record.file)));
-  const scoped = require('../dict/scoped-ui-zh-CN.json');
   const byFile = new Map();
   for (const record of scoped) {
     for (const file of scopedSourceFiles(record)) {

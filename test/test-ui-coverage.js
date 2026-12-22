@@ -15,6 +15,10 @@ const review = { sourceFiles: [{ file: 'assets/v1/review.js', sha256: hash(sourc
   messages: Object.fromEntries(Object.entries(actual).map(([id, english]) => [id, { english }])) };
 const zh = { known: '现有标签', menu: '菜单标签', 'not-in-catalog': '既有界面文字', template: '静态标签' };
 validateReview(review, zh);
+const notice = { file: 'assets/v1/notice.js', sha256: hash('notice data') };
+const withNotice = { ...review, noticeSources: [notice] };
+validateSources(withNotice, file => file === notice.file ? 'notice data' : source, catalog);
+assert.throws(() => validateSources(withNotice, () => source, catalog), /Notice source changed/);
 const dynamicReview = { ...review, messages: { ...review.messages, menu: { english: actual.menu, layer: 'dynamic' } } };
 assert.throws(() => validateReview(dynamicReview, zh), /Missing UI translation: menu/);
 validateReview(dynamicReview, { ...zh, menu: undefined }, { menu: zh.menu });

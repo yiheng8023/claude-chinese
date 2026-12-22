@@ -124,6 +124,10 @@ function validateReview(review, translated, dynamic = {}) {
     retainedEnglish: Object.values(review.messages).filter(x => x.retainReason).length };
 }
 function validateSources(review, readSource, catalog, files) {
+  // The conditional notice also consumes non-ICU English from two data modules.
+  for (const { file, sha256 } of review.noticeSources || []) {
+    if (hash(readSource(file)) !== sha256) throw Error(`Notice source changed; review required: ${file}`);
+  }
   if (review.requireSharedModules) {
     // A new shared chunk can carry menu labels even when all tracked modules still match.
     if (!files) throw Error('Missing source inventory for shared UI review');

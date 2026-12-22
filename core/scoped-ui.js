@@ -1,6 +1,6 @@
 /** Exact, reviewed source contexts. Never translate runtime/user string values. */
 const path = require('node:path');
-const records = require('../dict/scoped-ui-zh-CN.json');
+const records = [...require('../dict/scoped-ui-zh-CN.json'), ...require('./deprecation-ui').records];
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const scopedSourceFiles = record => [record.file, ...(record.additionalFiles || [])];
 const scopedUiPatches = records.map((record, index) => ({
@@ -25,4 +25,4 @@ function buildPatchGuard(patches) {
   return text => pattern.test(text);
 }
 
-module.exports = { scopedUiPatches, matchesFile, scopedSourceFiles, buildPatchGuard };
+module.exports = { records, scopedUiPatches, matchesFile, scopedSourceFiles, buildPatchGuard };

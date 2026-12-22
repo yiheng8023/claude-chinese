@@ -26,6 +26,8 @@ function writeVersion(version, mapName = 'DTt') {
   for (const file of [path.join(ion, 'i18n', 'en-US.json'), path.join(ion, 'i18n', 'dynamic', 'en-US.json'), path.join(app, 'resources', 'i18n', 'en-US.json')]) {
     fs.writeFileSync(file, JSON.stringify({ greeting: `Original ${version}`, '1uz/I31pXU': '1M' }));
   }
+  fs.writeFileSync(path.join(app, 'resources', 'i18n', 'zh-Hans.json'), '{"greeting": "原生简体", "obsolete": "旧条目"}\n');
+  fs.writeFileSync(path.join(app, 'resources', 'i18n', 'zh-Hant.json'), '{"greeting": "原生繁體"}\n');
   fs.writeFileSync(path.join(ion, 'assets', 'v1', 'bundle.js'), 'const languages=["en-US","de-DE","es-419"];');
   fs.writeFileSync(path.join(app, '.vite', 'build', 'index.js'), `var ${mapName}={en:"en-US",de:"de-DE",fr:"fr-FR",id:"id-ID"};new Set(Object.values(${mapName}));`);
   packAsarSync(ion, path.join(res, 'ion-dist.asar'));
@@ -48,6 +50,13 @@ try {
   assert.equal(JSON.parse(asar.extractFile(path.join(res, 'app.asar'), path.join('resources', 'i18n', 'en-US.json'))).greeting, 'Original 4.29.0');
   assert.deepEqual(asar.extractFile(path.join(res, 'ion-dist.asar'), path.join('i18n', 'en-US.json')), fs.readFileSync(path.join(root, 'ion-source', 'i18n', 'en-US.json')));
   assert.deepEqual(asar.extractFile(path.join(res, 'app.asar'), path.join('resources', 'i18n', 'en-US.json')), fs.readFileSync(path.join(root, 'app-source', 'resources', 'i18n', 'en-US.json')));
+  for (const locale of ['zh-Hans', 'zh-Hant']) {
+    const entry = path.join('resources', 'i18n', locale + '.json');
+    assert.deepEqual(asar.extractFile(path.join(res, 'app.asar'), entry), fs.readFileSync(path.join(root, 'app-source', entry)));
+  }
+  const localizedShell = JSON.parse(asar.extractFile(path.join(res, 'app.asar'), path.join('resources', 'i18n', 'zh-CN.json')));
+  assert.equal(localizedShell.greeting, '原生简体');
+  assert(!Object.hasOwn(localizedShell, 'obsolete'));
   assert.equal(asar.statFile(path.join(res, 'app.asar'), path.join('native', 'keep.bin')).unpacked, true);
   assert.equal(applyPatch({ customPath: root }).success, true);
   assert.deepEqual(hashes(), patched, 'Reinstall must be idempotent');

@@ -2539,5 +2539,17 @@
   "vNL4ldeyV7": "Code 可以使用您的 GPU 和软件，但本地数据受到的保护会减少。Code 可以删除您添加的文件夹中的文件。正在运行的所有代码都将停止。",
   "vy0GphCnK+": "现在，登录了您账户的任何设备还可批准从项目上传文件或从会话上传图片、启动开发服务器及使用 Claude 的其他工具。点击前往设置查看。",
   "xbW/Pj1ZFp": "登录了您账户的任何设备还可允许 Claude 在此处从项目上传文件或从会话上传图片、启动开发服务器及使用其他工具。设备还可允许 Claude 使用应用、网站、Chrome 和此屏幕，最长 24 小时。",
-  "zpz762cjpP": "打开新的终端窗口并输入 claude。"
+  "zpz762cjpP": "打开新的终端窗口并输入 claude。",
+  "0JHh2hcen9": "将您在 {site} 的登录状态复制到 {name} 的浏览器",
+  "2eANzUXBAc": "{count, plural, other {本次有 # 个会话无法检查。}}",
+  "GPIrFezNTN": "{count, plural, other {有 # 个网站需要您批准}}",
+  "LjOL6CbABK": "对 {count, plural, other {# 个文件}}的编辑",
+  "RIKHqJ1dVI": "已阻止 {count, plural, other {# 个步骤}}",
+  "SM3je+TE3T": "{count, plural, other {本次另有 # 个会话无法检查。}}",
+  "VoCkXxCypc": "另有 {count, plural, other {# 个}}",
+  "Xg4mqgmiAV": "保存后，Claude Code 可以删除此应用中超过 {days, plural, other {# 天}}的会话。此操作无法撤销。",
+  "apQ3kpGECs": "要停止 {count, plural, other {# 个}}启动时未指定文件夹的远程会话吗？",
+  "cRVVOOCDhw": "远程控制",
+  "fD1Ok4tbNU": "{count, plural, other {另有 # 个}}",
+  "hJWBsyF96x": "Claude 会将您在 {site} 的登录状态复制到 {name} 的浏览器。"
 }

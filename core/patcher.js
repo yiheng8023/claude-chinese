@@ -9,7 +9,7 @@ const { canWriteDirectory, grantPermissions, sanitizePermissions } = require('./
 const { execSync, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const asar = require('@electron/asar');
-const { patchShellLocale } = require('./shell-locale');
+const { patchShellLocale, shellWithNativeFallback } = require('./shell-locale');
 const { patchFirstPaint } = require('./first-paint');
 const { patchShellDeveloperUi } = require('./shell-developer-ui');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
@@ -973,6 +973,7 @@ function applyPatchDirect(options, stagedAsar = false) {
             if (fs.existsSync(appI18nDir)) {
               let baseAppZh = {};
               const appZhPath = path.join(appI18nDir, 'zh-CN.json');
+              const appHansPath = path.join(appI18nDir, 'zh-Hans.json');
               const appEnPath = path.join(appI18nDir, 'en-US.json');
               if (fs.existsSync(appZhPath)) {
                 try { baseAppZh = JSON.parse(fs.readFileSync(appZhPath, 'utf8')); } catch (_) {}
@@ -981,13 +982,18 @@ function applyPatchDirect(options, stagedAsar = false) {
                   const c = fs.readFileSync(appEnPath, 'utf8');
                   if (isEnUsClean(c)) baseAppZh = JSON.parse(c);
                 } catch (_) {}
+                if (fs.existsSync(appHansPath)) {
+                  const simplified = JSON.parse(fs.readFileSync(appHansPath, 'utf8'));
+                  baseAppZh = shellWithNativeFallback(baseAppZh, simplified, shellZh);
+                }
               }
               verifyPairs(baseAppZh, shellZh);
               const retiredShell = retiredTranslations('shell', getRawHeaderSha256(appAsarPath));
               const mergedApp = mergeTranslations(baseAppZh, shellZh, retiredShell.ids, retiredShell.extraIds);
               const compactApp = JSON.stringify(mergedApp);
               fs.writeFileSync(appZhPath, compactApp, 'utf8');
-              fs.writeFileSync(path.join(appI18nDir, 'zh-Hans.json'), compactApp, 'utf8');
+              // Older builds need an alias. Preserve any native locale on newer builds.
+              if (!fs.existsSync(appHansPath)) fs.writeFileSync(appHansPath, compactApp, 'utf8');
               // Do not replace the English catalog to hide locale-selection drift.
             }
 

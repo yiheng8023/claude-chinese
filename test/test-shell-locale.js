@@ -1,7 +1,12 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { patchShellLocale } = require('../core/shell-locale');
+const { patchShellLocale, shellWithNativeFallback } = require('../core/shell-locale');
 const { patchShellDeveloperUi } = require('../core/shell-developer-ui');
+
+const base = Object.freeze({ own: 'Ours', ready: 'Ready {name}', count: '{n, plural, other {# items}}', markup: 'Plain', bad: 'Bad' });
+const simplified = Object.freeze({ own: '官方', ready: '{name} 已就绪', count: '{n} 项', markup: '<a>超链接</a>', bad: 1, old: '已过期' });
+assert.deepEqual(shellWithNativeFallback(base, simplified, { own: '自定义' }), { ...base, ready: '{name} 已就绪' });
+assert.deepEqual(shellWithNativeFallback(base, null, {}), base);
 
 // The main-process IPC catalog must accept Chinese after upstream renames symbols.
 for (const name of ['fwt', 'DTt', '$newMap_42']) {

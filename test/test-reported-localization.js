@@ -46,6 +46,10 @@ const labels = {
   'XAHe3+PZvG': '创建环境', 'CdNqolGBse': '新建文件夹', 'sMDUSpVWrd': '分组依据',
   '64p+4x5FQf': '连接器', jFSXzjWZPj: '连接器', gbCKHa5HyY: '技能',
   '/LaGrOfG+E': '筛选你的插件', a1uNOwOcPO: '暂无插件', Uti9bGkYCA: '由你创建',
+  // The composer shows either a combined plugin action or separate management and browsing actions.
+  hjDOmypKyj: '添加或管理插件', EXoZxGhXPy: '管理插件', 'uY5OjtEg/e': '浏览插件',
+  d9EjtbV4vG: '正在加载连接器工具', YaCA3LP3T4: '无法加载工具',
+  YLsvuTNuQO: '更改未保存，{nameSaid} 仍处于启用状态。',
   'GYcpyyfcf+': '存储文件夹',
   u2ts2oC47Y: '受信任的文件夹', pwA1vWyDel: '搜索会话', Vk8gzCWEU9: '已于 {time} 压缩',
   'Fa9/R7HZD+': '简报', '3iyTdW9juF': '邮件分类', RdPldf0Fji: '系统健康检查',

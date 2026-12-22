@@ -1,0 +1,41 @@
+{
+  "labels": {
+    "ecdh-sha2-nistp521, ecdh-sha2-nistp384, or mlkem768x25519-sha256": "ecdh-sha2-nistp521、ecdh-sha2-nistp384 或 mlkem768x25519-sha256",
+    "SSH key exchange diffie-hellman-*": "SSH 密钥交换 diffie-hellman-*",
+    "SSH key exchange ecdh-sha2-nistp256": "SSH 密钥交换 ecdh-sha2-nistp256",
+    "SSH key exchange curve25519-sha256": "SSH 密钥交换 curve25519-sha256",
+    "SSH key exchange diffie-hellman-* (system OpenSSH)": "SSH 密钥交换 diffie-hellman-*（系统 OpenSSH）",
+    "SSH key exchange diffie-hellman-* (jump host)": "SSH 密钥交换 diffie-hellman-*（跳板机）",
+    "an Ed25519, ECDSA, or RSA key": "Ed25519、ECDSA 或 RSA 密钥",
+    "SSH key type ssh-dss (DSA)": "SSH 密钥类型 ssh-dss（DSA）",
+    "Server with only the original Diffie-Hellman (DH) or a DSA key": "仅支持传统 Diffie-Hellman（DH）密钥交换或仅有 DSA 密钥的服务器",
+    "one with ECDHE for HTTPS, or with an elliptic-curve key exchange and an ECDSA or RSA key for SSH": "HTTPS 请使用支持 ECDHE 的服务器，SSH 请使用支持椭圆曲线密钥交换且配有 ECDSA 或 RSA 密钥的服务器",
+    "inferenceIdpOidc with inferenceCredentialKind: \"external-idp\" once every desktop in the fleet is on a release that reads them": "所有设备上的桌面应用都升级到能识别这些设置的版本后，将 inferenceIdpOidc 与 inferenceCredentialKind: \"external-idp\" 配合使用",
+    "inferenceIdpAuthFlow together with inferenceIdpOidc once every desktop in the fleet is on a release that reads them": "所有设备上的桌面应用都升级到能识别这些设置的版本后，将 inferenceIdpAuthFlow 与 inferenceIdpOidc 配合使用",
+    "inferenceCredentialKind: \"interactive\" together with inferenceGatewayOidc (gateway)": "inferenceCredentialKind: \"interactive\" 与 inferenceGatewayOidc（网关）配合使用",
+    "\"external-idp\" once every desktop in the fleet is on a release that reads it": "所有设备上的桌面应用都升级到能识别此值的版本后，改用 \"external-idp\"",
+    "Claude Desktop 1.49585.0 or later on every device, then remove the key": "在所有设备上安装 Claude Desktop 1.49585.0 或更高版本，然后移除此配置键",
+    "the three retention periods (Chat, Task, Code): first set all three to 3650 days for the people under the hold, in the configuration that sets their periods (with a configuration server or the admin console, set them there, not in the device profile), wait until their devices have the new periods, then remove this key": "改用三项保留期限（对话、任务、Code）。先在决定相关人员保留期限的配置中，将三项均设为 3650 天。若使用配置服务器或管理控制台，请在那里设置，无需修改设备配置文件。等相关设备收到新期限后，再移除此配置键",
+    "it only while a Mac still runs an earlier release": "仅在仍有 Mac 运行旧版本时使用此项",
+    "Source: device management on this device (a configuration profile, registry policy or policy file)": "来源为本设备的设备管理设置（配置描述文件、注册表策略或策略文件）",
+    "Source: this device's own configuration (Setup)": "来源为本设备的“配置第三方推理”设置",
+    "Source: your organization's configuration server": "来源为您组织的配置服务器",
+    "Fields from a configuration server can only be changed on that server, not on this device. On a Claude apps gateway, they are under a policy's desktop block in gateway.yaml. If gateway.yaml does not set a listed field, the gateway adds it itself, so check for a newer gateway version.": "来自配置服务器的字段只能在该服务器上更改，无法在此设备上更改。如果使用 Claude 应用网关，这些字段位于 gateway.yaml 中相应策略的 desktop 区块下。若 gateway.yaml 未设置列出的某个字段，则该字段由网关自动添加，请检查是否有新版网关。",
+    "Source: your organization's Claude admin console": "来源为您组织的 Claude 管理控制台",
+    "Source: SSH connections from this device": "来源为从本设备发起的 SSH 连接"
+  },
+  "effects": {
+    "Claude will not connect unless the SSH server allows one of the replacements. Whoever manages the host can add one to the existing KexAlgorithms list in sshd_config (mlkem768x25519-sha256 needs OpenSSH 9.9 or later)": "SSH 服务器必须允许其中一种替代方案，否则 Claude 将无法连接。主机管理员可以在 sshd_config 现有的 KexAlgorithms 列表中添加其中一种方案（mlkem768x25519-sha256 需要 OpenSSH 9.9 或更高版本）",
+    "Claude will not connect with this key exchange unless this device's SSH configuration lists its full name, for example KexAlgorithms +diffie-hellman-group14-sha256. Listing it keeps the connection working, but this warning stays. Whoever manages the host can update its SSH server, or add a replacement to the existing KexAlgorithms list in sshd_config (mlkem768x25519-sha256 needs OpenSSH 9.9 or later at both ends)": "除非此设备的 SSH 配置中列出了该密钥交换算法的全名（例如 KexAlgorithms +diffie-hellman-group14-sha256），否则 Claude 将无法使用该算法连接。列出全名后可以继续连接，但仍会显示此警告。主机管理员可以更新 SSH 服务器，或在 sshd_config 现有的 KexAlgorithms 列表中添加一种替代方案（mlkem768x25519-sha256 要求两端均使用 OpenSSH 9.9 或更高版本）",
+    "This host is reached through a jump host (the last one, if there are several) that uses this key exchange. Claude will not connect unless this device's SSH configuration for that jump host lists the key exchange's full name, for example KexAlgorithms +diffie-hellman-group14-sha256. Listing it keeps the connection working, but this warning stays. Whoever manages the jump host can update its SSH server, or add a replacement to the existing KexAlgorithms list in sshd_config (mlkem768x25519-sha256 needs OpenSSH 9.9 or later at both ends)": "连接此主机时途经的跳板机（如有多台，则指最后一台）使用了这种密钥交换算法。除非此设备上该跳板机的 SSH 配置列出了算法全名（例如 KexAlgorithms +diffie-hellman-group14-sha256），否则 Claude 将无法连接。列出全名后可以继续连接，但仍会显示此警告。跳板机管理员可以更新 SSH 服务器，或在 sshd_config 现有的 KexAlgorithms 列表中添加一种替代方案（mlkem768x25519-sha256 要求两端均使用 OpenSSH 9.9 或更高版本）",
+    "Claude will not sign in with a DSA key. Add another key to your SSH agent (ssh-add), and its public key to the host. Then remove the DSA key from the agent and reconnect": "Claude 将不再使用 DSA 密钥登录。请向 SSH 代理添加另一把密钥（ssh-add），并将其公钥添加到主机。然后从代理中移除 DSA 密钥并重新连接",
+    "it will be ignored, except for the check of shell commands outside Auto mode": "除检查自动模式以外的 Shell 命令时，此设置将被忽略",
+    "commands in chats and tasks will not connect to it. For git with Azure DevOps and AWS CodeCommit, use the repository's https:// URL, and for Azure DevOps, allow dev.azure.com. git will also refuse HTTPS certificates signed with a DSA key, curl will refuse SFTP servers that sign only with SHA-1, and Python will refuse HTTPS servers without ECDHE": "对话和任务中的命令将无法连接到这类服务器。通过 Git 使用 Azure DevOps 和 AWS CodeCommit 时，请使用仓库的 https:// 地址。使用 Azure DevOps 时还需允许访问 dev.azure.com。Git 也将拒绝使用 DSA 密钥签名的 HTTPS 证书，curl 将拒绝仅使用 SHA-1 签名的 SFTP 服务器，Python 将拒绝不支持 ECDHE 的 HTTPS 服务器",
+    "the original value will keep working, and no end date has been set": "原有值仍然有效，尚未确定停用日期",
+    "the original key will keep working, and no end date has been set": "原有配置键仍然有效，尚未确定停用日期",
+    "the original combination will keep working (\"interactive\" with inferenceGatewayOidc is read as \"external-idp\"), and no end date has been set": "原有组合仍然有效（\"interactive\" 与 inferenceGatewayOidc 一起使用时会被识别为 \"external-idp\"），尚未确定停用日期",
+    "releases that follow 4.4212 and its hot fixes will ignore it, and a device profile that holds nothing but this setting will have no effect there, as if it were not installed. Releases from 1.52386 through 4.4212 and its hot fixes will report it as a setting they cannot read, and will count such a profile as an invalid configuration. When it is in a device profile on Windows, they also turn off WSL sessions, even where the profile allows them. 1.49585 is the last release that reads it, and it does not need it: from that release on the app presents TLS client certificates natively (Electron 44)": "4.4212 及其修补版本之后的版本会忽略此设置。仅包含此设置的设备配置文件不会生效，效果与未安装相同。从 1.52386 到 4.4212（含其修补版本），应用会报告无法读取此设置，并将仅含该设置的配置文件视为无效。在 Windows 上，这些版本还会在设备配置文件含此项时停用 WSL 会话，即使配置文件允许使用 WSL。1.49585 是最后一个读取此设置的版本，但它已不再需要该设置，因为应用从该版本起就原生支持出示 TLS 客户端证书（Electron 44）",
+    "it will not stop deletion: the retention periods set for the people under the hold will delete their idle sessions, and deleted sessions cannot be recovered. Without the hold the app will also delete its leftover local copies of their SSH and WSL sessions after 30 or 90 days, whatever the periods": "此设置将无法阻止删除。系统会按照相关人员的保留期限删除其闲置会话，删除后无法恢复。取消保留后，无论保留期限如何，应用还会在 30 天或 90 天后删除这些人员的 SSH 和 WSL 会话残留在本地的副本",
+    "releases that follow 6.28899 and its hot fixes will ignore it. Earlier releases go on reading it: without it they ask for an administrator again, and a person without administrator rights cannot then install the update. On the releases that ignore it, people without administrator rights install updates on macOS with no administrator prompt where Claude was installed from the PKG, even if this key is false. To stop updates, set disableAutoUpdates": "6.28899 及其修补版本之后的版本会忽略此设置。旧版本仍会读取它，缺少此设置时会再次要求管理员授权，非管理员将无法安装更新。在忽略此项的 macOS 版本中，如果 Claude 通过 PKG 安装，即使此配置键为 false，非管理员也可直接安装更新，无需管理员授权。如需停止更新，请设置 disableAutoUpdates"
+  }
+}

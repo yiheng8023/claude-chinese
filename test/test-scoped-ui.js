@@ -4,8 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const acorn = require('acorn');
 const { patchJsFiles, JS_LITERAL_PATCHES } = require('../core/patcher');
-const records = require('../dict/scoped-ui-zh-CN.json');
-const { scopedUiPatches, scopedSourceFiles, buildPatchGuard } = require('../core/scoped-ui');
+const { records, scopedUiPatches, scopedSourceFiles, buildPatchGuard } = require('../core/scoped-ui');
 const guard = buildPatchGuard([{ enGuard: 'a.b?[x]', zhGuard: '名称($)' }]);
 assert(!guard('axbxx'));
 assert(guard('prefix a.b?[x] suffix'));
@@ -59,3 +58,70 @@ try {
   }
   console.log(`PASS: ${records.length} scoped UI patches preserve unrelated modules and authored values, parse, repeat and restore`);
 } finally { fs.rmSync(root, { recursive: true, force: true }); }
+
+// Exercise the actual replacement expressions, including their non-Chinese branches.
+{
+  const vm = require('node:vm');
+  const [date, details, language] = require('../core/deprecation-ui').records;
+  const { labels, effects } = require('../dict/deprecation-zh-CN.json');
+  const zh = require('../dict/ion-zh-CN.json');
+  const sample = require('./fixtures/desktop-ui-19.39161.7.json');
+  const { retiredTranslations } = require('../core/catalogs');
+  for (const layer of ['shell', 'ion']) {
+    const baseline = require('../dict/catalog-retirements.json').find(x => x.clientVersion === '19.39161.4')[layer];
+    assert.deepEqual(retiredTranslations(layer, baseline.compatibleHeaderSha256s[0]), retiredTranslations(layer, baseline.headerSha256));
+  }
+  const banner = 'leowGJI2n/';
+  assert.match(sample.messages[banner].english, /some older servers/);
+  assert.match(zh[banner], /最早可能从 \{date\} 起无法连接部分旧服务器/);
+  const inputs = { when: 'within', day: 'tomorrow', hours: 5, date: 'January 5, 2027' };
+  const showDate = (locale, t) => vm.runInNewContext('({' + date.after + '})', {
+    _: inputs, p: { locale }, t, _6: () => '12:00 PM PT'
+  });
+  const day = '2027-01-05';
+  const formatted = showDate('zh-CN', day);
+  assert.equal(formatted.date, '2027年1月5日');
+  assert.equal(formatted.time, '12:00 PM PT');
+  assert.equal(formatted.hours, 5);
+  assert.equal(showDate('zh-CN', '2027-01-06T03:00:00Z').date, '2027年1月5日');
+  assert.equal(showDate('en-US', day).date, inputs.date);
+  const old = Object.keys(labels).find(s => s.startsWith('Server with only'));
+  const replacement = Object.keys(labels).find(s => s.startsWith('one with ECDHE'));
+  const warning = Object.keys(effects).find(s => s.startsWith('commands in chats'));
+  const ssh = Object.keys(effects).find(s => s.startsWith('Claude will not connect unless'));
+  const raw = {
+    groups: [{
+      heading: 'Stops working as early as January 5, 2027',
+      source: "Source: this device's own configuration (Setup)", supportEnds: day,
+      items: [
+        { path: old, use: replacement, consequence: 'If it is still present after that, ' + warning + '.' },
+        { path: 'SSH key exchange curve25519-sha256', consequence: 'Recent, example.org: ' + ssh + '.' },
+        { path: 'inferenceGatewayAutoModeServerChecks', use: 'autoModeEnabled', consequence: 'Unknown text.' }
+      ]
+    }, {
+      heading: 'Stopped working January 5, 2027 (12:00 PM PT)', supportEnds: day, items: []
+    }]
+  };
+  const clipboard = JSON.stringify(raw);
+  const view = locale => vm.runInNewContext('const ' + details.after + '; V', {
+    p: { locale }, g: raw, B: true, $: [], G1: (cache, index, value) => value, gl: (component, props) => props, j$: null
+  });
+  const localeOf = e => vm.runInNewContext('({' + language.after + '}).lang', { e });
+  const shown = view('zh-CN');
+  const group = shown.groups[0];
+  assert.equal(localeOf(shown), 'zh-CN');
+  assert.equal(group.heading, '最早于 2027年1月5日 停止支持');
+  assert.match(group.source, /本设备/);
+  assert.match(group.items[0].path, /服务器/);
+  assert.match(group.items[0].use, /HTTPS.*ECDHE/);
+  assert.match(group.items[0].consequence, /命令将无法连接.*dev\.azure\.com/);
+  assert.match(group.items[1].consequence, /^Recent, example\.org: SSH 服务器/);
+  assert.equal(group.items[2].path, raw.groups[0].items[2].path);
+  assert.equal(group.items[2].use, 'autoModeEnabled');
+  assert.equal(group.items[2].consequence, 'Unknown text.');
+  assert.match(shown.groups[1].heading, /已于 .*12:00 PM PT/);
+  assert.equal(localeOf(view('ja-JP')), 'en');
+  assert.equal(view('ja-JP').groups, raw.groups);
+  assert.equal(JSON.stringify(raw), clipboard, 'Copy report data must remain byte-for-byte unchanged');
+  console.log('PASS: localized deadline, detail view, host names, report and other locales');
+}

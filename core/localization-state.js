@@ -8,6 +8,8 @@ function localizationFingerprint() {
   for (const name of ['zh-CN.json', 'ion-zh-CN.json', 'ion-source-variants.json', 'dynamic-zh-CN.json', 'long-docs-zh-CN.json', 'scoped-ui-zh-CN.json', 'catalog-retirements.json']) {
     hash.update(name).update('\0').update(fs.readFileSync(path.join(root, 'dict', name))).update('\0');
   }
+  // Generated UI replacements include their localized labels and date formatting.
+  hash.update(JSON.stringify(require('./deprecation-ui').records));
   return { toolkitVersion: JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, dictionaryDigest: hash.digest('hex') };
 }
 

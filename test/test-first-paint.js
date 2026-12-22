@@ -48,6 +48,7 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   assert.deepEqual(await render(current, 'en-US', 'armed', local), ['New session', 0]);
   const web = { preload: { locale: 'fr-FR', responses: { base: {}, dynamic: {} }, heldMs: 100 }, elapsed: 550 };
   const wordsFile = bootstrapFiles.get('19.39161.4');
+  assert.equal(bootstrapFiles.get('19.39161.7'), wordsFile);
   const wordsSource = 'var eL=false,v3=()=>true;' + firstTrySource.replaceAll('tM', 'GE')
     .replace('r=t.responses[n.base]', 'r=t.words?Promise.resolve():t.responses[n.base]')
     .replace('e==="armed"?500', 'e==="armed"||!eL&&v3(fg.locale)!==void 0?500');

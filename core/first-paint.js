@@ -5,7 +5,8 @@ const bootstrapFile = 'shared-50-BKK4XyBa.js';
 const bootstrapFiles = new Map([
   ['19.9903.1', bootstrapFile],
   ['19.28495.1', 'shared-32-CLCvoFlx.js'],
-  ['19.39161.4', 'shared-32-BkSc86MD.js']
+  ['19.39161.4', 'shared-32-BkSc86MD.js'],
+  ['19.39161.7', 'shared-32-BkSc86MD.js']
 ]);
 const preload = 'let t=window.__I18N_CATALOG_PRELOAD__;' +
   'if(!t?.responses||t.locale!==e)return;let n=D9(e);for(let e of[n.base,n.dynamic])if(!t.responses[e])return;' +
