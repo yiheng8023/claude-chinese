@@ -1,16 +1,23 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const asar = require('@electron/asar');
 const { readMeta, baselineArtifacts, integrityRecords } = require('./asar-transaction');
 const retirements = require('../dict/catalog-retirements.json');
 const variants = require('../dict/ion-source-variants.json');
 
 // The same ID can describe different products across desktop versions.
-// Only use a revised translation for the exact English text we reviewed.
-function matchIonTranslations(english, translations) {
+// Only use a revised translation for the exact English text we reviewed, or
+// for explicit variantIds bound to a verified archive header without en-US.json.
+function matchIonTranslations(english, translations, variantIds = []) {
   const result = { ...translations };
+  const pinned = new Set(variantIds);
   for (const [id, variant] of Object.entries(variants)) {
-    if (english[id] === variant.english) result[id] = variant.translation;
+    if (Object.hasOwn(english, id)) {
+      if (english[id] === variant.english) result[id] = variant.translation;
+    } else if (pinned.has(id)) {
+      result[id] = variant.translation;
+    }
   }
   return result;
 }
@@ -57,6 +64,36 @@ function mergeTranslations(base, translated, retiredIds = [], extraIds) {
   return merged;
 }
 
+function extractArchiveIonCatalog(archive) {
+  const { collectMessages } = require('../tools/ui-coverage');
+  const entries = asar.listPackage(archive).map(file => file.replace(/\\/g, '/').replace(/^\//, ''));
+  const refEntry = entries.find(file => /^i18n\/(?!zh-CN(?:\.overrides)?\.json$)[^/]+\.json$/.test(file));
+  const activeKeys = refEntry
+    ? Object.keys(JSON.parse(asar.extractFile(archive, path.normalize(refEntry)).toString('utf8')))
+    : [];
+  const activeIdSet = new Set(activeKeys);
+  const dictionary = {};
+  const jsEntries = entries.filter(file => /^assets\/v1\/[^/]+\.js$/.test(file));
+  for (const entry of jsEntries) {
+    const source = asar.extractFile(archive, path.normalize(entry)).toString('utf8');
+    if (!source.includes('defaultMessage') && !/"[A-Za-z0-9+/]{10}"/.test(source)) continue;
+    try {
+      const messages = collectMessages(source, {}, activeIdSet);
+      for (const [id, text] of Object.entries(messages)) {
+        if (!Object.hasOwn(dictionary, id)) dictionary[id] = text;
+      }
+    } catch (_) {
+      // Skip bundles with unkeyed dynamic descriptors during best-effort source extraction.
+    }
+  }
+  return {
+    dictionary,
+    activeKeys,
+    source: `${archive} [assets/v1 defaultMessage]`,
+    scope: 'installed-client-source'
+  };
+}
+
 /** Read the matching installed English catalog, including current ASAR layouts. */
 function readOfficialCatalog(info, layer = 'ion') {
   if (!info?.resourcesPath) return null;
@@ -75,14 +112,24 @@ function readOfficialCatalog(info, layer = 'ion') {
       if (item) archive = item.source;
       if (exe) {
         const records = integrityRecords(exe.source);
-        const crypto = require('node:crypto');
         asar.uncacheAll();
         const actual = crypto.createHash('sha256').update(asar.getRawHeader(archive).headerString).digest('hex');
         if (records[archiveName] !== actual) throw new Error('英文基线备份完整性不匹配。');
       }
     }
     asar.uncacheAll();
-    return { dictionary: JSON.parse(asar.extractFile(archive, entry).toString('utf8')), source: `${archive} [${entry}]`, scope: 'installed-client' };
+    const entries = new Set(asar.listPackage(archive).map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
+    const normalizedEntry = entry.replace(/\\/g, '/');
+    if (entries.has(normalizedEntry)) {
+      return { dictionary: JSON.parse(asar.extractFile(archive, entry).toString('utf8')), source: `${archive} [${entry}]`, scope: 'installed-client' };
+    }
+    // 19.56994.1+ removed i18n/en-US.json from ion-dist.asar and ships English inline.
+    if (layer === 'ion') {
+      const sourceArchive = info.isPatched && fs.existsSync(archive + '.orig.bak') ? archive + '.orig.bak' : archive;
+      asar.uncacheAll();
+      return extractArchiveIonCatalog(sourceArchive);
+    }
+    return null;
   }
   const file = layer === 'shell' ? path.join(resources, 'en-US.json') : path.join(resources, 'ion-dist', entry);
   return fs.existsSync(file) ? { dictionary: JSON.parse(fs.readFileSync(file, 'utf8')), source: file, scope: 'installed-client' } : null;

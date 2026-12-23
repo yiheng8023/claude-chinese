@@ -11,7 +11,6 @@ const crypto = require('crypto');
 const asar = require('@electron/asar');
 const { patchShellLocale, shellWithNativeFallback } = require('./shell-locale');
 const { patchFirstPaint } = require('./first-paint');
-const { patchShellDeveloperUi } = require('./shell-developer-ui');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
@@ -500,7 +499,7 @@ const JS_LITERAL_PATCHES = [
     zhGuard: 'getSupportedCommands',
     enPattern: /(?:async function ([a-zA-Z0-9_$]+)\(\)\{return ([a-zA-Z0-9_$]+)\?\.getSupportedCommands\?\(await \2\.getSupportedCommands\(\)\)\.filter\(([a-zA-Z0-9_$]+)\):\[\]\}|\(await ([a-zA-Z0-9_$]+)\.getSupportedCommands\(\)\)\.filter\(([a-zA-Z0-9_$]+)=>\5\.scope==="cowork"\))(?!\.map\()/g,
     zhSnippet: (match, p1, p2, p3, p4, p5) => {
-      const dictStr = '{"consolidate-memory":"回顾并整理您的记忆文件——合并重复项、修正过期信息、精简索引。","context":"显示当前上下文窗口的占用情况","explain-usage":"使用通俗语言和简洁图表解释本会话的 Token 消耗去向。","schedule":"创建或更新自动运行的定时任务（例如每天、每天早上或指定时间自动执行）。","setup-claude":"引导式设置——安装匹配的插件、体验技能并连接工具。","setup-cowork":"引导式设置——安装匹配的插件、体验技能并连接工具。","design":"使用 Claude Design (claude.ai/design)：创建、导入、导出、同步与登录","docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。"}';
+      const dictStr = '{"consolidate-memory":"回顾并整理您的记忆文件——合并重复项、修正过期信息、精简索引。","context":"显示当前上下文窗口的占用情况","explain-usage":"使用通俗语言和简洁图表解释本会话的 Token 消耗去向。","schedule":"创建或更新自动运行的定时任务（例如每天、每天早上或指定时间自动执行）。","setup-claude":"引导式设置——安装匹配的插件、体验技能并连接工具。","setup-cowork":"引导式设置——安装匹配的插件、体验技能并连接工具。","design":"使用 Claude Design (claude.ai/design)：创建、导入、导出、同步与登录","docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}';
       if (p1 && p2 && p3) {
         return `async function ${p1}(){return ${p2}?.getSupportedCommands?(await ${p2}.getSupportedCommands()).filter(${p3}).map(${p3}=>{var _sm=${dictStr};var _d=${p3}.description&&${p3}.description.includes("not available")?"引导式设置——根据您的组织策略不可用。":_sm[${p3}.name];return _d?{...${p3},description:_d}:${p3}}):[]}`;
       } else if (p4 && p5) {
@@ -525,7 +524,7 @@ const JS_LITERAL_PATCHES = [
     enGuard: '.skills.map',
     zhGuard: '.skills.map',
     enPattern: /([a-zA-Z0-9_$]+)\.skills\.map\(([a-zA-Z0-9_$]+)=>\(\{name:\2\.name,description:\2\.description,argumentHint:\2\.argumentHint,/g,
-    zhSnippet: '$1.skills.map($2=>({name:$2.name,description:({"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。"}[$2.name]||$2.description),argumentHint:$2.argumentHint,',
+    zhSnippet: '$1.skills.map($2=>({name:$2.name,description:({"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}[$2.name]||$2.description),argumentHint:$2.argumentHint,',
     zhPattern: /([a-zA-Z0-9_$]+)\.skills\.map\(([a-zA-Z0-9_$]+)=>\(\{name:\2\.name,description:\(\{"docx":"[^"]+",[^}]+\}\[\2\.name\]\|\|\2\.description\),argumentHint:\2\.argumentHint,/g,
     restoreEn: '$1.skills.map($2=>({name:$2.name,description:$2.description,argumentHint:$2.argumentHint,',
     intlKey: null
@@ -535,10 +534,21 @@ const JS_LITERAL_PATCHES = [
     description: '官方云端/组织内置技能列表 (creator_type=anthropic) 前端中文简介无损映射',
     enGuard: 'creator_type',
     zhGuard: 'creator_type',
-    enPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{title:\1\.display_name\},)?)skillDescription:\1\.description,creatorType:\1\.creator_type,/g,
-    zhSnippet: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:($1.creator_type==="anthropic"&&{"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。"}[$1.name])||$1.description,creatorType:$1.creator_type,',
-    zhPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{title:\1\.display_name\},)?)skillDescription:\(\1\.creator_type==="anthropic"&&\{"docx":"[^"]+",[^}]+\}\[\1\.name\]\)\|\|\1\.description,creatorType:\1\.creator_type,/g,
+    enPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{(?:title|displayName):\1\.display_name\},){0,2})skillDescription:\1\.description,creatorType:\1\.creator_type,/g,
+    zhSnippet: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:($1.creator_type==="anthropic"&&{"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}[$1.name])||$1.description,creatorType:$1.creator_type,',
+    zhPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{(?:title|displayName):\1\.display_name\},){0,2})skillDescription:\(\1\.creator_type==="anthropic"&&\{"docx":"[^"]+",[^}]+\}\[\1\.name\]\)\|\|\1\.description,creatorType:\1\.creator_type,/g,
     restoreEn: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:$1.description,creatorType:$1.creator_type,',
+    intlKey: null
+  },
+  {
+    id: 'builtin-popover-skills-zh-description',
+    description: '侧边会话插件弹窗内置技能简介中文映射',
+    enGuard: '.skills.filter(',
+    zhGuard: '.skills.filter(',
+    enPattern: /([a-zA-Z0-9_$]+)\.skills\.filter\(([a-zA-Z0-9_$]+)\)\.map\(([a-zA-Z0-9_$]+)=>\{var ([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\(\3\.name\);return\{label:\4,description:\3\.description,onSelect:\(\)=>([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+)\(\3\.name,\1\.name\),\4,\3\.description,\3\.argumentHint\)\}\}\)/g,
+    zhSnippet: '$1.skills.filter($2).map($3=>{var $4=$5($3.name);return{label:$4,description:({"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}[$3.name]||$3.description),onSelect:()=>$6($7($3.name,$1.name),$4,$3.description,$3.argumentHint)}})',
+    zhPattern: /([a-zA-Z0-9_$]+)\.skills\.filter\(([a-zA-Z0-9_$]+)\)\.map\(([a-zA-Z0-9_$]+)=>\{var ([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\(\3\.name\);return\{label:\4,description:\(\{"docx":"[^"]+",[^}]+\}\[\3\.name\]\|\|\3\.description\),onSelect:\(\)=>([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+)\(\3\.name,\1\.name\),\4,\3\.description,\3\.argumentHint\)\}\}\)/g,
+    restoreEn: '$1.skills.filter($2).map($3=>{var $4=$5($3.name);return{label:$4,description:$3.description,onSelect:()=>$6($7($3.name,$1.name),$4,$3.description,$3.argumentHint)}})',
     intlKey: null
   },
   {
@@ -657,6 +667,9 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
       const hasEnGuard = !patch.enGuard || newContent.includes(patch.enGuard);
       const hasZhGuard = !patch.zhGuard || newContent.includes(patch.zhGuard);
       if (!hasEnGuard && !hasZhGuard) {
+        continue;
+      }
+      if (patch.anchors && !patch.anchors.every(anchor => newContent.includes(anchor))) {
         continue;
       }
 
@@ -921,19 +934,71 @@ function applyPatchDirect(options, stagedAsar = false) {
 
         if (fs.existsSync(tmpI18n)) {
           let baseIonEn = {};
+          let hasBaseIonEn = false;
           const enPath = path.join(tmpI18n, 'en-US.json');
           if (fs.existsSync(enPath)) {
             try {
               const c = fs.readFileSync(enPath, 'utf8');
-              if (isEnUsClean(c)) baseIonEn = JSON.parse(c);
+              if (isEnUsClean(c)) {
+                baseIonEn = JSON.parse(c);
+                hasBaseIonEn = true;
+              }
             } catch (e) {}
           }
-          const matched = matchIonTranslations(baseIonEn, ionZh);
+          const matched = matchIonTranslations(baseIonEn, ionZh, hasBaseIonEn ? [] : (retiredIon.variantIds || []));
           verifyPairs(baseIonEn, matched);
-          const mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids, retiredIon.extraIds);
+          let mergedIon;
+          if (hasBaseIonEn) {
+            mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids, retiredIon.extraIds);
+          } else {
+            // 19.56994.1+ removed i18n/en-US.json; keep translations referenced by any shipped locale or reviewed extraIds.
+            const refFile = fs.readdirSync(tmpI18n).find(name => name.endsWith('.json') && !name.startsWith('zh-CN'));
+            const activeKeys = refFile ? Object.keys(JSON.parse(fs.readFileSync(path.join(tmpI18n, refFile), 'utf8'))) : [];
+            const allowIds = retiredIon.extraIds
+              ? new Set([...activeKeys, ...retiredIon.extraIds])
+              : null;
+            mergedIon = {};
+            for (const [id, text] of Object.entries(matched)) {
+              if (!allowIds || allowIds.has(id)) mergedIon[id] = text;
+            }
+            if (!retiredIon.extraIds && retiredIon.ids?.length) {
+              for (const id of retiredIon.ids) delete mergedIon[id];
+            }
+          }
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.json'), JSON.stringify(mergedIon), 'utf8');
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.overrides.json'), '{}\n', 'utf8');
-          // Keep the official English catalog available as a real fallback.
+          // Keep the official English catalog untouched (never synthesize one when absent).
+
+          // 19.56994.1+ ships a separate frame-shell catalog and HTML metadata whitelist.
+          const tmpFrameShell = path.join(tmpI18n, 'frame-shell');
+          if (fs.existsSync(tmpFrameShell)) {
+            const refFrame = fs.readdirSync(tmpFrameShell).find(name => name.endsWith('.json') && !name.startsWith('zh-CN'));
+            if (refFrame) {
+              const frameKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(tmpFrameShell, refFrame), 'utf8')));
+              const frameZh = {};
+              for (const id of frameKeys) {
+                if (Object.hasOwn(mergedIon, id)) frameZh[id] = mergedIon[id];
+              }
+              const frameZhJson = JSON.stringify(frameZh);
+              fs.writeFileSync(path.join(tmpFrameShell, 'zh-CN.json'), frameZhJson, 'utf8');
+              const frameTag = getHash(frameZhJson).slice(0, 8);
+              const frameHtmlPath = path.join(tmpExtractDir, 'frame-shell.html');
+              if (fs.existsSync(frameHtmlPath)) {
+                const frameHtml = fs.readFileSync(frameHtmlPath, 'utf8');
+                const updatedHtml = frameHtml.replace(
+                  /(<meta\s+name="frame-shell-i18n"[^>]*?data-shipped=")([^"]*)("[^>]*?data-catalogs=")([^"]*)(")/,
+                  (match, p1, shipped, p3, catalogs, p5) => {
+                    const shippedList = shipped.split(',').filter(Boolean);
+                    if (!shippedList.includes('zh-CN')) shippedList.push('zh-CN');
+                    const catalogEntries = catalogs.split(',').filter(Boolean).filter(entry => !entry.startsWith('zh-CN:'));
+                    catalogEntries.push(`zh-CN:${frameTag}`);
+                    return `${p1}${shippedList.join(',')}${p3}${catalogEntries.join(',')}${p5}`;
+                  }
+                );
+                if (updatedHtml !== frameHtml) fs.writeFileSync(frameHtmlPath, updatedHtml, 'utf8');
+              }
+            }
+          }
         }
 
         if (fs.existsSync(tmpDyn)) {
@@ -1005,7 +1070,7 @@ function applyPatchDirect(options, stagedAsar = false) {
               for (const f of jsFiles) {
                 const fullF = path.join(viteBuildDir, f);
                 let content = fs.readFileSync(fullF, 'utf8');
-                const patched = patchShellLocale(patchShellDeveloperUi(content));
+                const patched = patchShellLocale(content);
                 shellLocaleMaps += patched.mapCount;
                 if (patched.content !== content) {
                   const syntax = validateJsSyntax(patched.content);

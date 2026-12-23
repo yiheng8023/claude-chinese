@@ -183,6 +183,51 @@ try {
     assert.deepEqual(archiveHashes(), originalArchives);
     for (const name of archives) assert.equal(fs.existsSync(path.join(resources, `${name}.orig.bak`)), false);
   }
+  // Exercise 19.56994.1+ layout: no i18n/en-US.json, separate frame-shell catalog & HTML metadata.
+  const modernRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-modern-layout-'));
+  try {
+    const modernRes = path.join(modernRoot, 'resources');
+    const modernIon = path.join(modernRoot, 'ion-src');
+    const modernApp = path.join(modernRoot, 'app-src');
+    fs.mkdirSync(modernRes, { recursive: true });
+    fs.mkdirSync(path.join(modernIon, 'i18n', 'dynamic'), { recursive: true });
+    fs.mkdirSync(path.join(modernIon, 'i18n', 'frame-shell'), { recursive: true });
+    fs.mkdirSync(path.join(modernIon, 'assets', 'v1'), { recursive: true });
+    fs.mkdirSync(path.join(modernApp, 'resources', 'i18n'), { recursive: true });
+    fs.mkdirSync(path.join(modernApp, '.vite', 'build'), { recursive: true });
+    fs.writeFileSync(path.join(modernApp, 'package.json'), JSON.stringify({ version: '19.56994.1' }));
+    fs.writeFileSync(path.join(modernIon, 'i18n', 'ja-JP.json'), JSON.stringify({ '1uz/I31pXU': '1M', 'REjwwA6IIq': 'Auto' }));
+    fs.writeFileSync(path.join(modernIon, 'i18n', 'dynamic', 'en-US.json'), JSON.stringify({ XPiJIxyAVt: 'Recommended' }));
+    fs.writeFileSync(path.join(modernIon, 'i18n', 'frame-shell', 'ja-JP.json'), JSON.stringify({ '1uz/I31pXU': '1M' }));
+    fs.writeFileSync(path.join(modernIon, 'frame-shell.html'), '<meta name="frame-shell-i18n" data-shipped="en-US,ja-JP" data-catalogs="ja-JP:12345678">');
+    fs.writeFileSync(path.join(modernIon, 'assets', 'v1', 'bundle.js'), 'const languages=["en-US","ja-JP"];');
+    fs.writeFileSync(path.join(modernApp, 'resources', 'i18n', 'en-US.json'), JSON.stringify({ fAfGa5kWf6: 'New Code Window' }));
+    fs.writeFileSync(path.join(modernApp, '.vite', 'build', 'index.js'), 'var DTt={en:"en-US",de:"de-DE",fr:"fr-FR",id:"id-ID"};new Set(Object.values(DTt));');
+    packAsarSync(modernIon, path.join(modernRes, 'ion-dist.asar'));
+    packAsarSync(modernApp, path.join(modernRes, 'app.asar'));
+    const modernRecords = ['app.asar', 'ion-dist.asar'].map(name =>
+      JSON.stringify({ file: 'resources\\' + name, alg: 'SHA256', value: getRawHeaderSha256(path.join(modernRes, name)) })).join(',');
+    fs.writeFileSync(path.join(modernRoot, 'claude.exe'), Buffer.concat([
+      Buffer.from('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX'), Buffer.from('\x01\x09010011011', 'binary'), Buffer.from(modernRecords)
+    ]));
+    assert.equal(applyPatch({ customPath: modernRoot }).success, true);
+    const patchedIonFiles = asar.listPackage(path.join(modernRes, 'ion-dist.asar')).map(f => f.replace(/\\/g, '/'));
+    assert(!patchedIonFiles.includes('/i18n/en-US.json'), 'Must not fabricate i18n/en-US.json on 19.56994.1+');
+    assert(patchedIonFiles.includes('/i18n/zh-CN.json'));
+    assert(patchedIonFiles.includes('/i18n/frame-shell/zh-CN.json'));
+    const patchedFrameHtml = asar.extractFile(path.join(modernRes, 'ion-dist.asar'), 'frame-shell.html').toString('utf8');
+    assert.match(patchedFrameHtml, /data-shipped="en-US,ja-JP,zh-CN"/);
+    assert.match(patchedFrameHtml, /data-catalogs="ja-JP:12345678,zh-CN:[a-f0-9]{8}"/);
+    const modernIonZh = JSON.parse(asar.extractFile(path.join(modernRes, 'ion-dist.asar'), path.join('i18n', 'zh-CN.json')));
+    assert.equal(modernIonZh.REjwwA6IIq, '模型菜单中的 Auto');
+    assert.equal(modernIonZh.AIvzlmeIFj, '用 Claude 编辑', 'Unregistered no-en-US builds must retain !inJaJP translations');
+    assert.equal(restorePatch({ customPath: modernRoot }).success, true);
+    const restoredFrameHtml = asar.extractFile(path.join(modernRes, 'ion-dist.asar'), 'frame-shell.html').toString('utf8');
+    assert(!restoredFrameHtml.includes('zh-CN'));
+  } finally {
+    fs.rmSync(modernRoot, { recursive: true, force: true });
+  }
+
   console.log('PASS: complete ASAR transaction, rollback, upgrade, restore, fallback and unpacked assets');
 } finally {
   fs.rmSync(root, { recursive: true, force: true });

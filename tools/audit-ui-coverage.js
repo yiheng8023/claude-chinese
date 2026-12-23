@@ -7,18 +7,8 @@ const { hash, validateReview, validateSources } = require('./ui-coverage');
 const { records: scoped, scopedSourceFiles } = require('../core/scoped-ui');
 const { matchIonTranslations, mergeTranslations, retiredTranslations } = require('../core/catalogs');
 const snapshots = [
-  require('../test/fixtures/desktop-ui-5.11492.json'),
-  require('../test/fixtures/desktop-ui-6.6395.json'),
-  require('../test/fixtures/desktop-ui-6.28899.json'),
   require('../test/fixtures/desktop-ui-6.28899.6.json'),
-  require('../test/fixtures/desktop-ui-18.19841.1.json'),
-  require('../test/fixtures/desktop-ui-18.35363.0.json'),
-  require('../test/fixtures/desktop-ui-18.57950.2.json'),
-  require('../test/fixtures/desktop-ui-19.9903.0.json'),
-  require('../test/fixtures/desktop-ui-19.9903.1.json'),
-  require('../test/fixtures/desktop-ui-19.28495.1.json'),
-  require('../test/fixtures/desktop-ui-19.39161.4.json'),
-  require('../test/fixtures/desktop-ui-19.39161.7.json')
+  require('../test/fixtures/desktop-ui-19.56994.1.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');
@@ -42,8 +32,14 @@ function auditUiCoverage(info = getClaudeInstallation()) {
     return validateReview(review, matchIonTranslations(english, translated), dynamic);
   });
   const reviewedFiles = new Set(reviews.flatMap(review => review.sourceFiles.map(record => record.file)));
+  const anchoredByFile = new Map();
   const byFile = new Map();
   for (const record of scoped) {
+    if (record.anchor) {
+      if (!anchoredByFile.has(record.file)) anchoredByFile.set(record.file, []);
+      anchoredByFile.get(record.file).push(record);
+      continue;
+    }
     for (const file of scopedSourceFiles(record)) {
       if (!reviewedFiles.has(file)) throw Error(`Unreviewed literal module: ${file}`);
       if (!byFile.has(file)) byFile.set(file, []);
@@ -60,21 +56,38 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   const review = reviews[index];
   const source = baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath)).find(x => x.name === 'ion-dist.asar').source;
   asar.uncacheAll();
-  // Check the exact literal contexts while the module is already in memory.
+  const seenScoped = new Set();
   const read = file => {
     const text = asar.extractFile(source, path.normalize(file)).toString('utf8');
-    for (const record of byFile.get(file) || []) {
-      if (!text.includes(record.before)) throw Error(`Scoped UI literal changed: ${record.english}`);
+    for (const record of [...(byFile.get(file) || []), ...(anchoredByFile.get(file) || [])]) {
+      const anchors = record.anchor ? (Array.isArray(record.anchor) ? record.anchor : [record.anchor]) : [];
+      if (!anchors.every(a => text.includes(a)) || !text.includes(record.before)) {
+        throw Error(`Scoped UI literal changed: ${record.english}`);
+      }
+      seenScoped.add(record);
     }
     return text;
   };
   const files = asar.listPackage(source).map(file => file.replaceAll('\\', '/').replace(/^\//, ''));
-  const english = JSON.parse(read('i18n/en-US.json'));
-  validateSources(review, read, english, files);
+  const fileSet = new Set(files);
+  const hasEnglishCatalog = fileSet.has('i18n/en-US.json');
+  const english = hasEnglishCatalog ? JSON.parse(read('i18n/en-US.json')) : {};
+  let knownIds = null;
+  if (!hasEnglishCatalog) {
+    const refEntry = files.find(file => /^i18n\/(?!zh-CN(?:\.overrides)?\.json$)[^/]+\.json$/.test(file));
+    if (refEntry) knownIds = new Set(Object.keys(JSON.parse(read(refEntry))));
+  }
+  validateSources(review, read, english, files, knownIds);
+  for (const [file, list] of anchoredByFile.entries()) {
+    if (!fileSet.has(file)) continue;
+    if (list.some(record => !seenScoped.has(record))) read(file);
+  }
   const policy = retiredTranslations('ion', hash(asar.getRawHeader(source).headerString));
   if (policy.extraIds) {
-    // Validate what will actually ship, including IDs referenced only by JS.
-    const merged = mergeTranslations(english, matchIonTranslations(english, translated), policy.ids, policy.extraIds);
+    const reviewEn = Object.fromEntries(Object.entries(review.messages).map(([id, rec]) => [id, rec.english]));
+    const effectiveEn = fileSet.has('i18n/en-US.json') ? english : reviewEn;
+    const matched = matchIonTranslations(effectiveEn, translated, policy.variantIds || []);
+    const merged = mergeTranslations(effectiveEn, matched, policy.ids, policy.extraIds);
     const dynamicEn = JSON.parse(read('i18n/dynamic/en-US.json'));
     const mergedDynamic = mergeTranslations(dynamicEn, dynamic, [], policy.dynamicExtraIds);
     validateReview(review, merged, mergedDynamic);

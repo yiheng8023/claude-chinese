@@ -14,7 +14,10 @@ function hasNativeTranslation(patch, source, en, zh, dynamicEn, dynamicZh) {
       source.includes('(' + triples.map(value => JSON.stringify(value)).join(',') + ')');
   }
   const key = patch.intlKey;
-  return Boolean(key && (patch.intlLayer === 'dynamic' ? dynamicEn[key] && dynamicZh[key] : en[key] && zh[key]));
+  if (!key) return false;
+  if (patch.intlLayer === 'dynamic') return Boolean(dynamicEn[key] && dynamicZh[key]);
+  // Builds without i18n/en-US.json still embed descriptor IDs or compiled calls in JS bundles.
+  return Boolean(zh[key] && (en[key] || source.includes(`id:"${key}"`) || source.includes(`id:'${key}'`) || source.includes(`,"${key}")`)));
 }
 
 module.exports = { hasNativeTranslation };

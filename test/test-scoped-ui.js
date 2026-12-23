@@ -10,7 +10,7 @@ assert(!guard('axbxx'));
 assert(guard('prefix a.b?[x] suffix'));
 assert(guard('名称($)') && guard('名称($)'), 'Chinese guards must match on repeated calls');
 assert(buildPatchGuard([{ enGuard: 'x' }])('y'), 'An unguarded rule must use the full scan');
-const globalRules = JS_LITERAL_PATCHES.filter(patch => !patch.files);
+const globalRules = JS_LITERAL_PATCHES.filter(patch => !patch.files && !patch.anchors);
 const globalGuard = buildPatchGuard(globalRules);
 for (const rule of globalRules) {
   assert(globalGuard(rule.enGuard) && globalGuard(rule.zhGuard), rule.id);
@@ -34,12 +34,15 @@ try {
     const before = /^(?:[\w$]+)=/.test(record.before)
       ? `const ${record.before};`
       : `const preset={${record.before}};`;
-    const source = `${before}\nconst authored=${JSON.stringify(record.english)};`;
+    const anchors = record.anchor ? (Array.isArray(record.anchor) ? record.anchor : [record.anchor]) : [];
+    const anchorStub = anchors.map(a => `/* ${a} */`).join('\n');
+    const source = `${anchorStub}\n${before}\nconst authored=${JSON.stringify(record.english)};`;
+    const unrelatedSource = `${before}\nconst authored=${JSON.stringify(record.english)};`;
     fs.writeFileSync(file, source);
     for (const extra of scopedSourceFiles(record).slice(1)) {
       fs.writeFileSync(path.join(dir, path.posix.basename(extra)), source);
     }
-    fs.writeFileSync(path.join(dir, 'unrelated.js'), source);
+    fs.writeFileSync(path.join(dir, 'unrelated.js'), unrelatedSource);
     const hits = Object.fromEntries(JS_LITERAL_PATCHES.map(p => [p.id, 0]));
     const result = patchJsFiles(dir, hits, { isAsarMode: true });
     assert.equal(result.error, null);
@@ -49,7 +52,7 @@ try {
       assert.equal(fs.readFileSync(path.join(dir, path.posix.basename(extra)), 'utf8'), translated);
     }
     assert(translated.includes(`const authored=${JSON.stringify(record.english)};`), 'Runtime/user string remains unchanged');
-    assert.equal(fs.readFileSync(path.join(dir, 'unrelated.js'), 'utf8'), source, 'Same literal in another module remains unchanged');
+    assert.equal(fs.readFileSync(path.join(dir, 'unrelated.js'), 'utf8'), unrelatedSource, 'Same literal without anchor remains unchanged');
     acorn.parse(translated, { ecmaVersion: 'latest', sourceType: 'module' });
     patchJsFiles(dir, hits, { isAsarMode: true });
     assert.equal(fs.readFileSync(file, 'utf8'), translated, 'Idempotent scoped patch');
@@ -65,15 +68,15 @@ try {
   const [date, details, language] = require('../core/deprecation-ui').records;
   const { labels, effects } = require('../dict/deprecation-zh-CN.json');
   const zh = require('../dict/ion-zh-CN.json');
-  const sample = require('./fixtures/desktop-ui-19.39161.7.json');
+  const sample = require('./fixtures/desktop-ui-19.56994.1.json');
   const { retiredTranslations } = require('../core/catalogs');
   for (const layer of ['shell', 'ion']) {
     const baseline = require('../dict/catalog-retirements.json').find(x => x.clientVersion === '19.39161.4')[layer];
     assert.deepEqual(retiredTranslations(layer, baseline.compatibleHeaderSha256s[0]), retiredTranslations(layer, baseline.headerSha256));
   }
-  const banner = 'leowGJI2n/';
+  const banner = 'W/ljABSkMS';
   assert.match(sample.messages[banner].english, /some older servers/);
-  assert.match(zh[banner], /最早可能从 \{date\} 起无法连接部分旧服务器/);
+  assert.match(zh[banner], /最早可能从 \{date\} 起，Claude 将无法连接部分旧服务器/);
   const inputs = { when: 'within', day: 'tomorrow', hours: 5, date: 'January 5, 2027' };
   const showDate = (locale, t) => vm.runInNewContext('({' + date.after + '})', {
     _: inputs, p: { locale }, t, _6: () => '12:00 PM PT'
@@ -103,8 +106,8 @@ try {
     }]
   };
   const clipboard = JSON.stringify(raw);
-  const view = locale => vm.runInNewContext('const ' + details.after + '; V', {
-    p: { locale }, g: raw, B: true, $: [], G1: (cache, index, value) => value, gl: (component, props) => props, j$: null
+  const view = locale => vm.runInNewContext('const ' + details.after + '; H', {
+    p: { locale }, g: raw, V: true, $: [], G1: (cache, index, value) => value, gl: (component, props) => props, j$: null
   });
   const localeOf = e => vm.runInNewContext('({' + language.after + '}).lang', { e });
   const shown = view('zh-CN');

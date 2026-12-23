@@ -6,20 +6,8 @@ const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
 const fixtures = [
-  require('../test/fixtures/inference-help-4.4212.json'),
-  require('../test/fixtures/inference-help-4.16336.json'),
-  require('../test/fixtures/inference-help-4.23118.json'),
-  require('../test/fixtures/inference-help-5.1231.json'),
-  require('../test/fixtures/inference-help-5.11492.json'),
-  require('../test/fixtures/inference-help-6.6395.json'),
   require('../test/fixtures/inference-help-6.28899.json'),
-  require('../test/fixtures/inference-help-18.19841.1.json'),
-  require('../test/fixtures/inference-help-18.35363.0.json'),
-  require('../test/fixtures/inference-help-18.57950.2.json'),
-  require('../test/fixtures/inference-help-19.9903.0.json'),
-  require('../test/fixtures/inference-help-19.9903.1.json'),
-  require('../test/fixtures/inference-help-19.28495.1.json'),
-  require('../test/fixtures/inference-help-19.39161.4.json')
+  require('../test/fixtures/inference-help-19.56994.1.json')
 ].flatMap(fixture => [fixture, ...(fixture.variants || []).map(variant => ({ ...fixture, ...variant }))]);
 const translations = require('../dict/long-docs-zh-CN.json');
 const hashText = text => crypto.createHash('sha256').update(text).digest('hex');

@@ -1,7 +1,8 @@
 // Only the display props are localized. Claude also serializes the original
 // report for administrators, and uses the original paths as dismissal keys.
 const dictionary = require('../dict/deprecation-zh-CN.json');
-const file = 'assets/v1/ccee75a7a-CGURHlFG.js';
+const file = 'assets/v1/ccee75a7a-DnxaD5iA.js';
+const anchor = 'sendToHostManager';
 
 // The desktop passes both YYYY-MM-DD deadlines and UTC instants. Preserve
 // calendar dates verbatim and show timed deadlines in the original PT zone.
@@ -47,18 +48,18 @@ function noticeDetails(report, dictionary, date) {
 
 const records = [
   {
-    file, english: 'Configuration notice date', translation: '配置预警日期',
+    file, anchor, english: 'Configuration notice date', translation: '配置预警日期',
     before: 'time:_6(t),..._',
     after: 'time:_6(t),...(p.locale==="zh-CN"?{..._,date:(' + noticeDate + ')(t)}:_)'
   },
   {
-    file, english: 'Configuration notice details', translation: '配置预警详情',
-    before: 'V=G1($,54,gl(j$,{groups:g.groups,serverAdvice:g.serverAdvice,headed:B}))',
-    after: 'V=G1($,54,gl(j$,{...(p.locale==="zh-CN"?(' + noticeDetails + ')(g,' +
-      JSON.stringify(dictionary) + ',' + noticeDate + '):{groups:g.groups,serverAdvice:g.serverAdvice}),headed:B}))'
+    file, anchor, english: 'Configuration notice details', translation: '配置预警详情',
+    before: 'H=G1($,55,gl(j$,{groups:g.groups,serverAdvice:g.serverAdvice,headed:V}))',
+    after: 'H=G1($,55,gl(j$,{...(p.locale==="zh-CN"?(' + noticeDetails + ')(g,' +
+      JSON.stringify(dictionary) + ',' + noticeDate + '):{groups:g.groups,serverAdvice:g.serverAdvice}),headed:V}))'
   },
   {
-    file, english: 'Configuration notice language', translation: '配置预警语言',
+    file, anchor, english: 'Configuration notice language', translation: '配置预警语言',
     before: 'lang:"en",dir:"ltr",className:"flex flex-col gap-4 py-2 text-body","data-testid":"config-deprecation-list"',
     after: 'lang:e.lang??"en",dir:"ltr",className:"flex flex-col gap-4 py-2 text-body","data-testid":"config-deprecation-list"'
   }

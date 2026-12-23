@@ -1,4 +1,4 @@
-# Claude Chinese Localization Toolkit (claude-chinese)
+# Claude Desktop Chinese Localization Toolkit
 
 <p align="center">
   <a href="https://github.com/yiheng8023/claude-chinese/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/yiheng8023/claude-chinese/ci.yml?branch=main&label=CI&logo=github" alt="CI Status"></a>
@@ -15,89 +15,36 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The supported Windows client version is **19.39161.7**.
+A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The current supported Windows client version is **19.56994.1**.
 
-> **Windows 10 / 11 (x64)** users can [download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect) and follow the [Windows quick start](#windows) to install the localization.
+> **Windows 10 / 11 (x64)**: [Download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect), then follow [Quick Start](#quick-start) to install the localization.
 
 ---
 
 ## 🌟 Key Features
 
-- **Native i18n overlays**: generate Chinese catalogs incrementally while keeping official English catalogs as fallback.
-- **Reviewed terminology**: distinguish Diff from Change and Branch from Fork; preserve configuration keys, model IDs and protocol names where appropriate.
-- **Four catalog layers**: Shell, Ion, dynamic model descriptions and foldable help. Historical translations and terminology are kept for compatibility.
-- **Expanded help checks** cover 233 third-party inference configuration help texts in the current Windows build, preserving keys, code, and links.
-- **Resilient locale registration**: recognize the main-process locale-map structure without depending on minified symbol names; fail explicitly if registration cannot be verified.
-- **Recoverable installation**: stage and verify both ASARs and the executable, then stage complete files beside each target before replacement; persist recovery records before the first write, verify full hashes after rollback, and retain matching original backups.
-- **Update detection**: verify file SHA-256, toolkit version and dictionary digest. Prefer a coherent new official installation over stale backups; reject mixed versions and unknown modifications.
-- **Actual validation**: parse ICU messages, nested arguments, format types and select branches while allowing Chinese plural grammar; syntax-check modified renderer and main-process JavaScript.
-- **Bounded scope**: no mirror client, Cowork eligibility changes, CC Switch routing changes or replacement updater. Save work and exit a running client before patching.
-
----
-
-## 🗺️ Project Scope and Structure
-
-This project localizes the client UI through four layers: native Shell menus, Ion/Web UI, dynamic model descriptions and foldable long documents. Third-party inference settings are in scope for translation; routing, credential management and account features remain with the client and existing tools such as CC Switch.
-
-This update supports the official Windows **19.39161.7** Squirrel client. Linux supports the ASAR layout in Anthropic's x64 `.deb` packages. Existing loose-resource layouts on macOS and Linux remain supported.
+- **Native i18n overlays**: generate Chinese catalogs incrementally while keeping official English or inline source messages as fallback, without fabricating a missing `i18n/en-US.json`.
+- **Multi-layer coverage**: covers native Shell menus, Ion/Web UI, the `frame-shell` standalone window shell, dynamic model descriptions, and expandable third-party inference help texts.
+- **Structural and anchor matching**: main-process locale registration, first-paint catalog priming, and scoped UI patches match stable code structures or content anchors instead of depending solely on rotating build chunk hashes and minified names.
+- **Consistent terminology and validation**: distinguishes Diff from Change and Branch from Fork, preserves configuration keys, model IDs, and protocol names, parses ICU messages and placeholders, and syntax-checks modified JavaScript.
+- **Recoverable installation**: stages and verifies target files before replacement, persists recovery records, retains matching original backups, checks file SHA-256, toolkit version, and dictionary digests, and refuses to downgrade a newer official build with stale backups.
+- **Bounded scope**: never creates a mirror client and does not alter Cowork eligibility, CC Switch routing, or the official updater.
 
 ---
 
 ## 📋 Prerequisites
 
-1. **Supported Operating Systems**:
-   - **Windows**: Windows 10 / 11 (x64). Localization supports Squirrel installations, compatible loose layouts, and independent test copies.
-   - **macOS**: macOS 12+ (Apple Silicon M-series & Intel chips)
-   - **Linux**. Supports the extracted ASAR layout from official `.deb` packages and compatible loose-resource layouts. Official `.deb` testing covers x64. See Anthropic's instructions for system requirements and downloads. [Install Claude Desktop on Linux](https://support.claude.com/en/articles/10065433-install-claude-desktop)
-2. **Node.js Runtime Environment**:
-   - **Node.js (Recommended >= 22.12.0 LTS, Minimum Compatible >= 20.x)** with `npm`.
-   - Run `node -v` to verify. If not installed, download the LTS release from [Node.js Official Website](https://nodejs.org/).
-   - ⚠️ **Engine Dependency Compatibility Note**:
-     - **Recommended Baseline (Zero Warning)**: **Node.js ≥ 22.12.0** (Node 22 LTS or Node 24+). The underlying archive dependency `@electron/asar` declares `engines.node: ">=22.12.0"`, providing a native, zero-warning installation and execution environment.
-     - **CI compatibility**: CI covers Node.js 20, 22, and 24. Below Node.js 22.12.0, dependency installation may emit `EBADENGINE` or fail with `engine-strict=true`.
-3. **Official Claude Desktop installed**. On Windows, use the Win32 (Squirrel) installer above. Its installation root is `%LOCALAPPDATA%\AnthropicClaude`. The general-purpose `ClaudeSetup.exe` and Microsoft Store can deploy MSIX, which this toolkit does not localize in place. Unified Claude combines Chat and Cowork in one interface. Windows features that depend on the virtual machine service follow Anthropic's deployment requirements. [Claude Windows deployment guide](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows) · [Desktop configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog)
+1. **Operating Systems**:
+   - **Windows**: Windows 10 / 11 (x64). Supports official Win32 (Squirrel) installations, compatible loose layouts, and independent test copies.
+   - **macOS**: macOS 12+ (Apple Silicon and Intel). Supports loose-resource layouts.
+   - **Linux**: supports the extracted ASAR layout from official x64 `.deb` packages and compatible loose-resource layouts. See [Install Claude Desktop on Linux](https://support.claude.com/en/articles/10065433-install-claude-desktop).
+2. **Node.js Runtime**:
+   - **Node.js ≥ 22.12.0 LTS** recommended (zero-warning native support); minimum compatible **Node.js ≥ 20.x** (`@electron/asar` declares `>=22.12.0`, so older versions may emit `EBADENGINE` or fail when `engine-strict=true`).
+   - Run `node -v` to verify. Download LTS releases from the [Node.js website](https://nodejs.org/).
+3. **Official Client Distribution**:
+   - On Windows, use the Win32 (Squirrel) installer above (default root `%LOCALAPPDATA%\AnthropicClaude`). MSIX builds deployed by the Microsoft Store or `ClaudeSetup.exe` are system-protected and not patched in place. See the [Claude Windows deployment guide](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows).
 
 ---
-
-Patching changes ASAR files and integrity records in the Windows executable, **invalidating the original publisher signature**. Security software or device policy may reject the operation. Electron Fuse 4 stays enabled; the toolkit does not disable protection or create a second client. Tests cover incomplete staging, replacement denial, rollback and process termination after a single file replacement. Multi-file commits are not atomic; an unfinished transaction blocks later writes and retains recovery records. Power loss, termination inside a replacement system call and concurrent external writers are outside the verified automatic rollback guarantee. Retain original backups.
-
-If the original Language menu offers Simplified or Traditional Chinese, check your usual screens and third-party inference settings first. The option added by this toolkit is **中文（中国）**.
-
-If the interface stays in English, open the account menu at the bottom left and choose **Language → 中文（中国）**. If the picker keeps loading, save your work, dismiss the picker, and press **F5** to reload. We verified this with third-party inference on Windows 19.39161.4 and 19.39161.7. The interface stayed in Chinese after a full exit and relaunch.
-
-The install scripts run `npm ci --ignore-scripts` when dependencies are missing. Before using the CLI directly for the first time, run `npm ci`, then apply the localization with `node cli.js install` or `npm run patch`.
-
-On a Windows test machine, we used Anthropic's Win32 update package to install 18.35363.0, reapplied the localization, and cold-started the Chinese interface through the existing Squirrel shortcut.
-
-We also launched a Cowork task from the unified Claude entry on Windows x64 Win32 6.6395.0 with third-party inference configured through CC Switch. The client logged successful task completion, and we verified the generated CSV row by row. This result covers the tested setup and file-generation task.
-
-The 6.28899.2 update adds 214 native shell strings, 181 interface strings, and 53 configuration help translations. It covers changes to artifact apps, third-party inference, MCP, SSH, and managed settings, and updates the module scopes for context-specific translations. Configuration help preserves the original keys, code, and links. [Desktop changelog](https://claude.com/docs/cowork/changelog#v6-28899-2) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v6-28899-2)
-
-The 6.28899.6 update adds 13 translations for new messages, the SSH session picker, and accessibility labels. It rebinds 59 context-specific translations to the current modules. The 180 reviewed configuration help texts are unchanged from 6.28899.2 and use the existing translations. [Desktop changelog](https://claude.com/docs/cowork/changelog#v6-28899-6) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v6-28899-6)
-
-The 18.19841.1 update adds 57 native Shell strings, 683 interface strings, and 75 expanded help translations for third-party inference. It updates the module scopes for 59 context-specific translations. The build bundles Claude Code 2.1.334. Self-managed SSH hosts also need this version. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-19841-1) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-19841-1)
-
-The 18.35363.0 update adds 89 native shell strings, 728 interface strings, and 18 expanded help translations. The UI translations cover search, browser settings, keyboard shortcuts, and third-party inference, as well as skipped or paused scheduled tasks, gateway request refusals, permission-mode timeouts, and SSH and WSL connection failures. That build bundles Claude Code 2.1.335. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-35363-2) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-35363-2)
-
-All three English catalogs in 18.35363.2 match 18.35363.0. This update translates 133 messages shared by both builds, including HTML preview in the Files pane, failed and blocked tool counts, session reconnects, and search states.
-
-The 18.57950.2 update covers native menus, automatic compaction, browser previews and annotations, Auto mode setup, and third-party inference settings. It translates 26 new or revised help texts and supports the new built-in skill list structure. This build bundles Claude Code 2.1.341. [Desktop changelog](https://claude.com/docs/cowork/changelog#v18-57950-2) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog#v18-57950-1)
-
-The 19.9903.0 and 19.9903.1 updates together add 146 shell strings, 1,228 UI strings, one dynamic string, and 34 third-party inference help texts. In 19.9903.1, the local Chinese interface starts loading its catalog early and waits up to two seconds before the first render. It renders as soon as the catalog is ready and can fall back to English on failure or timeout.
-
-Version 19.28495.1 updates catalog loading before the first render and translates “Start from scratch”, personalized greetings, the session permission menu, and tab reordering. It also updates third-party inference help and checks the English source when a message ID has different meanings across versions.
-
-Version 19.39161.4 translates “Recent” in the “Start from scratch” menu and “Lists in full” under the sidebar’s “Show” submenu. It also covers conditional messages for session imports, scheduled tasks, development servers, usage, and pooled budgets. This update adapts first-render loading to the new catalog format and checks 233 third-party inference help texts.
-
-Version 19.39161.7 adds 449 translations covering the “Add or manage plugins” action in the composer, connector tools, device selection, server compatibility warnings, SSH and third-party inference notices, artifact folders and sharing permissions, projects, and task check-ins. Localized notices preserve the original time zone, host names, and configuration keys. Copy report still gives administrators the original text generated by Claude. The installer preserves the built-in Simplified and Traditional Chinese shell catalogs. It adds 12 shell translations and fills 570 gaps with Simplified Chinese entries from the same build after checking their placeholders.
-
-In the account menu, **设置** (Settings) opens general settings and **配置第三方推理** (Setup) opens the separate inference configuration window. Sidebar sections let you organize sessions manually, while folders can group sessions automatically. Workspaces and environments keep distinct labels. App names and key labels such as Windows Terminal and Backspace retain their original spelling.
-
-`npm run audit:ui` checks 258 reviewed modules and 14,169 UI messages against the original source fingerprints for 19.39161.7. It covers shared modules and messages referenced only in code. When the original Win32 archives match this build, the installer skips 14,567 inactive messages and 425 superseded help texts. Account, model, and service-delivered messages depend on the runtime environment. Official feature names such as `Unified Claude` and `Ultracode` are kept in English.
-
-For upstream updates, compare the English catalogs and original UI module sources. Review dialogs, submenus, and error states by feature, and use `tools/audit-inference-help.js` to check the expanded help for third-party inference.
-
-Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and notices for the same feature now use the same Chinese term, 定时任务. The translation preserves distinctions between local and cloud tasks and between trigger types. [Claude Code scheduled tasks](https://code.claude.com/docs/en/routines)
 
 ## 🚀 Quick Start
 
@@ -105,100 +52,148 @@ Claude Code formerly called Scheduled tasks “Routines.” Labels, actions, and
 
 #### Windows
 
-1. Download and install the official Win32 edition linked above. Open Claude and check in About that you have version **19.39161.7**.
-2. Save your work and exit Claude completely, then run this project's `install.bat`. If MSIX is also installed, use `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"` to select Win32. To restore English, run `uninstall.bat` with the same `--path` if you specified one.
-3. Open Claude from the Start menu or a shortcut. Optionally run `node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup` to create a shortcut pointing to the official Squirrel launcher. Run the localization installer again after Claude updates.
+1. Install the official Win32 edition, launch it once, and verify **19.56994.1** in About.
+2. Save your work, exit Claude completely, and run `install.bat` (if MSIX is also installed, run `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"`).
+3. To restore English, exit Claude and run `uninstall.bat` (pass the same `--path` if used during installation).
+4. Launch Claude from the Start menu or its shortcut. Optionally create a shortcut pointing to the official Squirrel launcher:
+   ```bat
+   node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup
+   ```
+   Run `install.bat` again after official Claude updates.
 
 #### macOS / Linux
-- **Install Patch**: Run `bash ./install.sh` in the terminal
-- **Restore English**: Run `bash ./uninstall.sh` in the terminal
 
-For portable or manually unpacked installations, pass the actual `resources` directory with `--path`. Use the same path for installation and restoration, and quote paths that contain spaces.
+- **Install localization**: `bash ./install.sh`
+- **Restore English**: `bash ./uninstall.sh`
+
+For portable installs or manually extracted packages (including official Linux `.deb` archives), pass the actual `resources` directory with `--path` and reuse the same path for restoration:
 
 ```bash
 bash ./install.sh --path "/path/to/Claude Desktop/resources"
 bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
 ```
 
-On Linux, the resource directory in an extracted official `.deb` is usually `<extraction directory>/usr/lib/claude-desktop/resources`. Keep the `claude-desktop` executable alongside `resources` and make sure the target directory is writable. Quit the target client before running the install or restore script. For everyday use, launch `claude-desktop` from the parent of `resources`. The patch backs up and modifies `app.asar` and `ion-dist.asar`. The Linux executable stays intact. Run `node cli.js status --path "/path/to/Claude Desktop/resources"` to check the selected path and patch status.
+On Linux, the extracted `.deb` resource directory is typically `<extraction dir>/usr/lib/claude-desktop/resources`. Keep the sibling `claude-desktop` executable intact, ensure the directory is writable, and quit the client first. Only `app.asar` and `ion-dist.asar` are backed up and modified; the Linux executable stays untouched.
 
-On Ubuntu (WSL 2), the official x64 `.deb` packages **5.11492.5** and **6.28899.6** passed patch installation, native window startup, and byte-for-byte restoration. On Bazzite 45 (KDE Plasma Wayland), **6.28899.6** also displayed Chinese in third-party gateway mode and returned to the original English UI after restoration. [Bazzite test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)
+Official x64 `.deb` builds **5.11492.5** and **6.28899.6** passed installation, startup, and byte-for-byte restoration on Ubuntu (WSL 2); **6.28899.6** was also verified on Bazzite 45 (KDE Plasma Wayland). [Bazzite test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)
 
----
+### Method 2: CLI
 
-### Method 2: CLI Command Line Manager
+The install scripts run `npm ci --ignore-scripts` when dependencies are missing. Run `npm ci` once before calling the CLI directly:
 
 ```bash
-# 1. Check current client and patch status
+# Check client and localization status
 node cli.js status
 
-# 2. Run comprehensive pre-flight health checks (Node version, client paths, file locks, and ACLs)
+# Run environment preflight checks (Node version, path, running process, ACLs)
 node cli.js check
 
-# 3. Install the localization (use --path for a side-by-side Windows install or test copy)
+# Install localization (pass --path for side-by-side installs or test copies)
 node cli.js install
 
-# 4. Optionally watch the current resource directory and catalogs (rerun install.bat after a Squirrel upgrade)
+# Watch dictionaries and the active resource directory
 node cli.js watch
 
-# 5. Launch the client (uses the official entry for the Windows Squirrel build)
+# Launch the client (uses the official entry on Windows Squirrel)
 node cli.js launch
 
-# 6. Run upstream drift scan
+# Run upstream text drift detection
 node cli.js drift
 
-# 7. Restore a compatible localization target
+# Restore the original English build
 node cli.js restore
 ```
 
 ---
 
-## 🧪 Automated Testing & Quality Assurance
+## ⚠️ Important Notes and FAQ
 
-CI checks resource layouts, installation, restoration, catalogs, and source code on Windows, macOS, and Ubuntu. A local Claude installation enables additional source checks and live verification.
-
-```bash
-# Run all core automated test suites (including ASAR rollback, update and restore regressions)
-npm test
-
-# Run AST syntax integrity and crash prevention test
-npm run test:ast
-
-# Run preflight upstream compatibility matrix and code topology mutation tests
-npm run test:matrix
-
-# Run comprehensive localization consistency and ICU terminology audit
-npm run audit
-
-# Check npm advisories (fail for moderate or higher severity, or query errors)
-npm run audit:deps
-```
-
-See [package-lock.json](package-lock.json) for the resolved versions of `@electron/asar`, `glob`, and `minimatch`. Upstream dependency ranges now accept newer glob/minimatch releases, and the temporary overrides have been removed. The locked versions include fixes for GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw and [GHSA-qxr8-q827-836c](https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c). Packaging enumerates from inside the source directory so braces or brackets in parent paths are not interpreted as globs. Tests cover traversal cancellation, pattern and ignore expansion limits, long-wildcard compilation work, special directory names, archive inventories, hidden files and multiple unpacked paths; macOS/Linux CI covers symbolic links.
-
-Both regular CI and the daily sentinel run `npm run audit:deps`. `npm run audit` remains a localization audit and does not replace dependency security checks. The security check depends on the npm advisory service; query failures also block the check and do not by themselves indicate a new vulnerability.
-
-- **Dictionary Integrity (`test/verify-dict.js`)**: Verifies baseline dictionary syntax, key-value integrity, and format specs (1,368 shell test baseline keys).
-- **ICU Syntax Firewall (`test/test-icu.js`)**: Parse all messages and compare against actual installed English catalogs when available; explicitly mark missing upstream sources as skipped.
-- **Lifecycle & Anti-Downgrade Verification (`test/test-restore-cycle.js`)**: Tests isolated install -> status assertion -> double-install idempotence -> pristine restoration, plus dedicated circuit breaker assertions preventing silent upstream update overwrites.
-- **Cross-Platform Live Detector (`test/test-cross-platform-live.js`)**: Validates 0-argument system path detection and real sandbox injection/restore across Windows, macOS, and Linux runners.
-- **AST Syntax Firewall & Black-Screen Crash Prevention (`test/test-ast-syntax.js`)**: Enforces strict Node.js ESM AST integrity checks across real and sandboxed JS bundles, preventing syntax errors from reaching production.
-- **Preflight Compatibility Matrix & Mutation Testing (`tools/upstream-compatibility-matrix.js` / `npm run test:matrix`)**: Simulates extreme bundler minification mutations (variable renaming, arrow functions, Object.assign fallbacks), asserting code topology resilience against available upstream source and synthetic fixtures.
-- **Ultimate Localization Consistency Audit (`tools/ultimate-consistency-audit.js` / `npm run audit`)**: Comprehensive audit of thinking efforts, approval workflows, action verbs, Fork vs Branch disambiguation, Diff vs Change isolation, and native state machine enum integrity (8 dedicated suites), reporting detected HTML, ICU and terminology discrepancies with failing exit codes.
+- **Code signing and security**: patching modifies ASAR archives and integrity records inside the Windows executable, **invalidating the original publisher signature**. Security software or device policy may block it. Electron Fuse 4 stays enabled; keep matching original backups.
+- **Transactions and rollback scope**: files are staged and verified before replacement. Pending unfinished transactions block subsequent writes and retain recovery records. Power loss, termination mid-syscall, and concurrent external writers are outside the verified automatic rollback guarantee.
+- **Built-in Chinese locales**: if your official build already offers Simplified or Traditional Chinese in the Language menu, check whether it covers your screens and third-party inference settings first. This toolkit adds **中文（中国）** and preserves built-in Simplified and Traditional Chinese shell catalogs.
+- **Interface stays in English after install**: open the bottom-left account menu and choose **Language → 中文（中国）**. If the picker stays loading, save your work, close the picker, and press **F5** to reload.
+- **Key terminology conventions**:
+  - **设置** (Settings) opens general settings; **配置第三方推理** (Setup) opens the separate inference configuration window.
+  - Sidebar sections (分区) organize sessions manually while folders (文件夹) group them automatically; workspaces (工作区) and environments (环境) remain distinct.
+  - Code's `Routines` and `Scheduled tasks` both use `定时任务`; `Plan` maps to `计划` in permission menus and `套餐` in billing screens.
+  - Official feature names (e.g., `Unified Claude`, `Ultracode`), app names, and key labels (`Windows Terminal`, `Backspace`) stay in English.
 
 ---
 
-For a localized Windows installation or test copy, run `npm run verify:client -- "<installation root>"` to check the archives, executable integrity, original backups, English catalog bytes and fuse state.
+## 📋 Release Adaptation Notes
 
-## 🔄 Self-Evolving Pipeline
+### Current Release: 19.56994.1 (v1.3.14)
+
+- **No-`i18n/en-US.json` layout support**: `19.56994.1` removes `i18n/en-US.json` from `ion-dist.asar` (English now ships inline in JS). The toolkit extracts `defaultMessage` directly from renderer bundles for drift analysis and checks, never fabricates `en-US.json`, and keeps version-specific disambiguation via reviewed `variantIds`.
+- **`frame-shell` localization**: generates `i18n/frame-shell/zh-CN.json` and registers `zh-CN` inside `frame-shell.html` (`data-shipped` / `data-catalogs`).
+- **Resilient structural and anchor matching**: `core/first-paint.js` matches structural anchors across renamed minified symbols; `dict/scoped-ui-zh-CN.json` and `core/deprecation-ui.js` match explicit content anchors instead of brittle chunk hashes; the obsolete hidden developer-menu patch was removed.
+- **Catalog and help updates**:
+  - Shell layer adds 12 new translations (the build's native `zh-Hans.json` covers the remaining 631 gaps) and syncs `dict/en-US.base.json` to `1,381` entries.
+  - Ion UI adds **1,264** translations and updates 3 existing entries (**44,223** total keys; reviewed scope covers **133** active desktop modules / **12,742** messages), including Settings, Usage charts, Keyboard shortcuts (message formatting and side-panel tabs), search inputs, environment secrets, SSH connections, plugin connectors, split-view and change diagrams, compatibility notices, and compiled call messages absent from `ja-JP.json`; registers **63** `variantIds` and **285** `extraIds`.
+  - Expandable third-party inference help adds 30 new or revised entries (**235** total reviewed bodies), updates 4 `claude-sonnet-5` validation hints, and adds new `deprecation-zh-CN.json` notices.
+  - Updates `builtin-api-skills-zh-description` to tolerate the new `displayName` spread field, adds `builtin-popover-skills-zh-description` for the side-panel plugin popover, and adds the `draft-design-system` built-in skill description.
+  - References: [Claude Desktop changelog](https://claude.com/docs/cowork/changelog) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog).
+
+<details>
+<summary>Expand previous adaptation history (6.28899.2 – 19.39161.7)</summary>
+
+- **19.39161.7**: added 449 UI translations and 12 shell entries covering composer plugin menus, connector tools, server compatibility warnings (preserving original time zones and admin report text), artifact folders, and sharing permissions; preserved native Chinese shell catalogs and reused validated official Simplified Chinese entries for gaps.
+- **19.39161.4**: localized "Recent" under "Start from scratch", "Lists in full" under "Show", and conditional notices for session imports, scheduled tasks, dev servers, and budgets; adapted first-paint loading and reviewed 233 inference help texts.
+- **19.28495.1**: adapted first-render loading and localized "Start from scratch", personalized greetings, permission-mode submenus, and tab reordering; introduced exact-English disambiguation for reused message IDs.
+- **19.9903.0 / 19.9903.1**: added 146 shell entries, 1,228 UI entries, 1 dynamic entry, and 34 help texts; added local Chinese first-paint catalog priming (up to 2 s wait, falling back to English on failure or timeout).
+- **18.57950.2**: covered native menus, auto-compaction, browser previews/annotations, Auto mode setup, and 26 help texts; bundled Claude Code 2.1.341.
+- **18.35363.0 / 18.35363.2**: added 89 shell entries, 861 UI entries, and 18 help texts covering search, browser settings, HTML preview, blocked tool counts, and SSH/WSL connection failures.
+- **18.19841.1**: added 57 shell entries, 683 UI entries, and 75 help texts; bundled Claude Code 2.1.334.
+- **6.28899.2 / 6.28899.6**: added 214 shell entries, 194 UI entries, and 53 help texts covering artifact apps, third-party inference, MCP, SSH, and managed settings; 6.28899.6 serves as the Linux `.deb` baseline.
+
+</details>
 
 ```mermaid
 flowchart LR
-    A[Official release] --> N[Windows app updates and starts through its official entry]
-    A --> B[Compare packaged resources and release notes]
-    B --> C[Review added and changed strings, ICU and terminology]
-    C --> D[Verify resource changes and restoration in an independent copy]
+    A[Official release] --> N[Update and launch via official entry]
+    A --> B[Compare packaged assets and release notes]
+    B --> C[Translate deltas and check ICU and terminology]
+    C --> D[Verify install, launch, and byte-level restore in isolation]
 ```
+
+---
+
+## 🧪 Testing and Quality Assurance
+
+CI runs dependency auditing, the full test suite, the compatibility matrix, localization audits, and drift detection across Windows, macOS, and Ubuntu (Node.js 20.x / 22.x / 24.x). The daily sentinel runs on Windows + Node.js 22.x.
+
+```bash
+# Core test suites (dual-ASAR and no-en-US.json transaction regressions)
+npm test
+
+# AST syntax integrity and crash prevention checks
+npm run test:ast
+
+# Upstream compatibility matrix and mutation testing
+npm run test:matrix
+
+# Consistency, expandable help, and UI coverage audits
+npm run audit
+
+# Reviewed desktop module coverage check (19.56994.1: 133 modules / 12,742 messages)
+npm run audit:ui
+
+# npm dependency advisory audit (fails on moderate+ or query error)
+npm run audit:deps
+
+# Byte-level verification of an installed Windows client
+npm run verify:client -- "<installation root>"
+```
+
+See [package-lock.json](package-lock.json) for resolved versions of `@electron/asar` and transitive dependencies. `npm run audit:deps` requires access to the npm advisory service; query errors fail closed and do not by themselves indicate a vulnerability.
+
+- **Dictionary integrity (`test/verify-dict.js`)**: validates `dict/en-US.base.json` (`1,381` baseline keys) and `dict/zh-CN.json` for completeness, non-empty strings, and absence of replacement characters.
+- **ICU firewall (`test/test-icu.js`)**: parses every ICU message and compares against the installed English catalogs when available.
+- **Lifecycle and transactions (`test/test-restore-cycle.js`, `test/test-asar-lifecycle.js`, `test/test-asar-transaction.js`)**: checks install, idempotence, rollback, upgrade protection, native Chinese shell preservation, and the `19.56994.1+` layout without `i18n/en-US.json`.
+- **Cross-platform probing (`test/test-cross-platform-live.js`)**: validates auto-detection and loose-layout patching/restoration across Windows, macOS, and Linux.
+- **AST syntax firewall (`test/test-ast-syntax.js`)**: runs `node --check` in ESM mode on all modified renderer JS bundles.
+- **Compatibility matrix (`tools/upstream-compatibility-matrix.js`)**: tests minification mutations and checks active patches plus main-process locale registration.
+- **Consistency audit (`tools/ultimate-consistency-audit.js`)**: checks Effort, permission modes, action verbs, Fork/Branch and Diff/Change isolation, ICU variables, HTML tag symmetry, and state-machine enums.
 
 ---
 
@@ -206,44 +201,83 @@ flowchart LR
 
 ```text
 claude-chinese/
-├── .github/
-│   └── workflows/
-│       ├── ci.yml                    # Cross-platform (Windows/macOS/Linux) CI test pipeline
-│       └── upstream-matrix-sentinel.yml # Preflight compatibility & mutation fuzzing daily sentinel
-├── dict/                             # Core Chinese dictionaries
-│   ├── zh-CN.json                    # Shell layer translation dictionary
-│   ├── ion-zh-CN.json                # Web/Ion core UI dictionary
-│   ├── long-docs-zh-CN.json          # Full foldable deep documentation guides
-│   ├── dynamic-zh-CN.json            # Dynamic features & reasoning placeholders dictionary
-│   └── scoped-ui-zh-CN.json          # Module- and source-context-limited UI text patches
-├── core/                             # Core injection & architecture engine
-│   ├── patcher.js                    # Multi-signature long docs engine, JS whitelist & baseline healing
-│   ├── msix-detector.js              # Detects registered packages and other installation layouts
-│   ├── squirrel-installation.js      # Resolves the current app from Squirrel's local release index
-│   ├── permissions.js                # Windows ACL security permissions and elevation utility
-│   └── preflight.js                  # Comprehensive environment health checker (Node/Client/Locks)
-├── test/                             # Automated regression test suites
-│   ├── verify-dict.js                # Dictionary syntax and integrity assertions
-│   ├── test-icu.js                   # 42,000+ entries ICU placeholder and terminology protection
-│   ├── test-restore-cycle.js         # Install/restore lifecycle & silent update anti-downgrade assertions
-│   ├── test-cross-platform-live.js   # 0-argument path detection & sandbox injection tests
-│   ├── test-ast-syntax.js            # AST syntax integrity and crash prevention assertions
-│   └── test-ui-coverage.js           # Message coverage, source drift, retained text and rich-text regressions
-├── tools/                            # Automation engineering and compatibility toolchains
-│   ├── upstream-compatibility-matrix.js # Preflight multi-version compatibility matrix & mutation fuzzer
-│   ├── drift-detector.js             # Upstream text diff extraction & drift detector (scan:drift)
-│   ├── comprehensive-audit.js        # Full-dimension localization quality & technical enum audit (audit)
-│   ├── ultimate-consistency-audit.js # Global terminology, ICU variables & HTML symmetry deep audit
-│   ├── audit-ui-coverage.js          # Reviewed UI module coverage against original client sources
-│   └── compile-zh-dict.js            # Baseline incremental merge & dictionary compilation tool
-├── docs/assets/sponsoring/           # Sponsorship & community assets
-├── cli.js                            # Cross-platform CLI lifecycle entry point
-├── install.bat / install.sh          # One-click installation scripts
-├── launch.bat                        # Windows launcher script
-├── uninstall.bat / uninstall.sh      # One-click restore scripts
-├── package.json                      # Project configuration & npm scripts
-├── LICENSE                           # MIT License
-└── README.md / README.en.md          # Bilingual documentation
+├── .github/workflows/
+│   ├── ci.yml                         # Cross-platform CI test pipeline
+│   └── upstream-matrix-sentinel.yml   # Daily compatibility & security sentinel
+├── dict/                              # Localization dictionaries and retirement data
+│   ├── en-US.base.json                # Shell baseline English keys (1,381 entries)
+│   ├── zh-CN.json                     # Shell menu dictionary
+│   ├── ion-zh-CN.json                 # Web/Ion core UI & frame-shell shared dictionary
+│   ├── dynamic-zh-CN.json             # Dynamic model feature & badge dictionary
+│   ├── long-docs-zh-CN.json           # Expandable third-party inference help texts
+│   ├── scoped-ui-zh-CN.json           # Anchor-scoped UI context patches (95 rules)
+│   ├── deprecation-zh-CN.json         # Deprecation & server compatibility notice labels
+│   ├── ion-source-variants.json       # Exact-English overrides for reused message IDs
+│   └── catalog-retirements.json       # Archive retirement policies, extra IDs & help hashes
+├── core/                              # Injection, detection, and transaction engine
+│   ├── patcher.js                     # Core patch and restore engine
+│   ├── catalogs.js                    # Catalog reader, inline source extractor & variant matcher
+│   ├── asar-transaction.js            # Dual-ASAR staging, recovery records & rollback
+│   ├── file-replacement.js            # Same-directory replacement and flush verification
+│   ├── launch-lock.js                 # Launch and write mutex
+│   ├── msix-detector.js               # Cross-platform installation detector
+│   ├── squirrel-installation.js       # Windows Squirrel release index resolver
+│   ├── localization-state.js          # Toolkit version and dictionary digest fingerprint
+│   ├── localization-target.js         # Protected installation guard
+│   ├── first-paint.js                 # Structural first-paint catalog priming patch
+│   ├── scoped-ui.js                   # Anchor-scoped patch registry and fast guard
+│   ├── deprecation-ui.js              # Notice localization patch (preserves raw admin report)
+│   ├── shell-locale.js                # Main-process locale registration & native fallback
+│   ├── permissions.js                 # Windows ACL inspection and cleanup
+│   ├── preflight.js                   # Environment preflight checker
+│   ├── windows-package.js / .ps1      # Windows registered-package inspection helper
+│   ├── windows-official-repair.ps1    # Windows pending-update repair helper
+│   └── windows-shortcut.js / .ps1     # Windows shortcut creator
+├── test/                              # Automated regression suites & pruned fixtures/
+│   ├── fixtures/                      # Current 19.56994.1 and Linux 6.28899.6 snapshots
+│   ├── verify-dict.js                 # Dictionary syntax and completeness assertions
+│   ├── test-icu.js                    # ICU syntax & installed English comparison
+│   ├── test-icu-structure.js          # Nested ICU structure checks
+│   ├── test-restore-cycle.js          # Loose-layout install, idempotence & restore
+│   ├── test-cross-platform-live.js    # Cross-platform discovery & sandbox layout test
+│   ├── test-ast-syntax.js             # ESM AST syntax firewall test
+│   ├── test-asar-lifecycle.js         # ASAR lifecycle & Fuse 4 integrity test
+│   ├── test-asar-transaction.js       # Rollback, anti-downgrade & no-en-US.json layout test
+│   ├── test-asar-dependency-compat.js # @electron/asar packaging compatibility test
+│   ├── test-dependency-security.js    # glob/minimatch security regression
+│   ├── test-corrupt-archives.js       # Corrupt archive rejection test
+│   ├── test-file-replacement.js       # File replacement safety test
+│   ├── test-shell-locale.js           # Shell locale registration & native fallback test
+│   ├── test-first-paint.js            # Structural first-paint priming test
+│   ├── test-scoped-ui.js              # Anchor-scoped UI & deprecation notice test
+│   ├── test-long-docs-safety.js       # Long-document lookup & prototype safety test
+│   ├── test-reported-localization.js  # Terminology, formatting, markup & retirement test
+│   ├── test-ui-coverage.js            # AST message collection & validation test
+│   ├── test-cli-safety.js             # CLI error & protected-install guards
+│   └── test-windows-launch.js         # Windows launch, repair & shortcut test
+├── tools/                             # Audit, compatibility, and verification tools
+│   ├── upstream-compatibility-matrix.js # Compatibility matrix & mutation harness
+│   ├── drift-detector.js              # Upstream drift analyzer
+│   ├── comprehensive-audit.js         # Dictionary, HTML tag, term & ICU audit
+│   ├── ultimate-consistency-audit.js  # 8-point global consistency audit
+│   ├── audit-inference-help.js        # Expandable help source-fingerprint check
+│   ├── audit-ui-coverage.js           # Reviewed desktop module coverage check
+│   ├── ui-coverage.js                 # AST message extraction & validation library
+│   ├── icu-validator.js               # ICU parser and comparator
+│   ├── native-translation.js          # Upstream-standardized patch helper
+│   ├── verify-client.js               # Byte-level client verifier
+│   └── compile-zh-dict.js             # Shell dictionary compiler check
+├── docs/assets/sponsoring/            # Sponsorship QR assets
+├── cli.js                             # Cross-platform CLI entry point
+├── install.bat / install.sh           # Install scripts
+├── launch.bat                         # Windows launcher script
+├── uninstall.bat / uninstall.sh       # Restore scripts
+├── package.json / package-lock.json   # Package manifest and lockfile
+├── CONTRIBUTING.md                    # Contribution guide
+├── CODE_OF_CONDUCT.md                 # Code of conduct
+├── SECURITY.md                        # Security policy
+├── LICENSE                            # MIT License
+└── README.md / README.en.md           # Bilingual documentation
 ```
 
 ---
@@ -278,7 +312,7 @@ Heartfelt thanks to all developers who contribute code, report bugs, and improve
 
 ---
 
-## 📈 Star History & Community Growth
+## 📈 Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=yiheng8023/claude-chinese&type=Date)](https://star-history.com/#yiheng8023/claude-chinese&Date)
 
@@ -286,9 +320,9 @@ Heartfelt thanks to all developers who contribute code, report bugs, and improve
 
 ## ⚠️ Disclaimer & Compliance
 
-1. **Non-Official Project**: This project is an independent open-source localization utility developed by the open-source community. It is **NOT** an official product of Anthropic, PBC and is neither affiliated with nor endorsed by Anthropic, PBC or its subsidiaries.
+1. **Non-Official Project**: This project is an independent open-source localization utility developed by the community. It is **NOT** an official product of Anthropic, PBC and is neither affiliated with nor endorsed by Anthropic, PBC or its subsidiaries.
 2. **Trademark Notice**: `Claude`, `Anthropic`, `DeepSeek`, and related trademarks, product names, and copyrights are the property of their respective owners.
-3. **Authorized Personal Use**: This toolkit is provided solely for personal learning, technical research, and Chinese localization assistance. This project **DOES NOT** distribute any proprietary binary assets; all patching operations are executed locally on the user's client machine.
+3. **Authorized Personal Use**: This toolkit is provided solely for personal learning, technical research, and Chinese localization assistance. This project **DOES NOT** distribute any proprietary binary assets; all patching operations are executed locally on the user's machine.
 4. **Security & Privacy**: This project contains **ZERO** telemetry reporting, network backdoors, or credential extraction mechanisms. All source code is 100% transparent and auditable.
 
 ---

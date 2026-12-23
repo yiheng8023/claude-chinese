@@ -10,6 +10,21 @@ assert.deepEqual(collectMessages(compiled, partial), { ...partial, 'je/IrpfQzV':
 assert.deepEqual(collectMessages(compiled, {}), {}, 'Unrelated argument lists are not message tables');
 assert.deepEqual(collectMessages(compiled.replace('"server"', 'userValue'), partial), partial);
 assert.throws(() => collectMessages(compiled, { ...partial, 'je/IrpfQzV': 'Other' }), /disagreement/);
+const compiledCalls = [
+  '$Q(intl, "Product", "/EH3gvo9SF");',
+  'y4(gZ, "{tokens} <unit>input and output tokens</unit>", "PfGCRh1viD", { tokens });',
+  'l5("Local MCP servers", "7+U8x5o7v9");',
+  'cy("title", "Message formatting", "k5Th1CslJz", "code", "Format as inline code", "j76x5NLgGz");',
+  'fn(x, "remote", "isCloudRun");'
+].join('\n');
+const knownForCalls = new Set(['/EH3gvo9SF', '7+U8x5o7v9']);
+assert.deepEqual(collectMessages(compiledCalls, {}, knownForCalls), {
+  '/EH3gvo9SF': 'Product',
+  '7+U8x5o7v9': 'Local MCP servers',
+  'j76x5NLgGz': 'Format as inline code',
+  'k5Th1CslJz': 'Message formatting',
+  'PfGCRh1viD': '{tokens} <unit>input and output tokens</unit>'
+}, 'Compiled 2/3/4-arg calls and unanchored hash triple tables must be collected without matching plain identifiers');
 assert.deepEqual(actual, { known: 'Existing label', menu: 'Menu label', 'not-in-catalog': 'Unchanged UI text', template: 'Static label' });
 const review = { sourceFiles: [{ file: 'assets/v1/review.js', sha256: hash(source), ids: Object.keys(actual) }],
   messages: Object.fromEntries(Object.entries(actual).map(([id, english]) => [id, { english }])) };
@@ -60,6 +75,12 @@ const plural = { sourceFiles: [{ ...review.sourceFiles[0], ids: ['plural'] }], m
 validateReview(plural, { plural: '{count, plural, other {# 个文件}}' });
 const pluralLinks = { ...plural, messages: { plural: { english: '{count, plural, one {<link>one file</link>} other {<link># files</link>}}' } } };
 validateReview(pluralLinks, { plural: '{count, plural, other {<link># 个文件</link>}}' });
-validateReview(require('./fixtures/desktop-ui-5.11492.json'), require('../dict/ion-zh-CN.json'));
+const currentReview = require('./fixtures/desktop-ui-19.56994.1.json');
+const currentEnglish = Object.fromEntries(Object.entries(currentReview.messages).map(([id, rec]) => [id, rec.english]));
+const { matchIonTranslations } = require('../core/catalogs');
+validateReview(currentReview, matchIonTranslations(currentEnglish, require('../dict/ion-zh-CN.json')), require('../dict/dynamic-zh-CN.json'));
+const linuxReview = require('./fixtures/desktop-ui-6.28899.6.json');
+const linuxEnglish = Object.fromEntries(Object.entries(linuxReview.messages).map(([id, rec]) => [id, rec.english]));
+validateReview(linuxReview, matchIonTranslations(linuxEnglish, require('../dict/ion-zh-CN.json')), require('../dict/dynamic-zh-CN.json'));
 assert.equal(require('../dict/ion-zh-CN.json')['e/PjhY7W0C'], '复制到剪贴板（已脱敏）', 'Redacted export must describe secret masking, not generic editing');
 console.log('PASS: AST UI inventory catches unchanged omissions, unknown catalog IDs, regex quotes, English fallback and source drift');

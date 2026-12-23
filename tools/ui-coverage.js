@@ -22,25 +22,51 @@ function walk(ast, visit) {
     }
   }
 }
-function collectMessages(source, catalog = {}) {
+const ID_RE = /^[A-Za-z0-9+/]{10}$/;
+const isHashLikeId = id => ID_RE.test(id) && /[0-9+/]/.test(id) && /[A-Za-z]/.test(id) && !/^[a-z0-9]+$/.test(id);
+function calleeKey(node) {
+  if (node.callee.type === 'Identifier') return node.callee.name;
+  if (node.callee.type === 'MemberExpression' && !node.callee.computed && node.callee.property.type === 'Identifier') {
+    return `.${node.callee.property.name}`;
+  }
+  return null;
+}
+function collectMessages(source, catalog = {}, knownIds = null) {
   const ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true });
+  const isKnown = id => Object.hasOwn(catalog, id) || Boolean(knownIds?.has(id));
   const messages = new Map();
   function add(id, english) {
     if (!id || typeof english !== 'string') throw Error('Invalid source message');
-    if (messages.has(id) && messages.get(id) !== english) throw Error(`Conflicting source message: ${id}`);
     if (Object.hasOwn(catalog, id) && catalog[id] !== english) throw Error(`Catalog/source disagreement: ${id}`);
+    if (messages.has(id) && messages.get(id) !== english) throw Error(`Conflicting source message: ${id}`);
     messages.set(id, english);
   }
+  const confirmed3 = new Set();
+  const confirmed2 = new Set();
+  const confirmedTable = new Set();
+  const calls = [];
+  // 第一遍扫描：识别已由已知词典/语言包锚定的编译调用与三元组表构造函数，并收集对象字面量描述符。
   walk(ast, node => {
-    // Compiled label tables use (key, fallback, ID, ...). One recognized
-    // descriptor anchors the table even when other IDs have no catalog entry.
-    if (node.type === 'CallExpression' && node.arguments.length >= 6 && node.arguments.length % 3 === 0) {
+    if (node.type === 'CallExpression') {
+      calls.push(node);
       const args = node.arguments;
-      const isTable = args.every((arg, i) => i % 3 === 2
-        ? /^[A-Za-z0-9+/]{10}$/.test(staticText(arg) || '')
-        : staticText(arg) !== null);
-      if (isTable && args.some((arg, i) => i % 3 === 2 && Object.hasOwn(catalog, staticText(arg)))) {
-        for (let i = 2; i < args.length; i += 3) add(staticText(args[i]), staticText(args[i - 1]));
+      const name = calleeKey(node);
+      if (!name) return;
+      if (args.length >= 3 && args.length % 3 === 0) {
+        const allStr = args.every(arg => staticText(arg) !== null);
+        if (allStr && args.every((arg, i) => i % 3 !== 2 || ID_RE.test(staticText(arg))) &&
+            args.some((arg, i) => i % 3 === 2 && isKnown(staticText(arg)))) {
+          confirmedTable.add(name);
+          return;
+        }
+      }
+      if ((args.length === 3 || args.length === 4) && staticText(args[0]) === null) {
+        const eng = staticText(args[1]), id = staticText(args[2]);
+        if (eng !== null && id !== null && ID_RE.test(id) && isKnown(id)) confirmed3.add(name);
+      }
+      if (args.length === 2) {
+        const eng = staticText(args[0]), id = staticText(args[1]);
+        if (eng !== null && id !== null && ID_RE.test(id) && isKnown(id)) confirmed2.add(name);
       }
     }
     // Real descriptors can be missing from the upstream English catalog.
@@ -58,6 +84,41 @@ function collectMessages(source, catalog = {}) {
     const id = staticText(node);
     if (id !== null && Object.hasOwn(catalog, id)) add(id, catalog[id]);
   });
+  // 第二遍扫描：提取编译后的三元组表、3/4 参数调用和 2 参数调用；无 knownIds 时禁止无锚定提取以保持严格性。
+  const allowUnanchored = knownIds !== null;
+  for (const node of calls) {
+    const args = node.arguments;
+    const name = calleeKey(node);
+    if (args.length >= 3 && args.length % 3 === 0) {
+      const allStr = args.every(arg => staticText(arg) !== null);
+      const isTriples = allStr && args.every((arg, i) => i % 3 !== 2 || ID_RE.test(staticText(arg))) &&
+        args.every((arg, i) => i % 3 !== 0 || /^[A-Za-z0-9_.-]+$/.test(staticText(arg)));
+      if (isTriples) {
+        const anchored = (name && confirmedTable.has(name)) ||
+          args.some((arg, i) => i % 3 === 2 && isKnown(staticText(arg))) ||
+          (allowUnanchored && args.length >= 6 && args.filter((arg, i) => i % 3 === 2 && isHashLikeId(staticText(arg))).length >= 2);
+        if (anchored) {
+          for (let i = 2; i < args.length; i += 3) add(staticText(args[i]), staticText(args[i - 1]));
+          continue;
+        }
+      }
+    }
+    if ((args.length === 3 || args.length === 4) && staticText(args[0]) === null) {
+      const eng = staticText(args[1]), id = staticText(args[2]);
+      if (eng !== null && id !== null && ID_RE.test(id)) {
+        if (isKnown(id) || (name && confirmed3.has(name)) || (allowUnanchored && isHashLikeId(id))) {
+          add(id, eng);
+          continue;
+        }
+      }
+    }
+    if (args.length === 2) {
+      const eng = staticText(args[0]), id = staticText(args[1]);
+      if (eng !== null && id !== null && ID_RE.test(id) && (isKnown(id) || (name && confirmed2.has(name)))) {
+        add(id, eng);
+      }
+    }
+  }
   return Object.fromEntries([...messages].sort(([a], [b]) => a.localeCompare(b, 'en')));
 }
 
@@ -123,7 +184,7 @@ function validateReview(review, translated, dynamic = {}) {
   return { modules: review.sourceFiles.length, messages: Object.keys(review.messages).length,
     retainedEnglish: Object.values(review.messages).filter(x => x.retainReason).length };
 }
-function validateSources(review, readSource, catalog, files) {
+function validateSources(review, readSource, catalog, files, knownIds = null) {
   // The conditional notice also consumes non-ICU English from two data modules.
   for (const { file, sha256 } of review.noticeSources || []) {
     if (hash(readSource(file)) !== sha256) throw Error(`Notice source changed; review required: ${file}`);
@@ -134,7 +195,7 @@ function validateSources(review, readSource, catalog, files) {
     const reviewed = new Set(review.sourceFiles.map(record => record.file));
     for (const file of files) {
       if (!/^assets\/v1\/shared-[^/]+\.js$/.test(file) || reviewed.has(file)) continue;
-      if (Object.keys(collectMessages(readSource(file), catalog)).length) {
+      if (Object.keys(collectMessages(readSource(file), catalog, knownIds)).length) {
         throw Error(`Unreviewed shared UI module: ${file}`);
       }
     }
@@ -142,7 +203,7 @@ function validateSources(review, readSource, catalog, files) {
   for (const record of review.sourceFiles) {
     const source = readSource(record.file);
     if (hash(source) !== record.sha256) throw Error(`UI source changed; review required: ${record.file}`);
-    const actual = collectMessages(source, catalog);
+    const actual = collectMessages(source, catalog, knownIds);
     const ids = Object.keys(actual).sort();
     if (JSON.stringify(ids) !== JSON.stringify([...record.ids].sort())) throw Error(`UI message set changed: ${record.file}`);
     for (const [id, english] of Object.entries(actual)) {

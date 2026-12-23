@@ -61,6 +61,15 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   assert.deepEqual(await render(primed, 'en-US', 'armed', local), ['New session', 0]);
   assert.equal(patchFirstPaint(wordsFile, primed), primed);
   assert.throws(() => patchFirstPaint(wordsFile, firstTrySource), /首帧/);
+  // 19.56994.1 renames oC -> r_ and fg -> Q2 while keeping the same contract.
+  const latestFile = bootstrapFiles.get('19.56994.1');
+  const latestSource = wordsSource.replaceAll('oC', 'r_').replaceAll('fg', 'Q2') +
+    ' /* "i18n:catalog_gate" */';
+  const latestPrimed = patchFirstPaint(latestFile, latestSource);
+  assert.deepEqual(await render(latestPrimed.replaceAll('Q2', 'fg').replaceAll('r_', 'oC'), 'zh-CN', 'off_route', local), ['新建会话', 1]);
+  assert.equal(patchFirstPaint(latestFile, latestPrimed), latestPrimed);
+  // Dynamic chunk rotation must still patch via structural anchor matching.
+  assert.equal(patchFirstPaint('shared-99-Rotated.js', latestSource), latestPrimed);
   assert.deepEqual(await render(current, 'fr-FR', 'armed', web), ['fr-FR', 1]);
   assert.equal(patchFirstPaint(currentFile, current), current);
   assert.throws(() => patchFirstPaint(currentFile, firstTrySource.replace('firstTry,r', 'other,r')), /首帧/);

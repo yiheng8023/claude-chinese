@@ -1366,5 +1366,18 @@
   "yjSMcoHjzi": "This computer couldn’t download what {host} needs from {address}. Your message is saved. The app will try again later.",
   "yu9M5Zt6Tf": "The app stopped trying to connect. Your message is saved. Click to try again.",
   "zFRN6lba+A": "Last used",
-  "zgpS+2aH29": "This deletes the apps, files and settings on the emulator, including its internal storage. Anything saved to its SD card while it was running is erased too. If it is running, it will be shut down first, and afterwards it stays shut down. You can’t undo this."
+  "zgpS+2aH29": "This deletes the apps, files and settings on the emulator, including its internal storage. Anything saved to its SD card while it was running is erased too. If it is running, it will be shut down first, and afterwards it stays shut down. You can’t undo this.",
+  "I4VAZ8sSzm": "Artifact app",
+  "+E25yNWXPy": "Off for security: A Code session your organization ran could have changed “{place}”, which this server uses. Check the files there, then change the config file to use another folder, or remove the server from the config file.",
+  "2c//PRSGNg": "{host} leads to a private address, not the internet. On another network, or if whoever runs that name changes it, Claude could read and act on a different device’s pages without asking. You can remove this site under Allowed sites in Settings.",
+  "2r9S0OkSBh": "Your antivirus software blocked the file. If you trust it, allow it there, then download it again.",
+  "DpBEb/uP5E": "If this site is on a private network, it’s blocked in SSH sessions. You can copy the address into your default browser. Otherwise, check the address and your connection.",
+  "H2Nz3JToZB": "change one of its security settings",
+  "IKCyGZkin8": "{count} of your MCP servers are off because Code sessions your organization ran could have changed folders they use.",
+  "U/4z8JK2MB": "{count} of your MCP servers are off for different reasons. Open Settings to see why.",
+  "fAfGa5kWf6": "New Code Window",
+  "hBjOZpK2/A": "Your MCP server {name} is off because a Code session your organization ran could have changed a folder it uses.",
+  "jiNGTkwKN8": "Can’t open {host}",
+  "orcC+0Vbww": "Your antivirus software blocked {filename}. If you trust it, allow it there, then download it again.",
+  "pjnfqPcSWB": "Claude will change one of its security settings."
 }
