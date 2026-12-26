@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。当前 Windows 适配版本为 **19.56994.1**。
+用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。**v1.3.15** 适配 Windows **20.3155.1**。
 
 > **Windows 10 / 11（x64）** 请从 [Anthropic 下载 Claude Desktop Win32（Squirrel）版](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect)，然后按 [快速开始](#快速开始) 安装汉化。
 
@@ -52,14 +52,14 @@
 
 #### Windows
 
-1. 安装官方 Win32 版并启动一次，在“关于”中确认版本为 **19.56994.1**。
+1. 安装官方 Win32 版并启动一次，在“关于”中核对版本。先打开账户菜单中的 **Language（语言）**。如果能直接选择简体中文，请优先使用官方选项。
 2. 保存工作并完全退出 Claude，运行本项目根目录的 `install.bat`（如果同时装着 MSIX，可执行 `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"`）。
 3. 恢复官方英文时，退出 Claude 后运行 `uninstall.bat`（如安装时指定了 `--path`，请传入相同路径）。
 4. 平时通过开始菜单或原快捷方式启动；如需手动生成指向官方 Squirrel 启动入口的快捷方式，可运行：
    ```bat
    node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup
    ```
-   Claude 官方更新后，重新运行 `install.bat` 即可。
+   Claude 更新后，先核对语言菜单。如果仍需汉化，请使用适配该版本的工具重新运行 `install.bat`。
 
 #### macOS / Linux
 
@@ -122,7 +122,15 @@ node cli.js restore
 
 ## 📋 版本适配说明
 
-### 当前版本：19.56994.1（v1.3.14）
+### Windows 20.3155.1（v1.3.15）
+
+- 在官方 Squirrel 原版的第三方推理模式下，**语言菜单有 11 项，未列简体或繁体中文**。外壳随附 `zh-Hans` 和 `zh-Hant`，主界面尚未随附中文词库。其他账号和客户端请以实际菜单和 [Claude 官方语言说明](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language) 为准。
+- `node cli.js status` 分开报告外壳和主界面的中文词库。已安装汉化时，双 ASAR 版本从校验过的原版备份读取这项信息。若原版主界面已附带简体中文词库，工具会跳过安装和还原，保留原文件。
+- **界面词库新增 3,709 条，修订 17 条**。官方主界面词库新增 1,171 个键，独立窗口词库新增 105 个键，其中 103 个两者共用，现均有对应译文。同步适配首屏加载、会话权限、WSL 文件夹、插件及第三方推理配置。
+- **按需加载的界面**也纳入了核查。浏览器操作、通行密钥、人工验证、撤销提示和共享邀请等界面仅在特定条件下出现。本版核对了 41 个此类模块的 2,709 条消息，补齐其中 1,815 个键，含 3 条保留原格式的变量模板。汉化不会开启这些功能。
+- 合计审阅 205 个桌面模块、17,443 条消息和 248 篇配置说明。检查范围以原版客户端随附的资源为准，各账号实际可见的界面可能不同。
+
+### 已发布版本 v1.3.14（19.56994.1）
 
 - **适配无 `i18n/en-US.json` 新架构**：`19.56994.1` 的 `ion-dist.asar` 移除了 `i18n/en-US.json`（英文改由 JS 源码内嵌）。工具现支持从前端源码提取 `defaultMessage` 做漂移分析与校验，安装时不伪造英文目录，并结合已审阅的 `variantIds` 保留多义词区分。
 - **新增 `frame-shell` 独立窗口壳层汉化**：生成 `i18n/frame-shell/zh-CN.json` 并在 `frame-shell.html` 的 `data-shipped` / `data-catalogs` 元数据中注册 `zh-CN`。
@@ -175,7 +183,7 @@ npm run test:matrix
 # 本地化一致性、折叠说明与 UI 覆盖审计
 npm run audit
 
-# 单独校验已审阅桌面模块覆盖（19.56994.1：133 个模块 / 12,742 条消息）
+# 单独校验已审阅桌面模块覆盖（20.3155.1，205 个模块 / 17,443 条消息）
 npm run audit:ui
 
 # npm 依赖安全审计（中危及以上或查询失败返回非零）
@@ -187,7 +195,7 @@ npm run verify:client -- "<安装根目录>"
 
 `@electron/asar` 等依赖的锁定版本见 [package-lock.json](package-lock.json)。`npm run audit:deps` 依赖 npm 公告服务，若查询失败会阻断检查，并不代表发现新漏洞。
 
-- **字典完整性 (`test/verify-dict.js`)**：验证 `dict/en-US.base.json`（`1,381` 条基线）与 `dict/zh-CN.json` 结构完整、无空值且无乱码替换字符。
+- **字典完整性 (`test/verify-dict.js`)** 检查 `dict/en-US.base.json` 的 1,382 条基线和 `dict/zh-CN.json`，确保结构完整、无空值且无乱码替换字符。
 - **ICU 语法防火墙 (`test/test-icu.js`)**：解析全部词库 ICU 语法，并在存在宿主资源时对照真实英文校验占位符与分支。
 - **生命周期与事务回归 (`test/test-restore-cycle.js` / `test/test-asar-lifecycle.js` / `test/test-asar-transaction.js`)**：验证安装、幂等重装、失败回滚、升级防旧备份降级、原生简繁保留及无 `i18n/en-US.json` + `frame-shell` 新布局。
 - **跨平台探测 (`test/test-cross-platform-live.js`)**：在 Windows / macOS / Linux 验证自动探测与散装布局注入还原。
@@ -205,7 +213,7 @@ claude-chinese/
 │   ├── ci.yml                         # 跨平台 CI 自动化测试流水线
 │   └── upstream-matrix-sentinel.yml   # 每日兼容矩阵与依赖安全巡检哨兵
 ├── dict/                              # 汉化词库与退役配置
-│   ├── en-US.base.json                # 外壳层自译英文基线（1,381 条）
+│   ├── en-US.base.json                # 外壳层自译英文基线（1,382 条）
 │   ├── zh-CN.json                     # Shell 壳层中文词典
 │   ├── ion-zh-CN.json                 # Web/Ion 核心 UI 与 frame-shell 共用词典
 │   ├── dynamic-zh-CN.json             # 动态模型特性与徽标词典
@@ -234,7 +242,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows 官网待注册更新修复脚本
 │   └── windows-shortcut.js / .ps1     # Windows 快捷方式创建工具
 ├── test/                              # 自动化回归测试套件与精简快照（fixtures/）
-│   ├── fixtures/                      # 当前 19.56994.1 与 Linux 基线 6.28899.6 快照
+│   ├── fixtures/                      # 当前 20.3155.1 与 Linux 基线 6.28899.6 快照
 │   ├── verify-dict.js                 # 字典语法与完整性断言
 │   ├── test-icu.js                    # ICU 语法与宿主英文对照校验
 │   ├── test-icu-structure.js          # 嵌套 ICU 结构校验

@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The current supported Windows client version is **19.56994.1**.
+A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Release **v1.3.15** targets Windows **20.3155.1**.
 
 > **Windows 10 / 11 (x64)**: [Download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect), then follow [Quick Start](#quick-start) to install the localization.
 
@@ -52,14 +52,14 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. The
 
 #### Windows
 
-1. Install the official Win32 edition, launch it once, and verify **19.56994.1** in About.
+1. Install the official Win32 edition, open it, and check the version in About. Open **Language** in the account menu first. If Simplified Chinese is available, use the built-in option.
 2. Save your work, exit Claude completely, and run `install.bat` (if MSIX is also installed, run `install.bat --path "%LOCALAPPDATA%\AnthropicClaude"`).
 3. To restore English, exit Claude and run `uninstall.bat` (pass the same `--path` if used during installation).
 4. Launch Claude from the Start menu or its shortcut. Optionally create a shortcut pointing to the official Squirrel launcher:
    ```bat
    node cli.js shortcut --path "%LOCALAPPDATA%\AnthropicClaude" --output "%USERPROFILE%\Desktop\Claude.lnk" --no-backup
    ```
-   Run `install.bat` again after official Claude updates.
+   After a Claude update, check the language menu again. If you still need the patch, run `install.bat` from a toolkit version that supports the updated client.
 
 #### macOS / Linux
 
@@ -122,7 +122,15 @@ node cli.js restore
 
 ## 📋 Release Adaptation Notes
 
-### Current Release: 19.56994.1 (v1.3.14)
+### Windows 20.3155.1 (v1.3.15)
+
+- **Built-in languages** vary by surface. On the unmodified Squirrel build tested in third-party inference mode, the language menu offered 11 options and neither Chinese script. The shell ships `zh-Hans` and `zh-Hant` catalogs. The main interface has no bundled Chinese catalog. Check your own account menu and the [official language guide](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language).
+- **Installation and restore** both skip an original client that already ships a Simplified Chinese main interface catalog. `node cli.js status` reports the shell and main catalogs separately. On patched dual-ASAR installations it checks the verified original backups.
+- **UI dictionary changes** include 3,709 new entries and 17 corrections. Translations cover the 1,171 new main interface keys and 105 new window frame keys since the previous build. The two sets share 103 keys. Updates cover first paint, session permissions, WSL folders, plugins and third-party inference settings.
+- **On-demand UI** includes browser actions, passkeys, human verification, undo notices and sharing invitations. We reviewed 2,709 messages across 41 such modules and added 1,815 entries, including three variable templates that keep their original formatting. The patch leaves feature availability unchanged.
+- The review covers 205 desktop modules, 17,443 messages and 248 help texts bundled with the client. The screens available to each account may vary.
+
+### Published v1.3.14 (19.56994.1)
 
 - **No-`i18n/en-US.json` layout support**: `19.56994.1` removes `i18n/en-US.json` from `ion-dist.asar` (English now ships inline in JS). The toolkit extracts `defaultMessage` directly from renderer bundles for drift analysis and checks, never fabricates `en-US.json`, and keeps version-specific disambiguation via reviewed `variantIds`.
 - **`frame-shell` localization**: generates `i18n/frame-shell/zh-CN.json` and registers `zh-CN` inside `frame-shell.html` (`data-shipped` / `data-catalogs`).
@@ -175,7 +183,7 @@ npm run test:matrix
 # Consistency, expandable help, and UI coverage audits
 npm run audit
 
-# Reviewed desktop module coverage check (19.56994.1: 133 modules / 12,742 messages)
+# Reviewed desktop module coverage check (20.3155.1, 205 modules / 17,443 messages)
 npm run audit:ui
 
 # npm dependency advisory audit (fails on moderate+ or query error)
@@ -187,7 +195,7 @@ npm run verify:client -- "<installation root>"
 
 See [package-lock.json](package-lock.json) for resolved versions of `@electron/asar` and transitive dependencies. `npm run audit:deps` requires access to the npm advisory service; query errors fail closed and do not by themselves indicate a vulnerability.
 
-- **Dictionary integrity (`test/verify-dict.js`)**: validates `dict/en-US.base.json` (`1,381` baseline keys) and `dict/zh-CN.json` for completeness, non-empty strings, and absence of replacement characters.
+- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,382 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
 - **ICU firewall (`test/test-icu.js`)**: parses every ICU message and compares against the installed English catalogs when available.
 - **Lifecycle and transactions (`test/test-restore-cycle.js`, `test/test-asar-lifecycle.js`, `test/test-asar-transaction.js`)**: checks install, idempotence, rollback, upgrade protection, native Chinese shell preservation, and the `19.56994.1+` layout without `i18n/en-US.json`.
 - **Cross-platform probing (`test/test-cross-platform-live.js`)**: validates auto-detection and loose-layout patching/restoration across Windows, macOS, and Linux.
@@ -205,7 +213,7 @@ claude-chinese/
 │   ├── ci.yml                         # Cross-platform CI test pipeline
 │   └── upstream-matrix-sentinel.yml   # Daily compatibility & security sentinel
 ├── dict/                              # Localization dictionaries and retirement data
-│   ├── en-US.base.json                # Shell baseline English keys (1,381 entries)
+│   ├── en-US.base.json                # Shell baseline English keys (1,382 entries)
 │   ├── zh-CN.json                     # Shell menu dictionary
 │   ├── ion-zh-CN.json                 # Web/Ion core UI & frame-shell shared dictionary
 │   ├── dynamic-zh-CN.json             # Dynamic model feature & badge dictionary
@@ -234,7 +242,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows pending-update repair helper
 │   └── windows-shortcut.js / .ps1     # Windows shortcut creator
 ├── test/                              # Automated regression suites & pruned fixtures/
-│   ├── fixtures/                      # Current 19.56994.1 and Linux 6.28899.6 snapshots
+│   ├── fixtures/                      # Current 20.3155.1 and Linux 6.28899.6 snapshots
 │   ├── verify-dict.js                 # Dictionary syntax and completeness assertions
 │   ├── test-icu.js                    # ICU syntax & installed English comparison
 │   ├── test-icu-structure.js          # Nested ICU structure checks

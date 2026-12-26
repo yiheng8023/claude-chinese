@@ -101,7 +101,7 @@ function handlePreflight() {
 function handleStatus() {
   console.log('=== Claude 客户端状态检查 ===\n');
   const customPath = getCustomPath();
-  const info = getClaudeInstallation(customPath);
+  const info = getClaudeInstallation(customPath, { inspectOriginals: true });
 
   if (!info.installPath || !info.resourcesPath) {
     console.log(`❌ ${info.error || '未检测到已安装的 Claude 桌面客户端。'}`);
@@ -123,14 +123,18 @@ function handleStatus() {
   console.log(`📂 安装路径: ${info.installPath}`);
   console.log(`📁 资源路径: ${info.resourcesPath}`);
 
+  if (info.bundledChinese) {
+    const describe = locales => locales ? locales.join('、') || '未发现' : '无法读取';
+    const source = info.isPatched ? '原版备份' : '当前资源';
+    console.log(`📚 随附中文词库（${source}）: 桌面外壳 ${describe(info.bundledChinese.shell)}，主界面 ${describe(info.bundledChinese.ion)}`);
+  }
   if (info.hasNativeChinese) {
-    console.log('\n🎉 汉化状态: 官方原生支持 (Native Official Chinese)');
-    console.log('💡 Anthropic 官方已内置简体中文，工具包自动优雅让位。');
+    console.log('\n检测到简体中文主界面词库，工具将跳过汉化。请在账户的语言菜单中确认是否可选。');
   } else if (info.isPatched) {
     console.log('\n🟢 汉化状态: 已增量挂载汉化 (Patched - 中文界面就绪)');
     if (info.needsUpdate) console.log('⚠️ 汉化工具或词库已更新，请退出客户端后重新安装汉化。');
   } else {
-    console.log('\n🟡 汉化状态: 未汉化 / 原版英文 (Original)');
+    console.log('\n🟡 汉化状态: 未挂载本工具的汉化补丁 (Original)');
     const targetError = localizationTargetError(info);
     if (targetError) console.log(`💡 ${targetError}`);
     else {
@@ -158,6 +162,10 @@ function handleInstall() {
   }
 
   const info = preflight.info;
+  if (info.hasNativeChinese) {
+    console.log('检测到简体中文主界面词库，已跳过汉化。请在账户的语言菜单中确认是否可选。');
+    return;
+  }
   if (isClaudeRunning(info)) {
     const shouldClose = confirmCloseClient(info);
     if (!shouldClose) {
@@ -197,7 +205,7 @@ function handleInstall() {
 }
 
 function handleRestore() {
-  console.log('=== 正在还原官方英文原版 ===\n');
+  console.log('=== 正在还原官方原版 ===\n');
   const customPath = getCustomPath();
   const installation = getClaudeInstallation(customPath);
   const targetError = localizationTargetError(installation);
@@ -209,6 +217,10 @@ function handleRestore() {
   if (!installation.resourcesPath) {
     console.error(`❌ 还原失败: ${installation.error || '未找到客户端资源目录。'}`);
     process.exitCode = 1;
+    return;
+  }
+  if (installation.hasNativeChinese) {
+    console.log('检测到简体中文主界面词库，已保留原样，无需还原。');
     return;
   }
 
@@ -230,7 +242,7 @@ function handleRestore() {
   const result = restorePatch({ customPath });
 
   if (result.success) {
-    console.log('✅ 还原成功！已恢复官方英文界面。');
+    console.log(result.nativeSupported ? result.message : '✅ 还原成功！已恢复官方原版资源。');
   } else {
     console.error(`❌ 还原失败: ${result.error}`);
     process.exitCode = 1;
@@ -335,7 +347,7 @@ function handleLaunchUnlocked() {
     console.log('🚀 已通过 Squirrel 启动 Claude。');
     return;
   }
-  if (!info.isPatched || info.needsUpdate) {
+  if (!info.hasNativeChinese && (!info.isPatched || info.needsUpdate)) {
     console.log('⚡ 检测到汉化尚未挂载，正在执行静默自愈注入...');
     if (isClaudeRunning(info)) {
       console.error('❌ 客户端正在运行，请先保存工作并退出，再运行自愈启动。');
@@ -413,7 +425,7 @@ function handleWatch() {
   }
 
   // 1. 初次静默自愈注入
-  if (!info.isPatched || info.needsUpdate) {
+  if (!info.hasNativeChinese && (!info.isPatched || info.needsUpdate)) {
     console.log('⚡ 检测到当前未安装汉化，正在执行初始热注入...');
     if (isClaudeRunning(info)) {
       console.error('❌ 客户端正在运行，请先保存工作并退出，再启动监听。');
@@ -503,7 +515,7 @@ function handleWatch() {
 
   const executePatch = (reason) => {
     const current = getClaudeInstallation(customPath);
-    if (current.isPatched && !current.needsUpdate) return;
+    if (current.hasNativeChinese || (current.isPatched && !current.needsUpdate)) return;
     if (isClaudeRunning(current)) {
       console.warn('⚠️ 检测到资源变更。请保存工作并退出 Claude，然后运行 node cli.js install。使用了 --path 时请传入相同路径。');
       return;

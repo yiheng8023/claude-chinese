@@ -18,6 +18,14 @@ const compiledCalls = [
   'fn(x, "remote", "isCloudRun");'
 ].join('\n');
 const knownForCalls = new Set(['/EH3gvo9SF', '7+U8x5o7v9']);
+assert.deepEqual(collectMessages([
+  'l5("Claude files", "ciLKOe5nmN", {when: enabled});',
+  'l5("Trusted folders", "5UZ7woP+0X", {when: desktop, shownAs: alias});',
+  'l5("unrelated", "unrelated1", "literal");',
+  'other("unrelated", "unrelated2", {when: enabled});'
+].join('\n'), {}, new Set(['ciLKOe5nmN'])), {
+  ciLKOe5nmN: 'Claude files', '5UZ7woP+0X': 'Trusted folders'
+}, 'Settings rows with optional metadata must retain their conditionally displayed labels');
 assert.deepEqual(collectMessages(compiledCalls, {}, knownForCalls), {
   '/EH3gvo9SF': 'Product',
   '7+U8x5o7v9': 'Local MCP servers',
@@ -52,6 +60,24 @@ validateSources(review, () => source, catalog);
     /Unreviewed shared UI module/);
 }
 assert.throws(() => validateReview({ sourceFiles: [], messages: {} }, {}), /Empty/);
+{
+  const first = 'assets/v1/' + 'a'.repeat(48) + '-v1_12345.js';
+  const second = 'assets/v1/' + 'b'.repeat(48) + '-v2_12345.js';
+  const gate = { conditional: true, sha256: hash(source), ids: Object.keys(actual) };
+  const conditional = { ...review, requireConditionalModules: true, sourceFiles: [gate] };
+  validateReview(conditional, zh);
+  validateSources(conditional, file => file === first ? source : 'export const icon = 0;', catalog, [first, second]);
+  assert.throws(() => validateSources(conditional, () => source, catalog), /Missing source inventory/);
+  assert.throws(() => validateSources(conditional, () => source, catalog, []), /Missing conditional UI module/);
+  assert.throws(() => validateSources(conditional, () => source + ' ', catalog, [first]), /Unreviewed conditional UI module/);
+  assert.throws(() => validateSources(conditional, file => file === first ? source :
+    'format({id:"new",defaultMessage:"Conditional action"})', catalog, [first, second]), /Unreviewed conditional UI module/);
+  assert.throws(() => validateSources({ ...conditional, sourceFiles: [{ ...gate, ids: ['known'] }] },
+    () => source, catalog, [first]), /message set changed/);
+  assert.throws(() => validateSources(conditional, () => source, catalog, [first], new Set()), /catalog membership changed/);
+  assert.throws(() => validateReview({ ...conditional, requireConditionalModules: false }, zh), /Invalid UI source scope/);
+  assert.throws(() => validateReview({ ...conditional, sourceFiles: [gate, gate] }, zh), /Duplicate/);
+}
 assert.throws(() => validateReview(review, { ...zh, menu: undefined }), /Empty/);
 assert.throws(() => validateReview(review, { ...zh, menu: '   ' }), /Empty/);
 assert.throws(() => validateReview(review, { ...zh, menu: actual.menu + ' ' }), /non-Chinese/);
@@ -75,9 +101,30 @@ const plural = { sourceFiles: [{ ...review.sourceFiles[0], ids: ['plural'] }], m
 validateReview(plural, { plural: '{count, plural, other {# 个文件}}' });
 const pluralLinks = { ...plural, messages: { plural: { english: '{count, plural, one {<link>one file</link>} other {<link># files</link>}}' } } };
 validateReview(pluralLinks, { plural: '{count, plural, other {<link># 个文件</link>}}' });
-const currentReview = require('./fixtures/desktop-ui-19.56994.1.json');
+const currentReview = require('./fixtures/desktop-ui-20.3155.1.json');
+{
+  // CI without a client still has to catch an installer silently dropping JS-only keys.
+  const conditional = currentReview.sourceFiles.filter(r => r.conditional);
+  const ids = new Set(conditional.flatMap(record => record.ids));
+  const extra = new Set(require('../dict/catalog-retirements.json')
+    .find(row => row.clientVersion === currentReview.clientVersion).ion.extraIds);
+  assert(currentReview.requireConditionalModules);
+  assert.equal(conditional.length, 41);
+  assert.equal(ids.size, 2709);
+  for (const id of ids) assert.equal(extra.has(id), Boolean(currentReview.messages[id].inlineOnly), id);
+}
 const currentEnglish = Object.fromEntries(Object.entries(currentReview.messages).map(([id, rec]) => [id, rec.english]));
-const { matchIonTranslations } = require('../core/catalogs');
+const { matchIonTranslations, inlineIonTranslations } = require('../core/catalogs');
+const inline = { live: '现有标签', conditional: '条件菜单', stale: '历史条目', '+MH0VdRCHz': 'Cowork' };
+const active = new Set(['live', '+MH0VdRCHz']);
+const policy = { extraIds: ['conditional'], variantIds: ['+MH0VdRCHz'] };
+assert.deepEqual(inlineIonTranslations(active, inline, policy), {
+  live: '现有标签', conditional: '条件菜单', '+MH0VdRCHz': 'Claude'
+});
+assert.deepEqual(inlineIonTranslations(active, inline, {}), inline);
+assert.equal(inlineIonTranslations(active, inline, { extraIds: [] }).conditional, undefined);
+assert.equal(inlineIonTranslations(active, inline, { ids: ['stale'] }).stale, undefined);
+assert.equal(inline.stale, '历史条目');
 validateReview(currentReview, matchIonTranslations(currentEnglish, require('../dict/ion-zh-CN.json')), require('../dict/dynamic-zh-CN.json'));
 const linuxReview = require('./fixtures/desktop-ui-6.28899.6.json');
 const linuxEnglish = Object.fromEntries(Object.entries(linuxReview.messages).map(([id, rec]) => [id, rec.english]));

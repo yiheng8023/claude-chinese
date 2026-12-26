@@ -7,7 +7,8 @@ const bootstrapFiles = new Map([
   ['19.28495.1', 'shared-32-CLCvoFlx.js'],
   ['19.39161.4', 'shared-32-BkSc86MD.js'],
   ['19.39161.7', 'shared-32-BkSc86MD.js'],
-  ['19.56994.1', 'shared-32-D9-rIGld.js']
+  ['19.56994.1', 'shared-32-D9-rIGld.js'],
+  ['20.3155.1', 'shared-32-C1oeVz77.js']
 ]);
 const preload = 'let t=window.__I18N_CATALOG_PRELOAD__;' +
   'if(!t?.responses||t.locale!==e)return;let n=D9(e);for(let e of[n.base,n.dynamic])if(!t.responses[e])return;' +
@@ -86,7 +87,7 @@ function patchFirstPaint(file, source) {
     const patched = patchWordsFirstPaint(source);
     if (patched !== null) return patched;
   }
-  if (file === bootstrapFiles.get('19.39161.4') || file === bootstrapFiles.get('19.56994.1')) {
+  if ([...bootstrapFiles.values()].includes(file)) {
     throw Error('首帧词库加载逻辑与已核对的版本不一致，已停止安装。');
   }
   return source;

@@ -14,11 +14,21 @@ const { patchFirstPaint } = require('./first-paint');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
-const { retiredTranslations, mergeTranslations, matchIonTranslations } = require('./catalogs');
+const { retiredTranslations, mergeTranslations, matchIonTranslations, inlineIonTranslations } = require('./catalogs');
 const { validatePair, validateSyntax } = require('../tools/icu-validator');
 const { scopedUiPatches, matchesFile, buildPatchGuard } = require('./scoped-ui');
 
 const getHash = (str) => crypto.createHash('sha256').update(str).digest('hex');
+
+// Loose builds do not have an original ASAR to restore. Only replace or
+// remove files still matching an overlay we wrote. Legacy overlay installs
+// always generated all four files and predate individual catalog hashes.
+function ownsLooseCatalog(resources, file, meta) {
+  if (meta.mode !== 'incremental_overlay') return false;
+  if (!meta.catalogHashes) return true;
+  const key = path.relative(resources, file).split(path.sep).join('/');
+  return Object.hasOwn(meta.catalogHashes, key) && meta.catalogHashes[key] === getHash(fs.readFileSync(file));
+}
 
 /**
  * 借助 Node.js 子进程同步执行 ASAR 打包；从源目录枚举，避免上级路径被当成 glob。
@@ -749,11 +759,12 @@ function applyPatchUnlocked(options) {
   const info = getClaudeInstallation(options.customPath);
   const targetError = localizationTargetError(info);
   if (targetError) return { success: false, code: 'PROTECTED_INSTALLATION', error: targetError };
+  if (info.hasNativeChinese) return nativeCatalogResult(info);
   const linuxExe = linuxAsarExecutable(info.resourcesPath);
   if (info.resourcesPath && (info.platform === 'win32' || linuxExe || !options.customPath) && isClaudeRunning(info)) {
     if (!options.autoClose || !closeClaude(info) || isClaudeRunning(info)) return { success: false, error: '目标客户端仍在运行，请保存工作并退出后重试。' };
   }
-  if (info.resourcesPath && fs.existsSync(path.join(info.resourcesPath, 'ion-dist.asar')) && !info.hasNativeChinese) {
+  if (info.resourcesPath && fs.existsSync(path.join(info.resourcesPath, 'ion-dist.asar'))) {
     const winExe = path.join(path.dirname(info.resourcesPath), 'claude.exe');
     if (linuxExe) {
       if (!isLinuxExecutable(linuxExe) || !fs.existsSync(path.join(info.resourcesPath, 'app.asar'))) {
@@ -771,6 +782,13 @@ function applyPatchUnlocked(options) {
   return applyPatchDirect(options);
 }
 
+function nativeCatalogResult(info) {
+  return {
+    success: true, nativeSupported: true, info,
+    message: '检测到客户端已附带简体中文主界面词库，已保留原样。请在账户的语言菜单中确认是否可选。'
+  };
+}
+
 function applyPatchDirect(options, stagedAsar = false) {
   const info = getClaudeInstallation(options.customPath);
 
@@ -782,14 +800,7 @@ function applyPatchDirect(options, stagedAsar = false) {
   }
 
   // 1. 官方中文自动检测与优雅让位机制
-  if (info.hasNativeChinese) {
-    return {
-      success: true,
-      nativeSupported: true,
-      message: '🎉 检测到 Anthropic 官方已原生内置简体中文支持！工具包自动优雅让位，无需重复注入。',
-      info
-    };
-  }
+  if (info.hasNativeChinese) return nativeCatalogResult(info);
 
   // 2. 检查进程占用，若显式要求 autoClose 则安全关闭释放文件锁
   let processAutoClosed = false;
@@ -847,6 +858,13 @@ function applyPatchDirect(options, stagedAsar = false) {
     }
     const fileManifest = existingMeta.files || {};
 
+    const catalogHashes = {};
+    const writeLooseCatalog = (file, text) => {
+      if (fs.existsSync(file) && !ownsLooseCatalog(resDir, file, existingMeta)) return;
+      fs.writeFileSync(file, text, 'utf8');
+      catalogHashes[path.relative(resDir, file).split(path.sep).join('/')] = getHash(text);
+    };
+
     const shellZhPath = path.join(__dirname, '../dict/zh-CN.json');
     const ionZhPath = path.join(__dirname, '../dict/ion-zh-CN.json');
     const dynZhPath = path.join(__dirname, '../dict/dynamic-zh-CN.json');
@@ -901,7 +919,7 @@ function applyPatchDirect(options, stagedAsar = false) {
       const matched = zhDict === ionZh ? matchIonTranslations(baseEn, zhDict) : zhDict;
       verifyPairs(baseEn, matched);
       const merged = Object.assign({}, baseEn, matched);
-      fs.writeFileSync(path.join(targetDir, 'zh-CN.json'), JSON.stringify(merged), 'utf8');
+      writeLooseCatalog(path.join(targetDir, 'zh-CN.json'), JSON.stringify(merged));
       return merged;
     };
 
@@ -945,28 +963,21 @@ function applyPatchDirect(options, stagedAsar = false) {
               }
             } catch (e) {}
           }
-          const matched = matchIonTranslations(baseIonEn, ionZh, hasBaseIonEn ? [] : (retiredIon.variantIds || []));
-          verifyPairs(baseIonEn, matched);
           let mergedIon;
           if (hasBaseIonEn) {
+            const matched = matchIonTranslations(baseIonEn, ionZh);
+            verifyPairs(baseIonEn, matched);
             mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids, retiredIon.extraIds);
           } else {
             // 19.56994.1+ removed i18n/en-US.json; keep translations referenced by any shipped locale or reviewed extraIds.
             const refFile = fs.readdirSync(tmpI18n).find(name => name.endsWith('.json') && !name.startsWith('zh-CN'));
             const activeKeys = refFile ? Object.keys(JSON.parse(fs.readFileSync(path.join(tmpI18n, refFile), 'utf8'))) : [];
-            const allowIds = retiredIon.extraIds
-              ? new Set([...activeKeys, ...retiredIon.extraIds])
-              : null;
-            mergedIon = {};
-            for (const [id, text] of Object.entries(matched)) {
-              if (!allowIds || allowIds.has(id)) mergedIon[id] = text;
-            }
-            if (!retiredIon.extraIds && retiredIon.ids?.length) {
-              for (const id of retiredIon.ids) delete mergedIon[id];
-            }
+            mergedIon = inlineIonTranslations(activeKeys, ionZh, retiredIon);
+            verifyPairs(baseIonEn, mergedIon);
           }
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.json'), JSON.stringify(mergedIon), 'utf8');
-          fs.writeFileSync(path.join(tmpI18n, 'zh-CN.overrides.json'), '{}\n', 'utf8');
+          const overridesFile = path.join(tmpI18n, 'zh-CN.overrides.json');
+          if (!fs.existsSync(overridesFile)) fs.writeFileSync(overridesFile, '{}\n', 'utf8');
           // Keep the official English catalog untouched (never synthesize one when absent).
 
           // 19.56994.1+ ships a separate frame-shell catalog and HTML metadata whitelist.
@@ -979,9 +990,9 @@ function applyPatchDirect(options, stagedAsar = false) {
               for (const id of frameKeys) {
                 if (Object.hasOwn(mergedIon, id)) frameZh[id] = mergedIon[id];
               }
-              const frameZhJson = JSON.stringify(frameZh);
-              fs.writeFileSync(path.join(tmpFrameShell, 'zh-CN.json'), frameZhJson, 'utf8');
-              const frameTag = getHash(frameZhJson).slice(0, 8);
+              const frameFile = path.join(tmpFrameShell, 'zh-CN.json');
+              if (!fs.existsSync(frameFile)) fs.writeFileSync(frameFile, JSON.stringify(frameZh), 'utf8');
+              const frameTag = getHash(fs.readFileSync(frameFile)).slice(0, 8);
               const frameHtmlPath = path.join(tmpExtractDir, 'frame-shell.html');
               if (fs.existsSync(frameHtmlPath)) {
                 const frameHtml = fs.readFileSync(frameHtmlPath, 'utf8');
@@ -1001,7 +1012,7 @@ function applyPatchDirect(options, stagedAsar = false) {
           }
         }
 
-        if (fs.existsSync(tmpDyn)) {
+        if (fs.existsSync(tmpDyn) && !fs.existsSync(path.join(tmpDyn, 'zh-CN.json'))) {
           let baseDynEn = {};
           const dynEnPath = path.join(tmpDyn, 'en-US.json');
           if (fs.existsSync(dynEnPath)) {
@@ -1035,14 +1046,12 @@ function applyPatchDirect(options, stagedAsar = false) {
 
             // A. 注入 i18n 多语言包
             const appI18nDir = path.join(tmpAppExtract, 'resources', 'i18n');
-            if (fs.existsSync(appI18nDir)) {
+            if (fs.existsSync(appI18nDir) && !fs.existsSync(path.join(appI18nDir, 'zh-CN.json'))) {
               let baseAppZh = {};
               const appZhPath = path.join(appI18nDir, 'zh-CN.json');
               const appHansPath = path.join(appI18nDir, 'zh-Hans.json');
               const appEnPath = path.join(appI18nDir, 'en-US.json');
-              if (fs.existsSync(appZhPath)) {
-                try { baseAppZh = JSON.parse(fs.readFileSync(appZhPath, 'utf8')); } catch (_) {}
-              } else if (fs.existsSync(appEnPath)) {
+              if (fs.existsSync(appEnPath)) {
                 try {
                   const c = fs.readFileSync(appEnPath, 'utf8');
                   if (isEnUsClean(c)) baseAppZh = JSON.parse(c);
@@ -1142,7 +1151,7 @@ function applyPatchDirect(options, stagedAsar = false) {
       // 注入 Ion-Dist Web UI 层 zh-CN.json + zh-CN.overrides.json
       if (fs.existsSync(i18nDir)) {
         createIncrementalZh(i18nDir, ionZh);
-        fs.writeFileSync(path.join(i18nDir, 'zh-CN.overrides.json'), '{}\n', 'utf8');
+        writeLooseCatalog(path.join(i18nDir, 'zh-CN.overrides.json'), '{}\n');
       }
 
       // 注入 Dynamic 层 zh-CN.json
@@ -1209,6 +1218,7 @@ function applyPatchDirect(options, stagedAsar = false) {
       jsPatchedCount,
       totalEntries: Object.keys(ionZh).length,
       mode: isAsarMode ? 'asar_repack' : 'incremental_overlay',
+      ...(!isAsarMode && { catalogHashes }),
       files: fileManifest
     };
     fs.writeFileSync(metaFile, JSON.stringify(meta, null, 2), 'utf8');
@@ -1246,6 +1256,7 @@ function restorePatchUnlocked(options) {
   const info = getClaudeInstallation(options.customPath);
   const targetError = localizationTargetError(info);
   if (targetError) return { success: false, code: 'PROTECTED_INSTALLATION', error: targetError };
+  if (info.hasNativeChinese) return nativeCatalogResult(info);
   if (info.resourcesPath && (info.platform === 'win32' || linuxAsarExecutable(info.resourcesPath) || !options.customPath) && isClaudeRunning(info)) {
     if (!options.autoClose || !closeClaude(info) || isClaudeRunning(info)) return { success: false, error: '目标客户端仍在运行，请保存工作并退出后重试。' };
   }
@@ -1324,7 +1335,7 @@ function restorePatchUnlocked(options) {
     ];
 
     for (const f of filesToDelete) {
-      if (fs.existsSync(f)) {
+      if (fs.existsSync(f) && (f === metaFile || ownsLooseCatalog(resDir, f, existingMeta))) {
         fs.unlinkSync(f);
       }
     }

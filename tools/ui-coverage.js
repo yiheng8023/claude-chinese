@@ -5,6 +5,9 @@ const { validatePair } = require('./icu-validator');
 const { parse: parseIcu } = require('@formatjs/icu-messageformat-parser');
 
 const hash = source => crypto.createHash('sha256').update(source).digest('hex');
+// Match the desktop build's conditional chunks. Record content fingerprints,
+// leaving the client's private import names and selection rules out of fixtures.
+const isConditionalModule = file => /^assets\/v1\/[a-f0-9]{48}-[\w-]+\.js$/.test(file);
 function staticText(node) {
   if (node?.type === 'Literal' && typeof node.value === 'string') return node.value;
   if (node?.type === 'TemplateLiteral' && !node.expressions.length) return node.quasis[0].value.cooked;
@@ -30,6 +33,11 @@ function calleeKey(node) {
     return `.${node.callee.property.name}`;
   }
   return null;
+}
+// Settings search also compiles rows as label("text", "id", {when, shownAs, ...}).
+// The options object must not make unrelated three-string calls look like rows.
+function isLabelCall(args) {
+  return args.length === 2 || (args.length === 3 && args[2].type === 'ObjectExpression');
 }
 function collectMessages(source, catalog = {}, knownIds = null) {
   const ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true });
@@ -64,7 +72,7 @@ function collectMessages(source, catalog = {}, knownIds = null) {
         const eng = staticText(args[1]), id = staticText(args[2]);
         if (eng !== null && id !== null && ID_RE.test(id) && isKnown(id)) confirmed3.add(name);
       }
-      if (args.length === 2) {
+      if (isLabelCall(args)) {
         const eng = staticText(args[0]), id = staticText(args[1]);
         if (eng !== null && id !== null && ID_RE.test(id) && isKnown(id)) confirmed2.add(name);
       }
@@ -112,7 +120,7 @@ function collectMessages(source, catalog = {}, knownIds = null) {
         }
       }
     }
-    if (args.length === 2) {
+    if (isLabelCall(args)) {
       const eng = staticText(args[0]), id = staticText(args[1]);
       if (eng !== null && id !== null && ID_RE.test(id) && (isKnown(id) || (name && confirmed2.has(name)))) {
         add(id, eng);
@@ -144,8 +152,16 @@ function markupSignature(text) {
 function validateReview(review, translated, dynamic = {}) {
   if (!review.sourceFiles?.length || !Object.keys(review.messages || {}).length) throw Error('Empty UI review');
   const referenced = new Set();
+  const conditional = new Set();
   for (const file of review.sourceFiles) {
-    if (!/^assets\/v1\/[^/]+\.js$/.test(file.file) || !/^[a-f0-9]{64}$/.test(file.sha256) || !file.ids?.length) throw Error('Invalid UI source scope');
+    const valid = file.conditional
+      ? review.requireConditionalModules && file.conditional === true && !file.file
+      : /^assets\/v1\/[^/]+\.js$/.test(file.file);
+    if (!valid || !/^[a-f0-9]{64}$/.test(file.sha256) || !file.ids?.length) throw Error('Invalid UI source scope');
+    if (file.conditional) {
+      if (conditional.has(file.sha256)) throw Error('Duplicate conditional UI module');
+      conditional.add(file.sha256);
+    }
     for (const id of file.ids) referenced.add(id);
   }
   for (const [id, record] of Object.entries(review.messages)) {
@@ -200,15 +216,34 @@ function validateSources(review, readSource, catalog, files, knownIds = null) {
       }
     }
   }
+  const conditional = new Map();
+  if (review.requireConditionalModules) {
+    if (!files) throw Error('Missing source inventory for conditional UI review');
+    const expected = new Set(review.sourceFiles.filter(r => r.conditional).map(r => r.sha256));
+    for (const file of files) {
+      if (!isConditionalModule(file)) continue;
+      const text = readSource(file);
+      const fingerprint = hash(text);
+      if (expected.has(fingerprint)) conditional.set(fingerprint, text);
+      else if (Object.keys(collectMessages(text, catalog, knownIds)).length) {
+        throw Error('Unreviewed conditional UI module: ' + fingerprint);
+      }
+    }
+  }
   for (const record of review.sourceFiles) {
-    const source = readSource(record.file);
-    if (hash(source) !== record.sha256) throw Error(`UI source changed; review required: ${record.file}`);
+    const label = record.file || record.sha256;
+    const source = record.conditional ? conditional.get(record.sha256) : readSource(record.file);
+    if (record.conditional && source === undefined) throw Error('Missing conditional UI module: ' + label);
+    if (!record.conditional && hash(source) !== record.sha256) throw Error('UI source changed; review required: ' + label);
     const actual = collectMessages(source, catalog, knownIds);
     const ids = Object.keys(actual).sort();
-    if (JSON.stringify(ids) !== JSON.stringify([...record.ids].sort())) throw Error(`UI message set changed: ${record.file}`);
+    if (JSON.stringify(ids) !== JSON.stringify([...record.ids].sort())) throw Error('UI message set changed: ' + label);
     for (const [id, english] of Object.entries(actual)) {
       if (review.messages[id]?.english !== english) throw Error(`UI message changed: ${id}`);
+      if (record.conditional && knownIds && Boolean(review.messages[id].inlineOnly) !== !knownIds.has(id)) {
+        throw Error('Conditional UI catalog membership changed: ' + id);
+      }
     }
   }
 }
-module.exports = { collectMessages, validateReview, validateSources, hash };
+module.exports = { collectMessages, validateReview, validateSources, hash, isConditionalModule };

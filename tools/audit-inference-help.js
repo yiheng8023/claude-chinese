@@ -7,7 +7,7 @@ const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
 const fixtures = [
   require('../test/fixtures/inference-help-6.28899.json'),
-  require('../test/fixtures/inference-help-19.56994.1.json')
+  require('../test/fixtures/inference-help-20.3155.1.json')
 ].flatMap(fixture => [fixture, ...(fixture.variants || []).map(variant => ({ ...fixture, ...variant }))]);
 const translations = require('../dict/long-docs-zh-CN.json');
 const hashText = text => crypto.createHash('sha256').update(text).digest('hex');

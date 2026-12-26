@@ -9,7 +9,7 @@
 ### 1. 提交新词条或校对翻译
 
 - **词库结构说明**：
-  - `dict/en-US.base.json`：Shell 壳层自译英文基线（`1,381` 条）。
+  - `dict/en-US.base.json` 保存桌面外壳自译英文基线（1,382 条）。
   - `dict/zh-CN.json`：Electron Shell 原生菜单、托盘与虚拟机会话等词条（切勿将官方 `zh-Hans.json` 译文复制入库）。
   - `dict/ion-zh-CN.json`：Web/Ion 核心界面、设置、文件预览、右键菜单与 `frame-shell` 独立窗口壳层共用词条。
   - `dict/dynamic-zh-CN.json`：模型思考（Thinking）、推理强度徽标等动态特性词条。
@@ -48,7 +48,11 @@ npm run scan:drift
 
 宿主维护还需核查官方产品日志与真实客户端界面。无宿主的 CI 使用隔离快照；快照测试不能替代实机验收。
 
-`test/fixtures/` 当前保留两个自包含基线快照：最新 Windows 客户端 `19.56994.1`（`desktop-ui-19.56994.1.json`、`inference-help-19.56994.1.json`）与 Linux `.deb` 实测基线 `6.28899.6`（`desktop-ui-6.28899.6.json`、`inference-help-6.28899.json`）。`19.56994.1` 起官方移除了 `i18n/en-US.json`，维护快照时请使用 `tools/ui-coverage.js` 的 `collectMessages` 直接从原版归档 `assets/v1/*.js` 提取 `defaultMessage`、三元组编译表及 2/3/4 参数编译调用，核对源码指纹、`requireSharedModules`、`noticeSources` 与 `anchor` 后再运行全部测试与实机校验。
+宿主更新后，先检查未打补丁的客户端在当前账户模式下提供哪些语言。再用 `node cli.js status` 分别核对外壳和主界面。外壳的 `zh-Hans`、`zh-Hant`、Chromium 语言包及语言名称表都不能单独证明用户能选中文。核对补丁时请确认原有语言文件逐字节保留，且安装、还原都不会覆盖原版简体中文主界面词库。
+
+`test/fixtures/` 当前保留 Windows 客户端 `20.3155.1`（`desktop-ui-20.3155.1.json`、`inference-help-20.3155.1.json`）与 Linux `.deb` 实测基线 `6.28899.6`（`desktop-ui-6.28899.6.json`、`inference-help-6.28899.json`）两组自包含快照。`19.56994.1` 起官方移除了 `i18n/en-US.json`，维护快照时请使用 `tools/ui-coverage.js` 的 `collectMessages` 直接从原版归档 `assets/v1/*.js` 提取 `defaultMessage`、三元组编译表及 2/3/4 参数编译调用，核对源码指纹、`requireSharedModules`、`noticeSources` 与 `anchor` 后再运行全部测试与实机校验。
+
+对按需加载的模块启用 `requireConditionalModules`。使用 `isConditionalModule` 遍历原版资源，对含界面消息的模块只登记 `conditional: true`、内容 SHA-256 和完整键列表。消息正文与其他模块去重，缺少官方主词库对应项的键要标注 `inlineOnly` 并核对当版 `ion.extraIds`。仅含变量或符号的原文需给出 `retainReason`。不要将功能开关配置写入快照。装到独立副本后，核对 `audit:ui` 的源码和安装词库检查结果，并确认按需加载的脚本与原版逐字节相同。
 
 ---
 

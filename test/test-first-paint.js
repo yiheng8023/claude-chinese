@@ -68,6 +68,11 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   const latestPrimed = patchFirstPaint(latestFile, latestSource);
   assert.deepEqual(await render(latestPrimed.replaceAll('Q2', 'fg').replaceAll('r_', 'oC'), 'zh-CN', 'off_route', local), ['新建会话', 1]);
   assert.equal(patchFirstPaint(latestFile, latestPrimed), latestPrimed);
+  const v20File = bootstrapFiles.get('20.3155.1');
+  assert.equal(v20File, 'shared-32-C1oeVz77.js');
+  assert.equal(patchFirstPaint(v20File, latestSource), latestPrimed);
+  assert.equal(patchFirstPaint(v20File, latestPrimed), latestPrimed);
+  assert.throws(() => patchFirstPaint(v20File, latestSource.replace('firstTry,r', 'other,r')), /首帧/);
   // Dynamic chunk rotation must still patch via structural anchor matching.
   assert.equal(patchFirstPaint('shared-99-Rotated.js', latestSource), latestPrimed);
   assert.deepEqual(await render(current, 'fr-FR', 'armed', web), ['fr-FR', 1]);

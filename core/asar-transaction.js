@@ -175,6 +175,8 @@ function applyAsarTransaction(info, options, applyStaged) {
     verifyIntegrity(stageRes, path.join(stage, 'claude.exe'));
     const result = applyStaged({ ...options, customPath: stage, autoClose: false });
     if (!result.success) return result;
+    // A skipped patch must never create metadata or rotate recovery files.
+    if (result.nativeSupported) return { ...result, info };
     verifyIntegrity(stageRes, path.join(stage, 'claude.exe'));
     const meta = readMeta(stageRes);
     meta.version = info.version;

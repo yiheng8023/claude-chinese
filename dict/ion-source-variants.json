@@ -1,7 +1,7 @@
 {
   "+9vYUSkAfk": {
     "english": "{taskCount, plural, one {# session has a task} other {# sessions have tasks}} that may also be deleted.",
-    "translation": "{taskCount, plural, one {# 个会话包含 任务} other {# 个会话包含 任务}}，这些任务也可能被删除。"
+    "translation": "{taskCount, plural, other {# 个会话包含任务}}，这些任务也可能被删除。"
   },
   "+MH0VdRCHz": {
     "english": "Claude",
@@ -13,7 +13,7 @@
   },
   "+bt9+eulkK": {
     "english": "The VM isn’t connected. It may still be starting up.",
-    "translation": "任务 虚拟机未连接，可能仍在启动中。"
+    "translation": "虚拟机尚未连接，可能仍在启动中。"
   },
   "+d/ZHiTBCA": {
     "english": "Couldn’t load Claude. Check your connection and try again.",
@@ -25,7 +25,7 @@
   },
   "/vyAevbknR": {
     "english": "Start a task once to set it up, then open this file again.",
-    "translation": "启动一次 任务以完成设置，然后重新打开此文件。"
+    "translation": "请先启动一次任务以完成设置，然后重新打开此文件。"
   },
   "/xtcJzrGDc": {
     "english": "Claude in the cloud is turned off for your role. Ask your admin if you need it back.",
@@ -37,7 +37,7 @@
   },
   "0VJ03441aq": {
     "english": "The VM didn’t respond.",
-    "translation": "任务 虚拟机没有响应。"
+    "translation": "虚拟机未响应。"
   },
   "0kNsW2IlRC": {
     "english": "Terminals in your {orgName} sessions will close, and running Claude Code sessions and tasks may stop. Unsent chat, Code, and Claude drafts will be deleted.",
@@ -109,7 +109,7 @@
   },
   "7BkU20KRFT": {
     "english": "Claude’s workspace requires Windows 10 build 2004 or later. Update your operating system to use this feature.",
-    "translation": "Claude 工作区 需要 Windows 10 版本 2004 或更高版本。请更新操作系统以使用此功能。"
+    "translation": "Claude 工作区需要 Windows 10 版本 2004 或更高版本。请更新操作系统以使用此功能。"
   },
   "8atvXi6YHL": {
     "english": "Bring a project you made in Chat over to Claude.",
@@ -185,7 +185,7 @@
   },
   "FUSut23kcP": {
     "english": "Claude’s workspace requires a newer Linux distribution. Update your operating system to use this feature.",
-    "translation": "Claude 工作区 需要更新的 Linux 发行版。请更新你的操作系统以使用此功能。"
+    "translation": "Claude 工作区需要更新的 Linux 发行版。请更新操作系统以使用此功能。"
   },
   "GJElfXQeyr": {
     "english": "Access to Claude, the desktop tool for anyone to automate knowledge work.",
@@ -305,11 +305,11 @@
   },
   "Rb1I2O5EWd": {
     "english": "Claude’s workspace isn’t available on this platform.",
-    "translation": "Claude 工作区 在当前平台上不可用。"
+    "translation": "当前平台不支持 Claude 工作区。"
   },
   "ScgtRVYidp": {
     "english": "Claude’s workspace isn’t available on this device.",
-    "translation": "Claude 工作区 在此设备上不可用。"
+    "translation": "此设备不支持 Claude 工作区。"
   },
   "Sj/OjKB5QX": {
     "english": "Claude works best in the desktop app",
@@ -321,7 +321,7 @@
   },
   "Ui+/0N6FbW": {
     "english": "Claude’s workspace on Windows requires a machine with x64 support. Windows on Arm based machines are not currently supported. (Coming Soon)",
-    "translation": "Windows 上的 Claude 工作区 需要支持 x64 的机器。暂不支持基于 Arm 的 Windows 设备。(即将推出)"
+    "translation": "Windows 上的 Claude 工作区需要支持 x64 的电脑。目前暂不支持搭载 Arm 处理器的 Windows 设备（即将推出）。"
   },
   "V6+nefylmL": {
     "english": "Send a guest pass to a friend. They’ll get a free week to try Claude. <termsLink>Terms apply</termsLink>",
@@ -345,7 +345,7 @@
   },
   "WUR4bhePMC": {
     "english": "Claude will keep these in mind for this and any of your associated accounts across tasks within <aupLink>Anthropic’s guidelines</aupLink>. <learnMoreLink>Learn more</learnMoreLink>",
-    "translation": "在 <aupLink>Anthropic 使用规范</aupLink> 允许的范围内，Claude 会在 任务中针对此账户及您的任何关联账户牢记这些指令。<learnMoreLink>了解更多</learnMoreLink>"
+    "translation": "在符合 <aupLink>Anthropic 指南</aupLink>的前提下，Claude 会在本账户及关联账户的任务中牢记这些要求。<learnMoreLink>了解更多</learnMoreLink>"
   },
   "WWqxeUpKCQ": {
     "english": "Allow Claude to generate memory from your chats and sessions.",
@@ -389,7 +389,7 @@
   },
   "a60i9TGvlb": {
     "english": "Claude’s workspace requires a supported CPU architecture on Linux.",
-    "translation": "Claude 工作区 在 Linux 上需要受支持的 CPU 架构。"
+    "translation": "在 Linux 上，Claude 工作区需要使用受支持的 CPU 架构。"
   },
   "aVNuWWtPdr": {
     "english": "Artifacts are interactive pages that open in the desktop app’s sidebar on your connected desktop. <b>Cancel</b> to skip creating it.",
@@ -397,11 +397,11 @@
   },
   "bL5xSAmnhm": {
     "english": "Update the desktop app to kick off tasks from your phone.",
-    "translation": "更新桌面应用以从手机启动 任务。"
+    "translation": "请更新桌面应用，以便从手机启动任务。"
   },
   "bSwtKn04os": {
     "english": "Create artifact",
-    "translation": "创建 任务 产物"
+    "translation": "创建产物"
   },
   "c45gvWzdxz": {
     "english": "If safeguards flag a message, Claude switches to another model so you can keep going. When off, the chat or session pauses. Covers chats and tasks.",
@@ -433,7 +433,7 @@
   },
   "jOY1Gy+4Ti": {
     "english": "Claude’s workspace requires macOS 14.0 (Sonoma) or later. Update your operating system to use this feature.",
-    "translation": "Claude 工作区 需要 macOS 14.0 (Sonoma) 或更高版本。请更新您的操作系统以使用此功能。"
+    "translation": "Claude 工作区需要 macOS 14.0（Sonoma）或更高版本。请更新操作系统以使用此功能。"
   },
   "jldiCn8nSD": {
     "english": "/{skill} isn’t available in {surface, select, chat {Chat} cowork {Claude} other {this mode}}",
@@ -445,7 +445,7 @@
   },
   "ku/nJbM87i": {
     "english": "Claude’s workspace requires hardware virtualization. This device does not support it. If you are running inside a virtual machine, you might need to enable nested virtualization.",
-    "translation": "Claude 工作区 需要硬件虚拟化。此设备不支持。如果你在虚拟机内运行，可能需要启用嵌套虚拟化。"
+    "translation": "Claude 工作区需要硬件虚拟化，但此设备不支持。如果您在虚拟机中运行，可能需要启用嵌套虚拟化。"
   },
   "la/kX21r6k": {
     "english": "Try in Claude",
@@ -465,11 +465,11 @@
   },
   "pB+VXtyYcB": {
     "english": "Claude’s workspace requires a Mac with Apple Silicon (M1 or later). Intel-based Macs are not currently supported.",
-    "translation": "Claude 工作区 需要使用搭载 Apple Silicon(M1 或更新版本)的 Mac。目前不支持基于 Intel 的 Mac。"
+    "translation": "Claude 工作区需要搭载 Apple 芯片（M1 或更新型号）的 Mac。目前不支持搭载 Intel 处理器的 Mac。"
   },
   "pXnYFOsv9N": {
     "english": "Claude will keep these in mind for this and any of your associated accounts across chats and tasks within <aupLink>Anthropic’s guidelines</aupLink>. <learnMoreLink>Learn more</learnMoreLink>",
-    "translation": "在 <aupLink>Anthropic 使用规范</aupLink> 允许的范围内，Claude 会在对话与 任务 中针对此账户及您的任何关联账户牢记这些指令。<learnMoreLink>了解更多</learnMoreLink>"
+    "translation": "在符合 <aupLink>Anthropic 指南</aupLink>的前提下，Claude 会在本账户及关联账户的对话和任务中牢记这些要求。<learnMoreLink>了解更多</learnMoreLink>"
   },
   "qmkxYRgq9p": {
     "english": "Hooks are only available in tasks and Code.",
@@ -477,11 +477,11 @@
   },
   "rEz5yyruud": {
     "english": "Add instructions for Claude to follow in all sessions...",
-    "translation": "添加 Claude 在所有 会话中遵循的指令…"
+    "translation": "添加让 Claude 在所有会话中遵循的指令…"
   },
   "sKkmIkznup": {
     "english": "Your organization doesn’t allow tasks on this computer.",
-    "translation": "您的组织不允许在此电脑上执行 任务。"
+    "translation": "您的组织不允许在此电脑上执行任务。"
   },
   "stZapqQ2d4": {
     "english": "Claude’s local virtual machine needs additional setup on this device.",
@@ -517,7 +517,7 @@
   },
   "zft0NHq3YV": {
     "english": "Close your running sessions first, then try again.",
-    "translation": "请先关闭正在运行的 会话，然后重试。"
+    "translation": "请先关闭正在运行的会话，然后重试。"
   },
   "F7CBmrsW6u": {
     "english": "Don’t just chat. Claude.",

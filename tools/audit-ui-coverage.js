@@ -1,14 +1,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { isDeepStrictEqual } = require('node:util');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
-const { hash, validateReview, validateSources } = require('./ui-coverage');
+const { hash, validateReview, validateSources, isConditionalModule } = require('./ui-coverage');
 const { records: scoped, scopedSourceFiles } = require('../core/scoped-ui');
-const { matchIonTranslations, mergeTranslations, retiredTranslations } = require('../core/catalogs');
+const { matchIonTranslations, mergeTranslations, retiredTranslations, inlineIonTranslations } = require('../core/catalogs');
 const snapshots = [
   require('../test/fixtures/desktop-ui-6.28899.6.json'),
-  require('../test/fixtures/desktop-ui-19.56994.1.json')
+  require('../test/fixtures/desktop-ui-20.3155.1.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');
@@ -21,7 +22,7 @@ const reviews = snapshots.map(snapshot => {
     if (!ids?.length) throw Error(`No reviewed message IDs for ${file.file}`);
     return { ...file, ids };
   });
-  for (const file of sourceFiles) reviewedIds.set(file.file, file.ids);
+  for (const file of sourceFiles) if (file.file) reviewedIds.set(file.file, file.ids);
   const ids = new Set(sourceFiles.flatMap(file => file.ids));
   return { ...snapshot, sourceFiles, messages: Object.fromEntries([...ids].map(id => [id, messages[id]])) };
 }).reverse();
@@ -79,20 +80,54 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   }
   validateSources(review, read, english, files, knownIds);
   for (const [file, list] of anchoredByFile.entries()) {
-    if (!fileSet.has(file)) continue;
+    if (!fileSet.has(file)) {
+      if (index === 0) throw Error('Missing current scoped UI module: ' + file);
+      continue;
+    }
     if (list.some(record => !seenScoped.has(record))) read(file);
   }
   const policy = retiredTranslations('ion', hash(asar.getRawHeader(source).headerString));
+  if (!hasEnglishCatalog && !policy.extraIds) throw Error('Missing reviewed inline catalog policy for ' + info.version);
+  let installedCatalogChecked = false;
+  let conditionalFilesChecked = 0;
   if (policy.extraIds) {
-    const reviewEn = Object.fromEntries(Object.entries(review.messages).map(([id, rec]) => [id, rec.english]));
-    const effectiveEn = fileSet.has('i18n/en-US.json') ? english : reviewEn;
-    const matched = matchIonTranslations(effectiveEn, translated, policy.variantIds || []);
-    const merged = mergeTranslations(effectiveEn, matched, policy.ids, policy.extraIds);
+    const merged = hasEnglishCatalog
+      ? mergeTranslations(english, matchIonTranslations(english, translated), policy.ids, policy.extraIds)
+      : inlineIonTranslations(knownIds || [], translated, policy);
     const dynamicEn = JSON.parse(read('i18n/dynamic/en-US.json'));
     const mergedDynamic = mergeTranslations(dynamicEn, dynamic, [], policy.dynamicExtraIds);
     validateReview(review, merged, mergedDynamic);
+    if (info.isPatched && !info.needsUpdate) {
+      const archive = path.join(info.resourcesPath, 'ion-dist.asar');
+      if (review.requireConditionalModules) {
+        // A localization must not rewrite access decisions or the private input surface.
+        for (const file of files) {
+          if (!isConditionalModule(file) && !['custom-3p-gated-imports.json', 'sealed-entry.html'].includes(file)) continue;
+          const entry = path.normalize(file);
+          if (!asar.extractFile(archive, entry).equals(asar.extractFile(source, entry))) {
+            throw Error('Conditional UI or input surface changed: ' + hash(file));
+          }
+          conditionalFilesChecked++;
+        }
+      }
+      const checkCatalog = (entry, expected) => {
+        const actual = JSON.parse(asar.extractFile(archive, path.normalize(entry)).toString('utf8'));
+        if (fileSet.has(entry)) expected = JSON.parse(read(entry));
+        if (!isDeepStrictEqual(actual, expected)) throw Error('Installed catalog differs from reviewed translations: ' + entry);
+      };
+      checkCatalog('i18n/zh-CN.json', merged);
+      checkCatalog('i18n/dynamic/zh-CN.json', mergedDynamic);
+      const frameRef = files.find(file => /^i18n\/frame-shell\/(?!zh-CN)[^/]+\.json$/.test(file));
+      if (frameRef) {
+        const frameIds = Object.keys(JSON.parse(read(frameRef)));
+        const frame = Object.fromEntries(frameIds.filter(id => Object.hasOwn(merged, id)).map(id => [id, merged[id]]));
+        checkCatalog('i18n/frame-shell/zh-CN.json', frame);
+      }
+      installedCatalogChecked = true;
+    }
   }
-  return { scope: 'reviewed-desktop-modules', ...counts[index], clientVersion: info.version, installedSourceChecked: true };
+  return { scope: 'reviewed-desktop-modules', ...counts[index], clientVersion: info.version,
+    installedSourceChecked: true, installedCatalogChecked, conditionalFilesChecked };
 }
 if (require.main === module) {
   try { console.log(JSON.stringify(auditUiCoverage(), null, 2)); }

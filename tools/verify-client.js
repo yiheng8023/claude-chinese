@@ -23,26 +23,31 @@ function verifyClient(customPath) {
   const app = path.join(res, 'app.asar');
   const origIonEntries = new Set(asar.listPackage(ion + '.orig.bak').map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
   const patchedIonEntries = new Set(asar.listPackage(ion).map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
-  const baseChecks = [
-    ['app.asar', path.join('resources', 'i18n', 'en-US.json')],
-    ['ion-dist.asar', path.join('i18n', 'dynamic', 'en-US.json')]
-  ];
+  const originalLocales = new Set(asar.listPackage(app + '.orig.bak').map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
+  assert(originalLocales.has('resources/i18n/en-US.json'), '缺少外壳原版英文词库');
+  assert(origIonEntries.has('i18n/dynamic/en-US.json'), '缺少动态原版英文词库');
+  // Check every shipped language, including scripts newly added by the host.
+  let originalCatalogsChecked = 0;
+  for (const [archive, files, pattern] of [
+    [app, originalLocales, /^resources\/i18n\/[^/]+\.json$/],
+    [ion, origIonEntries, /^i18n\/(?:(?:dynamic|frame-shell)\/)?[^/]+\.json$/]
+  ]) {
+    for (const file of files) {
+      if (!pattern.test(file)) continue;
+      const entry = path.normalize(file);
+      assert(asar.extractFile(archive, entry).equals(asar.extractFile(archive + '.orig.bak', entry)),
+        `${path.basename(archive)}/${file} 原版词库字节不一致`);
+      originalCatalogsChecked++;
+    }
+  }
   const catalogChecks = [];
   if (origIonEntries.has('i18n/en-US.json')) {
-    baseChecks.push(['ion-dist.asar', path.join('i18n', 'en-US.json')]);
     catalogChecks.push('english-bytes-preserved');
   } else {
     assert(!patchedIonEntries.has('i18n/en-US.json'), '不得为无 en-US.json 的新版本伪造英文词典');
     assert(patchedIonEntries.has('i18n/zh-CN.json'), '缺少 i18n/zh-CN.json');
     assert(patchedIonEntries.has('i18n/dynamic/zh-CN.json'), '缺少 i18n/dynamic/zh-CN.json');
-    const refEntry = [...origIonEntries].find(file => /^i18n\/(?!zh-CN(?:\.overrides)?\.json$)[^/]+\.json$/.test(file));
-    if (refEntry) {
-      assert.deepEqual(asar.extractFile(ion, path.normalize(refEntry)), asar.extractFile(ion + '.orig.bak', path.normalize(refEntry)), `${refEntry} 原始字节`);
-    }
     catalogChecks.push('english-source-layout-preserved');
-  }
-  for (const [archive, entry] of baseChecks) {
-    assert.deepEqual(asar.extractFile(path.join(res, archive), entry), asar.extractFile(path.join(res, archive + '.orig.bak'), entry), `${archive}/${entry} 英文原始字节`);
   }
   if (origIonEntries.has('frame-shell.html') && [...origIonEntries].some(file => file.startsWith('i18n/frame-shell/'))) {
     assert(patchedIonEntries.has('i18n/frame-shell/zh-CN.json'), '缺少 i18n/frame-shell/zh-CN.json');
@@ -52,12 +57,9 @@ function verifyClient(customPath) {
     catalogChecks.push('frame-shell-zh-registered');
   }
   const nativeChecks = [];
-  const originalLocales = new Set(asar.listPackage(app + '.orig.bak').map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
   for (const locale of ['zh-Hans', 'zh-Hant']) {
     const entry = 'resources/i18n/' + locale + '.json';
     if (originalLocales.has(entry)) {
-      assert.deepEqual(asar.extractFile(app, path.normalize(entry)), asar.extractFile(app + '.orig.bak', path.normalize(entry)),
-        locale + ' 原生词库字节');
       nativeChecks.push(locale + '-bytes-preserved');
     }
   }
@@ -75,7 +77,7 @@ function verifyClient(customPath) {
     : [...origIonEntries].filter(file => /^assets\/v1\/shared-[^/]+\.js$/.test(file)).map(file => path.normalize(file));
   for (const entry of candidateFiles) {
     const original = asar.extractFile(ion + '.orig.bak', entry).toString('utf8');
-    if (!original.includes('window.__I18N_CATALOG_PRELOAD__') || !original.includes('i18n:catalog_gate')) continue;
+    if (!knownBootstrap && (!original.includes('window.__I18N_CATALOG_PRELOAD__') || !original.includes('i18n:catalog_gate'))) continue;
     const installed = asar.extractFile(ion, entry).toString('utf8');
     assert(installed !== original && installed === patchFirstPaint(path.basename(entry), original), '首帧词库加载补丁');
     startupChecks.push('desktop-catalog-priming');
@@ -90,7 +92,7 @@ function verifyClient(customPath) {
   const exe = path.join(path.dirname(res), 'claude.exe');
   assert.deepEqual(fuseWire(exe), fuseWire(exe + '.orig.bak'), '熔丝向量保持原样');
   return { verified: true, clientVersion: info.version, toolkitVersion: meta.toolkitVersion,
-    resourcesPath: res, checks: ['actual-file-hashes', 'original-backups', 'embedded-asar-integrity', ...catalogChecks,
+    resourcesPath: res, originalCatalogsChecked, checks: ['actual-file-hashes', 'original-backups', 'embedded-asar-integrity', ...catalogChecks,
       ...nativeChecks, 'shell-locale-registered', 'fuses-unchanged', ...startupChecks] };
 }
 

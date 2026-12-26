@@ -1,14 +1,14 @@
 [
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Curated by Anthropic",
     "translation": "Anthropic 精选",
-    "before": "Y_=\"Curated by Anthropic\"",
-    "after": "Y_=\"Anthropic 精选\"",
+    "before": "xd=\"Curated by Anthropic\"",
+    "after": "xd=\"Anthropic 精选\"",
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "anthropics/knowledge-work-plugins on GitHub",
     "translation": "GitHub 上的 anthropics/knowledge-work-plugins",
     "before": "description:\"anthropics/knowledge-work-plugins on GitHub\"",
@@ -16,7 +16,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Claude Code plugins",
     "translation": "Claude Code 插件",
     "before": "label:\"Claude Code plugins\"",
@@ -24,7 +24,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "anthropics/claude-plugins-official on GitHub",
     "translation": "GitHub 上的 anthropics/claude-plugins-official",
     "before": "description:\"anthropics/claude-plugins-official on GitHub\"",
@@ -32,7 +32,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "anthropics/financial-services on GitHub",
     "translation": "GitHub 上的 anthropics/financial-services",
     "before": "description:\"anthropics/financial-services on GitHub\"",
@@ -40,7 +40,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "anthropics/claude-for-legal on GitHub",
     "translation": "GitHub 上的 anthropics/claude-for-legal",
     "before": "description:\"anthropics/claude-for-legal on GitHub\"",
@@ -48,7 +48,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "anthropics/life-sciences on GitHub",
     "translation": "GitHub 上的 anthropics/life-sciences",
     "before": "description:\"anthropics/life-sciences on GitHub\"",
@@ -56,7 +56,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Marketplace URL",
     "translation": "插件市场 URL",
     "before": "label:\"Marketplace URL\"",
@@ -64,7 +64,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "GitHub repo",
     "translation": "GitHub 仓库",
     "before": "label:\"GitHub repo\"",
@@ -72,7 +72,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "From partners",
     "translation": "来自合作伙伴",
     "before": "section:\"From partners\"",
@@ -80,7 +80,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "salesforce/salesforce-skills on GitHub",
     "translation": "GitHub 上的 salesforce/salesforce-skills",
     "before": "description:\"salesforce/salesforce-skills on GitHub\"",
@@ -88,33 +88,42 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c71860c77-c8n7r8d1.js",
     "english": "Test failed",
     "translation": "测试失败",
     "before": "title:\"Test failed\"",
     "after": "title:\"测试失败\"",
-    "anchor": "\"allowedEgressHosts\""
+    "anchor": [
+      "oauth-waiting",
+      "allowedEgressHosts"
+    ]
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c71860c77-c8n7r8d1.js",
     "english": "An unexpected error occurred.",
     "translation": "发生了意外错误。",
     "before": "message:\"An unexpected error occurred.\"",
     "after": "message:\"发生了意外错误。\"",
-    "anchor": "\"allowedEgressHosts\""
+    "anchor": [
+      "oauth-waiting",
+      "allowedEgressHosts"
+    ]
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c71860c77-c8n7r8d1.js",
     "english": "Sign-in failed",
     "translation": "登录失败",
     "before": "title:\"Sign-in failed\"",
     "after": "title:\"登录失败\"",
-    "anchor": "\"allowedEgressHosts\""
+    "anchor": [
+      "oauth-waiting",
+      "allowedEgressHosts"
+    ]
   },
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "expected an Anthropic model ID on Bedrock (such as us.anthropic.claude-sonnet-5) or an inference-profile ARN",
     "translation": "应为 Bedrock 上的 Anthropic 模型 ID（如 us.anthropic.claude-sonnet-5），或推理配置文件 ARN",
     "before": "reason:\"expected an Anthropic model ID on Bedrock (such as us.anthropic.claude-sonnet-5) or an inference-profile ARN\"",
@@ -124,7 +133,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Vertex model IDs cannot contain '/', '\\', '?', '#', '%' or whitespace",
     "translation": "Vertex 模型 ID 不能包含“/”、“\\”、“?”、“#”、“%”或空白字符",
     "before": "reason:\"Vertex model IDs cannot contain '/', '\\\\', '?', '#', '%' or whitespace\"",
@@ -134,7 +143,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "expected a Vertex Model Garden ID starting with \"claude-\" (e.g. claude-sonnet-5)",
     "translation": "应为以“claude-”开头的 Vertex Model Garden ID（如 claude-sonnet-5）",
     "before": "reason:'expected a Vertex Model Garden ID starting with \"claude-\" (e.g. claude-sonnet-5)'",
@@ -144,7 +153,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "expected a Foundry deployment name referencing an Anthropic model (e.g. claude-sonnet-5). Name deployments to match the underlying model.",
     "translation": "应为引用 Anthropic 模型的 Foundry 部署名称（如 claude-sonnet-5）。请将部署命名为与底层模型一致的名称。",
     "before": "reason:\"expected a Foundry deployment name referencing an Anthropic model (e.g. claude-sonnet-5). Name deployments to match the underlying model.\"",
@@ -154,7 +163,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "expected a gateway model route referencing an Anthropic model (e.g. claude-sonnet-5, anthropic/claude-*). Name routes to match the underlying model.",
     "translation": "应为引用 Anthropic 模型的网关模型路由（如 claude-sonnet-5、anthropic/claude-*）。请将路由命名为与底层模型一致的名称。",
     "before": "reason:\"expected a gateway model route referencing an Anthropic model (e.g. claude-sonnet-5, anthropic/claude-*). Name routes to match the underlying model.\"",
@@ -164,7 +173,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "is not a member of ${…} (${…} has ${…})",
     "translation": "不是 ${t} 的成员（${t} 包含 ${r.join(\"、\")}）",
     "before": "message:`is not a member of ${t} (${t} has ${i})`",
@@ -174,7 +183,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Credential helper is required when Auth is credentialHelper, and must be empty otherwise",
     "translation": "当 Auth 为 credentialHelper 时必须填写凭据辅助程序，否则必须留空",
     "before": "message:\"Credential helper is required when Auth is credentialHelper, and must be empty otherwise\"",
@@ -184,7 +193,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Must be a path on the device, not a network path or one that starts with \\\\?\\ or \\??\\",
     "translation": "必须是设备上的路径，不能是网络路径，也不能以 \\\\?\\ 或 \\??\\ 开头",
     "before": "message:\"Must be a path on the device, not a network path or one that starts with \\\\\\\\?\\\\ or \\\\??\\\\\"",
@@ -194,7 +203,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "expected a UUID, or a JSON array of UUIDs such as [\"<uuid>\",\"<uuid>\"]",
     "translation": "应为 UUID，或 [\"<uuid>\",\"<uuid>\"] 这样的 UUID JSON 数组",
     "before": "message:'expected a UUID, or a JSON array of UUIDs such as [\"<uuid>\",\"<uuid>\"]'",
@@ -204,7 +213,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "expected an organization UUID",
     "translation": "应为组织 UUID",
     "before": "message:\"expected an organization UUID\"",
@@ -214,7 +223,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be a standalone program, not a script (.cmd, .bat, .ps1), a shell or an interpreter",
     "translation": "必须是独立程序，不能是脚本（.cmd、.bat、.ps1）、shell 或解释器",
     "before": "message:\"must be a standalone program, not a script (.cmd, .bat, .ps1), a shell or an interpreter\"",
@@ -224,7 +233,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must not contain control characters (in a registry or plist JSON string, write each backslash as \\\\)",
     "translation": "不能包含控制字符（在注册表或 plist 的 JSON 字符串中，每个反斜杠应写成 \\\\）",
     "before": "message:\"must not contain control characters (in a registry or plist JSON string, write each backslash as \\\\\\\\)\"",
@@ -234,7 +243,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "url, oauthIssuer and oauthClientId are required together (an import endpoint is unusable without all three)",
     "translation": "必须同时填写 url、oauthIssuer 和 oauthClientId（导入端点缺少其中任意一项都无法使用）",
     "before": "message:\"url, oauthIssuer and oauthClientId are required together (an import endpoint is unusable without all three)\"",
@@ -244,7 +253,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "write a macOS or Linux path here: no drive letter, no backslash",
     "translation": "请填写 macOS 或 Linux 路径：不含盘符和反斜杠",
     "before": "message:\"write a macOS or Linux path here: no drive letter, no backslash\"",
@@ -254,7 +263,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "write a Windows path here, with its drive letter (C:\\... or C:/...)",
     "translation": "请填写带盘符的 Windows 路径（C:\\... 或 C:/...）",
     "before": "message:\"write a Windows path here, with its drive letter (C:\\\\... or C:/...)\"",
@@ -264,7 +273,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "tenantId is required when authFlow is \"broker\" (OS-brokered sign-in targets the tenant-specific Entra authority of the registered app)",
     "translation": "authFlow 为“broker”时必须填写 tenantId（操作系统代理登录使用已注册应用在指定租户中的 Entra 授权机构）",
     "before": "message:'tenantId is required when authFlow is \"broker\" (OS-brokered sign-in targets the tenant-specific Entra authority of the registered app)'",
@@ -274,7 +283,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "authFlow \"broker\" needs a tenant GUID — the \"common\"/\"organizations\"/\"consumers\" aliases are not a tenant the OS broker can sign in against",
     "translation": "authFlow 为“broker”时需要租户 GUID；“common”/“organizations”/“consumers”别名不是操作系统代理可以登录的租户",
     "before": "message:'authFlow \"broker\" needs a tenant GUID \\u2014 the \"common\"/\"organizations\"/\"consumers\" aliases are not a tenant the OS broker can sign in against'",
@@ -284,7 +293,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "scope is required when tenantId is set (a tenant-pinned app must state its resource scopes explicitly; include offline_access if silent refresh is needed)",
     "translation": "设置 tenantId 时必须填写 scope（固定租户的应用必须明确指定资源作用域；需要静默刷新时，请包含 offline_access）",
     "before": "message:\"scope is required when tenantId is set (a tenant-pinned app must state its resource scopes explicitly; include offline_access if silent refresh is needed)\"",
@@ -294,7 +303,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "tenantId, a single authorizationServer, or authorizationUrl and tokenUrl with no authorizationServer is required when omitResource is true (otherwise the metadata of the MCP server has a say in where sign-in goes, and the resource parameter is what lets the identity provider refuse a server it does not know)",
     "translation": "omitResource 为 true 时，必须填写 tenantId、单个 authorizationServer，或同时填写 authorizationUrl 和 tokenUrl 且不填写 authorizationServer（否则 MCP 服务器元数据可以影响登录目的地，而 resource 参数可让身份提供商拒绝不认识的服务器）",
     "before": "message:\"tenantId, a single authorizationServer, or authorizationUrl and tokenUrl with no authorizationServer is required when omitResource is true (otherwise the metadata of the MCP server has a say in where sign-in goes, and the resource parameter is what lets the identity provider refuse a server it does not know)\"",
@@ -304,7 +313,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "scope must list at least one API scope when omitResource is true, because without the resource parameter only the scope tells the identity provider which API the token is for (openid, profile, email, address, phone and offline_access do not count)",
     "translation": "omitResource 为 true 时，scope 必须至少列出一个 API 作用域；省略 resource 参数后，只有 scope 能告诉身份提供商令牌用于哪个 API（openid、profile、email、address、phone 和 offline_access 不算 API 作用域）",
     "before": "message:\"scope must list at least one API scope when omitResource is true, because without the resource parameter only the scope tells the identity provider which API the token is for (openid, profile, email, address, phone and offline_access do not count)\"",
@@ -314,7 +323,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "clientId is required when clientSecret/clientSecretHelper/tenantId/callbackHost/callbackPort/authFlow/omitResource/authorizationServer is set (only scope/appendOfflineAccess/additionalRedirectReferrerHosts can be configured without a pre-registered client)",
     "translation": "设置 clientSecret/clientSecretHelper/tenantId/callbackHost/callbackPort/authFlow/omitResource/authorizationServer 时必须填写 clientId（只有 scope/appendOfflineAccess/additionalRedirectReferrerHosts 可以在未预注册客户端时配置）",
     "before": "message:\"clientId is required when clientSecret/clientSecretHelper/tenantId/callbackHost/callbackPort/authFlow/omitResource/authorizationServer is set (only scope/appendOfflineAccess/additionalRedirectReferrerHosts can be configured without a pre-registered client)\"",
@@ -324,7 +333,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "both authorizationUrl and tokenUrl are required when either is set (explicit endpoints replace .well-known discovery as a pair)",
     "translation": "设置 authorizationUrl 或 tokenUrl 时，必须同时填写两者（显式端点会成对替代 .well-known 发现）",
     "before": "message:\"both authorizationUrl and tokenUrl are required when either is set (explicit endpoints replace .well-known discovery as a pair)\"",
@@ -334,7 +343,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "clientId is required when authorizationUrl/tokenUrl are set (dynamic client registration never runs against manually-configured endpoints)",
     "translation": "设置 authorizationUrl/tokenUrl 时必须填写 clientId（动态客户端注册不会对手动配置的端点运行）",
     "before": "message:\"clientId is required when authorizationUrl/tokenUrl are set (dynamic client registration never runs against manually-configured endpoints)\"",
@@ -344,7 +353,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "authorizationServer is required when a client secret is configured (for a Google client use [\"https://accounts.google.com\"]; for mcp.box.com, [\"https://api.box.com\"])",
     "translation": "配置客户端密钥时必须填写 authorizationServer（Google 客户端使用 [\"https://accounts.google.com\"]；mcp.box.com 使用 [\"https://api.box.com\"]）",
     "before": "message:'authorizationServer is required when a client secret is configured (for a Google client use [\"https://accounts.google.com\"]; for mcp.box.com, [\"https://api.box.com\"])'",
@@ -354,7 +363,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "also set headersHelper on the entry itself",
     "translation": "还需在条目自身设置 headersHelper",
     "before": "message:\"also set headersHelper on the entry itself\"",
@@ -364,7 +373,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be a Windows drive-letter path (C:\\... or C:/...)",
     "translation": "必须是带 Windows 盘符的路径（C:\\... 或 C:/...）",
     "before": "message:\"must be a Windows drive-letter path (C:\\\\... or C:/...)\"",
@@ -374,7 +383,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be a macOS or Linux file path (starts with /, does not end with /)",
     "translation": "必须是 macOS 或 Linux 文件路径（以 / 开头且不以 / 结尾）",
     "before": "message:\"must be a macOS or Linux file path (starts with /, does not end with /)\"",
@@ -384,7 +393,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must not contain control, format, private-use or unassigned characters",
     "translation": "不能包含控制字符、格式字符、专用字符或未分配字符",
     "before": "message:\"must not contain control, format, private-use or unassigned characters\"",
@@ -394,7 +403,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be 1 to 32 lower-case letters, digits or hyphens, not starting with a hyphen",
     "translation": "必须由 1 到 32 个小写字母、数字或连字符组成，且不能以连字符开头",
     "before": "message:\"must be 1 to 32 lower-case letters, digits or hyphens, not starting with a hyphen\"",
@@ -404,7 +413,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be a bare command name (e.g. npx) or a local absolute path (Windows: C:/... or C:\\...); no ~, .., UNC or \\??\\ prefix, or control characters",
     "translation": "必须是单独的命令名（如 npx）或本地绝对路径（Windows：C:/... 或 C:\\...）；不能使用 ~、..、UNC 或 \\??\\ 前缀，也不能包含控制字符",
     "before": "message:\"must be a bare command name (e.g. npx) or a local absolute path (Windows: C:/... or C:\\\\...); no ~, .., UNC or \\\\??\\\\ prefix, or control characters\"",
@@ -414,7 +423,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be a tenant GUID, not \"common\", \"organizations\" or \"consumers\", while sensitivityLabels is set",
     "translation": "设置 sensitivityLabels 时，必须填写租户 GUID，不能使用“common”、“organizations”或“consumers”",
     "before": "message:'must be a tenant GUID, not \"common\", \"organizations\" or \"consumers\", while sensitivityLabels is set'",
@@ -424,7 +433,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "clientId is required when azureCloud is a US Government cloud",
     "translation": "azureCloud 为美国政府云时必须填写 clientId",
     "before": "message:\"clientId is required when azureCloud is a US Government cloud\"",
@@ -434,7 +443,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "customUrl is required when provider is custom",
     "translation": "provider 为 custom 时必须填写 customUrl",
     "before": "message:\"customUrl is required when provider is custom\"",
@@ -444,7 +453,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "headers or headersHelper is required for provider \"${…}\"",
     "translation": "提供商“${e.provider}”需要 headers 或 headersHelper",
     "before": "message:`headers or headersHelper is required for provider \"${e.provider}\"`",
@@ -454,7 +463,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "with no command of its own, an entry can name only win32, darwin and linux here",
     "translation": "条目自身没有 command 时，此处只能填写 win32、darwin 和 linux",
     "before": "message:\"with no command of its own, an entry can name only win32, darwin and linux here\"",
@@ -464,7 +473,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "has values but no command, and the entry has no command of its own. Add a command, or remove the values.",
     "translation": "有其他值但未填写 command，且条目自身也没有 command。请添加 command，或移除这些值。",
     "before": "message:\"has values but no command, and the entry has no command of its own. Add a command, or remove the values.\"",
@@ -474,7 +483,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "MCP server names must be unique",
     "translation": "MCP 服务器名称必须唯一",
     "before": "message:\"MCP server names must be unique\"",
@@ -484,7 +493,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "At most one WebSearch built-in entry is allowed",
     "translation": "最多只能有一个内置 WebSearch 条目",
     "before": "message:\"At most one WebSearch built-in entry is allowed\"",
@@ -494,7 +503,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "either issuer, or both authorizationUrl and tokenUrl, required",
     "translation": "必须填写 issuer，或同时填写 authorizationUrl 和 tokenUrl",
     "before": "message:\"either issuer, or both authorizationUrl and tokenUrl, required\"",
@@ -504,7 +513,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "required",
     "translation": "必填",
     "before": "message:\"required\"",
@@ -514,7 +523,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "scopes is required when bearerTokenType is access_token",
     "translation": "bearerTokenType 为 access_token 时必须填写 scopes",
     "before": "message:\"scopes is required when bearerTokenType is access_token\"",
@@ -524,7 +533,7 @@
   {
     "kind": "diagnostic",
     "contextType": "VariableDeclarator",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be a local absolute path (Windows: C:/... or C:\\...) with no ~, .., UNC or \\??\\ prefix, not containing \" % CR LF NUL, and not ending with a dot or space",
     "translation": "必须是本地绝对路径（Windows：C:/... 或 C:\\...），不能以 ~、..、UNC 或 \\??\\ 开头，不能包含 \" % CR LF NUL，也不能以点或空格结尾",
     "before": "message:'must be a local absolute path (Windows: C:/... or C:\\\\...) with no ~, .., UNC or \\\\??\\\\ prefix, not containing \" % CR LF NUL, and not ending with a dot or space'",
@@ -534,7 +543,7 @@
   {
     "english": "Plan",
     "translation": "计划",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "before": "plan:EO({defaultMessage:\"Plan\",id:\"fz0z4cb6fQ\"})",
     "after": "plan:EO({defaultMessage:\"Plan\",id:\"uXinBOnUV7\"})",
     "anchor": "\"allowedEgressHosts\""
@@ -544,13 +553,13 @@
     "contextType": "VariableDeclarator",
     "english": "must be a local absolute path (Windows: C:/... or C:\\...) with no ~, .., UNC or \\??\\ prefix, not containing \" % CR LF NUL, and not ending with a dot or space; it may begin with %LOCALAPPDATA%\\",
     "translation": "必须是本地绝对路径（Windows：C:/... 或 C:\\...），不能以 ~、..、UNC 或 \\??\\ 开头，不能包含 \" % CR LF NUL，也不能以点或空格结尾",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "before": "message:'must be a local absolute path (Windows: C:/... or C:\\\\...) with no ~, .., UNC or \\\\??\\\\ prefix, not containing \" % CR LF NUL, and not ending with a dot or space; it may begin with %LOCALAPPDATA%\\\\'",
     "after": "message:\"必须是本地绝对路径（Windows：C:/... 或 C:\\\\...），不能以 ~、..、UNC 或 \\\\??\\\\ 开头，不能包含 \\\" % CR LF NUL，也不能以点或空格结尾；可使用 %LOCALAPPDATA%\\\\ 作为开头\"",
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/cf580efe9-BZpAo1BL.js",
+    "file": "assets/v1/cf580efe9-Cmpv84vl.js",
     "english": "Dev servers menu",
     "translation": "开发服务器菜单",
     "before": "a1={trigger:\"Dev servers\",header:\"Servers\",run:\"Run\",stop:e=>`Stop ${e}`,stopHint:\"press right arrow to stop\",stopAll:\"Stop all servers\",runningState:\"Running\",stoppedState:\"Stopped\",failedState:\"Failed to start\",starting:\"Starting\",addServer:\"Add server\",empty:\"No dev server configured\"}",
@@ -558,15 +567,18 @@
     "anchor": "runner-not-allowed"
   },
   {
-    "file": "assets/v1/shared-3-CsXnhVmh.js",
+    "file": "assets/v1/shared-3-Cm9yW42Q.js",
     "english": "Gateway",
     "translation": "网关",
     "before": "hr={gateway:\"Gateway\",anthropic:\"Claude API\",anthropicAws:\"Claude Platform on AWS\",bedrock:\"Bedrock\",mantle:\"Bedrock Mantle\",vertex:\"Vertex AI\",anthropicGoogleCloud:\"Claude Models on Google Cloud (Anthropic managed)\",foundry:\"Foundry\"}",
     "after": "hr={gateway:\"网关\",anthropic:\"Claude API\",anthropicAws:\"Claude Platform on AWS\",bedrock:\"Bedrock\",mantle:\"Bedrock Mantle\",vertex:\"Vertex AI\",anthropicGoogleCloud:\"Claude Models on Google Cloud (Anthropic managed)\",foundry:\"Foundry\"}",
-    "anchor": "chat-draft-tile-counts"
+    "anchor": [
+      "setDeploymentMode",
+      "relaunchApp"
+    ]
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Git URL",
     "translation": "Git 仓库地址",
     "before": "label:\"Git URL\"",
@@ -574,7 +586,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Claude for Financial Services",
     "translation": "Claude 金融服务插件",
     "before": "label:\"Claude for Financial Services\"",
@@ -582,7 +594,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Claude for Legal",
     "translation": "Claude 法律插件",
     "before": "label:\"Claude for Legal\"",
@@ -590,7 +602,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Claude for Life Sciences",
     "translation": "Claude 生命科学插件",
     "before": "label:\"Claude for Life Sciences\"",
@@ -598,7 +610,7 @@
     "anchor": "\"allowedEgressHosts\""
   },
   {
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "Knowledge work plugins",
     "translation": "知识工作插件",
     "before": "label:\"Knowledge work plugins\"",
@@ -608,7 +620,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be at most 16,384 characters of JSON",
     "translation": "JSON 内容最多可包含 16,384 个字符",
     "before": "message:\"must be at most 16,384 characters of JSON\"",
@@ -618,7 +630,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be 1 to 63 lower-case letters, digits and hyphens, and not start with a hyphen",
     "translation": "须为 1 至 63 个小写字母、数字或连字符，且不能以连字符开头",
     "before": "message:\"must be 1 to 63 lower-case letters, digits and hyphens, and not start with a hyphen\"",
@@ -628,7 +640,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must have at most 100 rules in total",
     "translation": "规则总数不能超过 100 条",
     "before": "message:\"must have at most 100 rules in total\"",
@@ -638,7 +650,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must list each group only once",
     "translation": "每个组只能列出一次",
     "before": "message:\"must list each group only once\"",
@@ -648,7 +660,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must not contain invisible characters",
     "translation": "不能包含不可见字符",
     "before": "message:\"must not contain invisible characters\"",
@@ -658,7 +670,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be 1 to 64 letters, digits, hyphens and underscores",
     "translation": "须为 1 至 64 个字母、数字、连字符或下划线",
     "before": "message:\"must be 1 to 64 letters, digits, hyphens and underscores\"",
@@ -668,7 +680,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be 1 to 64 letters, digits, dots, hyphens and underscores",
     "translation": "须为 1 至 64 个字母、数字、点号、连字符或下划线",
     "before": "message:\"must be 1 to 64 letters, digits, dots, hyphens and underscores\"",
@@ -678,7 +690,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "required, unless platformOverrides gives a command for at least one operating system",
     "translation": "除非 platformOverrides 为至少一个操作系统指定了命令，否则此项必填",
     "before": "message:\"required, unless platformOverrides gives a command for at least one operating system\"",
@@ -688,7 +700,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must hold only printable ASCII characters, tabs, and line breaks",
     "translation": "只能包含可打印的 ASCII 字符、制表符和换行符",
     "before": "message:\"must hold only printable ASCII characters, tabs, and line breaks\"",
@@ -698,7 +710,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must be non-empty and must not contain a double quote (\"), a percent sign (%) or a control character (in a registry or plist JSON string, write each backslash as \\\\)",
     "translation": "不能为空，也不能包含双引号（\"）、百分号（%）或控制字符（在注册表或 plist 的 JSON 字符串中，每个反斜杠要写成 \\\\）",
     "before": "message:'must be non-empty and must not contain a double quote (\"), a percent sign (%) or a control character (in a registry or plist JSON string, write each backslash as \\\\\\\\)'",
@@ -708,7 +720,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must not carry a query string or fragment",
     "translation": "不能包含查询字符串或片段标识符",
     "before": "message:\"must not carry a query string or fragment\"",
@@ -718,7 +730,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "must not contain what looks like an API key or token in its host, user name or password",
     "translation": "主机名、用户名或密码中不能包含疑似 API 密钥或令牌的内容",
     "before": "message:\"must not contain what looks like an API key or token in its host, user name or password\"",
@@ -728,7 +740,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c71860c77-B4nhiC9d.js",
+    "file": "assets/v1/c6f6cf4c2-D6xSTf4L.js",
     "english": "URL must not contain credentials or a backslash in the authority",
     "translation": "URL 的授权部分不能包含凭证或反斜杠",
     "before": "message:\"URL must not contain credentials or a backslash in the authority\"",
@@ -738,7 +750,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c5ad5ddb4-DsF1RH6K.js",
+    "file": "assets/v1/c5ad5ddb4-BFi8XWrW.js",
     "english": "model requires command: \"model\"",
     "translation": "指定 model 时，必须设置 command: \"model\"",
     "before": "message:'model requires command: \"model\"'",
@@ -748,7 +760,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c5ad5ddb4-DsF1RH6K.js",
+    "file": "assets/v1/c5ad5ddb4-BFi8XWrW.js",
     "english": "startsAt must be < endsAt",
     "translation": "startsAt 必须早于 endsAt",
     "before": "message:\"startsAt must be < endsAt\"",
@@ -758,7 +770,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c5ad5ddb4-DsF1RH6K.js",
+    "file": "assets/v1/c5ad5ddb4-BFi8XWrW.js",
     "english": "command must match [a-z0-9][a-z0-9_-]*",
     "translation": "command 必须匹配 [a-z0-9][a-z0-9_-]*",
     "before": "message:\"command must match [a-z0-9][a-z0-9_-]*\"",
@@ -768,7 +780,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c5ad5ddb4-DsF1RH6K.js",
+    "file": "assets/v1/c5ad5ddb4-BFi8XWrW.js",
     "english": "must be ISO 8601 with timezone, e.g. 2026-06-04T16:00:00Z",
     "translation": "必须使用带时区的 ISO 8601 格式，例如 2026-06-04T16:00:00Z",
     "before": "message:\"must be ISO 8601 with timezone, e.g. 2026-06-04T16:00:00Z\"",
@@ -778,37 +790,49 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c8ccf33b2-gLYuLxlL.js",
+    "file": "assets/v1/c8ccf33b2-TobbGkG2.js",
     "english": "oauth_overrides must set at least one of discovery / request_parameters",
     "translation": "oauth_overrides 必须至少设置 discovery 和 request_parameters 中的一项",
     "before": "message:\"oauth_overrides must set at least one of discovery / request_parameters\"",
     "after": "message:\"oauth_overrides 必须至少设置 discovery 和 request_parameters 中的一项\"",
-    "anchor": "urlNoMcpServer"
+    "anchor": [
+      "oauth_overrides",
+      "authorization_endpoint",
+      "request_parameters"
+    ]
   },
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c8ccf33b2-gLYuLxlL.js",
+    "file": "assets/v1/c8ccf33b2-TobbGkG2.js",
     "english": "Must not be a *.tunnel.anthropic.com URL",
     "translation": "不能使用 *.tunnel.anthropic.com 网址",
     "before": "message:\"Must not be a *.tunnel.anthropic.com URL\"",
     "after": "message:\"不能使用 *.tunnel.anthropic.com 网址\"",
-    "anchor": "urlNoMcpServer"
+    "anchor": [
+      "oauth_overrides",
+      "authorization_endpoint",
+      "request_parameters"
+    ]
   },
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/c8ccf33b2-gLYuLxlL.js",
+    "file": "assets/v1/c8ccf33b2-TobbGkG2.js",
     "english": "Must be an https URL",
     "translation": "必须是 HTTPS 网址",
     "before": "message:\"Must be an https URL\"",
     "after": "message:\"必须是 HTTPS 网址\"",
-    "anchor": "urlNoMcpServer"
+    "anchor": [
+      "oauth_overrides",
+      "authorization_endpoint",
+      "request_parameters"
+    ]
   },
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/shared-1-BYFNOZAU.js",
+    "file": "assets/v1/shared-1-ocX01mgy.js",
     "english": "entry needs url or directoryServerUuid",
     "translation": "此项需要 url 或 directoryServerUuid",
     "before": "message:\"entry needs url or directoryServerUuid\"",
@@ -818,7 +842,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/shared-1-BYFNOZAU.js",
+    "file": "assets/v1/shared-1-ocX01mgy.js",
     "english": "Invalid domain pattern. Must be a valid domain (e.g., \"example.com\") or wildcard (e.g., \"*.example.com\"), with an optional \":port\" suffix (1-65535). Overly broad patterns like \"*.com\" or \"*\" are not allowed for security reasons.",
     "translation": "域名模式无效。请输入有效的域名（如 \"example.com\"）或通配符模式（如 \"*.example.com\"），可附加 \":端口\"（1-65535）。出于安全考虑，不允许使用 \"*.com\" 或 \"*\" 等范围过大的模式。",
     "before": "message:'Invalid domain pattern. Must be a valid domain (e.g., \"example.com\") or wildcard (e.g., \"*.example.com\"), with an optional \":port\" suffix (1-65535). Overly broad patterns like \"*.com\" or \"*\" are not allowed for security reasons.'",
@@ -828,7 +852,7 @@
   {
     "kind": "label",
     "contextType": "Property",
-    "file": "assets/v1/shared-19-DyoAbKfg.js",
+    "file": "assets/v1/shared-19-2yWz2j55.js",
     "english": "Record screen",
     "translation": "录制屏幕",
     "before": "children:\"Record screen\"",
@@ -838,7 +862,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/shared-19-DyoAbKfg.js",
+    "file": "assets/v1/shared-19-2yWz2j55.js",
     "english": "locale map has no \"en-US\" entry; keys must be app locale tags such as \"ja-JP\"",
     "translation": "语言映射中缺少 \"en-US\"。键必须是应用支持的语言标签，例如 \"ja-JP\"",
     "before": "message:'locale map has no \"en-US\" entry; keys must be app locale tags such as \"ja-JP\"'",
@@ -848,7 +872,7 @@
   {
     "kind": "diagnostic",
     "contextType": "Property",
-    "file": "assets/v1/shared-8-FyE-WTYQ.js",
+    "file": "assets/v1/shared-8-CUly25FG.js",
     "english": "Voice mode couldn't load. Check your connection and try again.",
     "translation": "无法加载语音模式。请检查网络连接后重试。",
     "before": "message:\"Voice mode couldn't load. Check your connection and try again.\"",
@@ -858,7 +882,7 @@
   {
     "kind": "label",
     "contextType": "Property",
-    "file": "assets/v1/shared-8-FyE-WTYQ.js",
+    "file": "assets/v1/shared-8-CUly25FG.js",
     "english": "Claude Platform docs",
     "translation": "Claude 平台文档",
     "before": "label:\"Claude Platform docs\"",
@@ -866,7 +890,7 @@
     "anchor": "cowork-default-target"
   },
   {
-    "file": "assets/v1/cf580efe9-BZpAo1BL.js",
+    "file": "assets/v1/cf580efe9-Cmpv84vl.js",
     "english": "Dev server failed to start",
     "translation": "开发服务器启动失败",
     "before": "mS={title:\"Dev server failed to start\",meta:\"\",copyLog:\"Copy error log\",copied:\"Copied\"}",
@@ -874,7 +898,7 @@
     "anchor": "runner-not-allowed"
   },
   {
-    "file": "assets/v1/cf580efe9-BZpAo1BL.js",
+    "file": "assets/v1/cf580efe9-Cmpv84vl.js",
     "english": "Browse with Claude",
     "translation": "与 Claude 一起浏览",
     "before": "Y8={title:\"Browse with Claude\",body:\"Type a URL or ask Claude to open a site. Claude can read, click, and type.\",serverPrompt:\"Preview your app instead?\",setUp:\"Detect dev server\"}",
@@ -882,7 +906,7 @@
     "anchor": "runner-not-allowed"
   },
   {
-    "file": "assets/v1/cf580efe9-BZpAo1BL.js",
+    "file": "assets/v1/cf580efe9-Cmpv84vl.js",
     "english": "The dev server stopped. Restart it, or close the browser pane.",
     "translation": "开发服务器已停止。请重启服务器或关闭浏览器面板。",
     "before": "bP={stopped:\"Stopped\",restart:\"Restart\",restartNamed:e=>`Restart ${e}`,caption:\"The dev server stopped. Restart it, or close the browser pane.\",dismiss:\"Show start page\"}",
@@ -890,7 +914,7 @@
     "anchor": "runner-not-allowed"
   },
   {
-    "file": "assets/v1/cf580efe9-BZpAo1BL.js",
+    "file": "assets/v1/cf580efe9-Cmpv84vl.js",
     "english": "Run a server to preview your app, or enter a URL.",
     "translation": "启动服务器以预览应用，或输入网址。",
     "before": "Wn={descriptionIdle:\"Run a server to preview your app, or enter a URL.\",descriptionRunning:\"Open a server to preview your app, or enter a URL.\",descriptionEdit:\"Edit this list in .claude/launch.json.\",run:e=>`Run ${e}`,stop:e=>`Stop ${e}`,open:e=>`Open ${e}`,starting:\"Starting server\",startingRow:\"Starting\\u2026\",unansweredRow:e=>`No answer on :${e}`,seeAll:\"See all\"}",

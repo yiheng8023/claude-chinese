@@ -64,6 +64,22 @@ function mergeTranslations(base, translated, retiredIds = [], extraIds) {
   return merged;
 }
 
+// English is inline in recent renderers. Keep the same set of messages in
+// the installer and in the source audit, including conditional, JS-only IDs.
+function inlineIonTranslations(activeKeys, translated, policy) {
+  const matched = matchIonTranslations({}, translated, policy.variantIds);
+  if (!policy.extraIds) {
+    for (const id of policy.ids || []) delete matched[id];
+    return matched;
+  }
+  const allowed = new Set([...activeKeys, ...policy.extraIds]);
+  const merged = {};
+  for (const [id, text] of Object.entries(matched)) {
+    if (allowed.has(id)) merged[id] = text;
+  }
+  return merged;
+}
+
 function extractArchiveIonCatalog(archive) {
   const { collectMessages } = require('../tools/ui-coverage');
   const entries = asar.listPackage(archive).map(file => file.replace(/\\/g, '/').replace(/^\//, ''));
@@ -135,4 +151,4 @@ function readOfficialCatalog(info, layer = 'ion') {
   return fs.existsSync(file) ? { dictionary: JSON.parse(fs.readFileSync(file, 'utf8')), source: file, scope: 'installed-client' } : null;
 }
 
-module.exports = { readOfficialCatalog, retiredTranslations, mergeTranslations, matchIonTranslations };
+module.exports = { readOfficialCatalog, retiredTranslations, mergeTranslations, matchIonTranslations, inlineIonTranslations };

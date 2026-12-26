@@ -1379,5 +1379,6 @@
   "hBjOZpK2/A": "Your MCP server {name} is off because a Code session your organization ran could have changed a folder it uses.",
   "jiNGTkwKN8": "Can’t open {host}",
   "orcC+0Vbww": "Your antivirus software blocked {filename}. If you trust it, allow it there, then download it again.",
-  "pjnfqPcSWB": "Claude will change one of its security settings."
+  "pjnfqPcSWB": "Claude will change one of its security settings.",
+  "675jx5G/tk": "Saves {count, plural, one {# file} other {# files}}, {size}"
 }

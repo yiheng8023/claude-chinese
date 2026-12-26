@@ -56,6 +56,7 @@ function runPreflightCheck(options = {}) {
     try { assertReadableArchives(info.resourcesPath); } catch (error) { archiveError = error.message; }
     checks.push({ id: 'client-archives', name: '客户端资源归档', detail: archiveError || '归档头可读', passed: !archiveError, critical: true });
     if (archiveError) allPassed = false;
+    if (info.hasNativeChinese) return { allPassed, info, checks };
   }
 
   // 3. 运行中进程占用与文件锁释放探测

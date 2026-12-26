@@ -68,18 +68,19 @@ try {
   const [date, details, language] = require('../core/deprecation-ui').records;
   const { labels, effects } = require('../dict/deprecation-zh-CN.json');
   const zh = require('../dict/ion-zh-CN.json');
-  const sample = require('./fixtures/desktop-ui-19.56994.1.json');
+  const sample = require('./fixtures/desktop-ui-20.3155.1.json');
   const { retiredTranslations } = require('../core/catalogs');
   for (const layer of ['shell', 'ion']) {
     const baseline = require('../dict/catalog-retirements.json').find(x => x.clientVersion === '19.39161.4')[layer];
     assert.deepEqual(retiredTranslations(layer, baseline.compatibleHeaderSha256s[0]), retiredTranslations(layer, baseline.headerSha256));
   }
-  const banner = 'W/ljABSkMS';
+  const banner = 'NX4f230O/B';
   assert.match(sample.messages[banner].english, /some older servers/);
-  assert.match(zh[banner], /最早可能从 \{date\} 起，Claude 将无法连接部分旧服务器/);
+  assert.match(zh[banner], /自 \{date\} 起，Claude 不再支持部分旧版服务器/);
+  assert.match(zh[banner], /\{when, select, within \{在一天内\} other \{很快\}\}/);
   const inputs = { when: 'within', day: 'tomorrow', hours: 5, date: 'January 5, 2027' };
-  const showDate = (locale, t) => vm.runInNewContext('({' + date.after + '})', {
-    _: inputs, p: { locale }, t, _6: () => '12:00 PM PT'
+  const showDate = (locale, t, d) => vm.runInNewContext('({' + date.after + '})', {
+    v: inputs, m: { locale }, t, d, _6: () => '12:00 PM PT'
   });
   const day = '2027-01-05';
   const formatted = showDate('zh-CN', day);
@@ -88,6 +89,9 @@ try {
   assert.equal(formatted.hours, 5);
   assert.equal(showDate('zh-CN', '2027-01-06T03:00:00Z').date, '2027年1月5日');
   assert.equal(showDate('en-US', day).date, inputs.date);
+  const alternate = { date: 'January 4, 2027' };
+  assert.equal(showDate('zh-CN', day, alternate).date, '2027年1月4日');
+  assert.equal(showDate('en-US', day, alternate).date, alternate.date);
   const old = Object.keys(labels).find(s => s.startsWith('Server with only'));
   const replacement = Object.keys(labels).find(s => s.startsWith('one with ECDHE'));
   const warning = Object.keys(effects).find(s => s.startsWith('commands in chats'));
@@ -103,11 +107,13 @@ try {
       ]
     }, {
       heading: 'Stopped working January 5, 2027 (12:00 PM PT)', supportEnds: day, items: []
+    }, {
+      heading: 'Stops working soon after January 4, 2027', supportEnds: day, items: []
     }]
   };
   const clipboard = JSON.stringify(raw);
-  const view = locale => vm.runInNewContext('const ' + details.after + '; H', {
-    p: { locale }, g: raw, V: true, $: [], G1: (cache, index, value) => value, gl: (component, props) => props, j$: null
+  const view = locale => vm.runInNewContext('const ' + details.after + '; U', {
+    m: { locale }, _: raw, H: true, $: [], G1: (cache, index, value) => value, gl: (component, props) => props, j$: null
   });
   const localeOf = e => vm.runInNewContext('({' + language.after + '}).lang', { e });
   const shown = view('zh-CN');
@@ -123,6 +129,7 @@ try {
   assert.equal(group.items[2].use, 'autoModeEnabled');
   assert.equal(group.items[2].consequence, 'Unknown text.');
   assert.match(shown.groups[1].heading, /已于 .*12:00 PM PT/);
+  assert.equal(shown.groups[2].heading, '将在 2027年1月4日 后不久停止支持');
   assert.equal(localeOf(view('ja-JP')), 'en');
   assert.equal(view('ja-JP').groups, raw.groups);
   assert.equal(JSON.stringify(raw), clipboard, 'Copy report data must remain byte-for-byte unchanged');

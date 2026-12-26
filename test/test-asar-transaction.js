@@ -5,7 +5,7 @@ const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const asar = require('@electron/asar');
 const { applyPatch, restorePatch, packAsarSync, getRawHeaderSha256, patchClaudeExe } = require('../core/patcher');
-const { hashFile } = require('../core/asar-transaction');
+const { hashFile, applyAsarTransaction } = require('../core/asar-transaction');
 const { getClaudeInstallation } = require('../core/msix-detector');
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-transaction-test-'));
@@ -41,11 +41,20 @@ function writeVersion(version, mapName = 'DTt') {
 try {
   writeVersion('4.29.0');
   const original = hashes();
+  const originalInfo = getClaudeInstallation(root);
+  const skipped = applyAsarTransaction(originalInfo, {}, () => ({ success: true, nativeSupported: true }));
+  assert.equal(skipped.info.resourcesPath, res);
+  assert.deepEqual(hashes(), original);
+  assert(!fs.existsSync(path.join(res, '.claude_chinese_meta.json')));
+  assert(targets.every(name => !fs.existsSync(path.join(res, name + '.orig.bak'))));
   const first = applyPatch({ customPath: root });
   assert.equal(first.success, true, first.error);
   const patched = hashes();
   assert.notDeepEqual(patched, original);
   assert.equal(getClaudeInstallation(root).isPatched, true);
+  const status = getClaudeInstallation(root, { inspectOriginals: true });
+  assert.equal(status.hasNativeChinese, false);
+  assert.deepEqual(status.bundledChinese, { ion: [], shell: ['zh-Hans', 'zh-Hant'] });
   assert.equal(JSON.parse(asar.extractFile(path.join(res, 'ion-dist.asar'), path.join('i18n', 'en-US.json'))).greeting, 'Original 4.29.0');
   assert.equal(JSON.parse(asar.extractFile(path.join(res, 'app.asar'), path.join('resources', 'i18n', 'en-US.json'))).greeting, 'Original 4.29.0');
   assert.deepEqual(asar.extractFile(path.join(res, 'ion-dist.asar'), path.join('i18n', 'en-US.json')), fs.readFileSync(path.join(root, 'ion-source', 'i18n', 'en-US.json')));
@@ -90,10 +99,38 @@ try {
 
   // An official update left old backups behind; both reinstallation and restore
   // must preserve the NEW official version rather than reverting to 4.29.
+  const nativePath = path.join(root, 'ion-source', 'i18n', 'zh-Hans.json');
+  fs.writeFileSync(nativePath, '{"greeting":"原版主界面"}');
+  writeVersion('4.4211.0');
+  const withNative = hashes();
+  const previousBackups = targets.map(name => hashFile(path.join(res, name + '.orig.bak')));
+  assert.equal(getClaudeInstallation(root).hasNativeChinese, true);
+  assert.equal(applyPatch({ customPath: root }).nativeSupported, true);
+  assert.equal(restorePatch({ customPath: root }).nativeSupported, true);
+  assert.deepEqual(hashes(), withNative);
+  assert.deepEqual(targets.map(name => hashFile(path.join(res, name + '.orig.bak'))), previousBackups);
+  fs.unlinkSync(nativePath);
+  const partial = [
+    ['app', 'resources/i18n/zh-CN.json'],
+    ['ion', 'i18n/dynamic/zh-CN.json'],
+    ['ion', 'i18n/zh-CN.overrides.json'],
+    ['ion', 'i18n/frame-shell/zh-CN.json']
+  ];
+  const partialBytes = Buffer.from('{ "greeting": "原版局部词库" }\n');
+  for (const [kind, entry] of partial) {
+    const file = path.join(root, kind + '-source', entry);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, partialBytes);
+  }
+  fs.writeFileSync(path.join(root, 'ion-source/i18n/frame-shell/ja-JP.json'), '{"greeting":"日本語"}');
   writeVersion('4.4212.0', '$map42');
   const upgraded = hashes();
   assert.equal(getClaudeInstallation(root).isPatched, false);
   assert.equal(applyPatch({ customPath: root }).success, true);
+  for (const [kind, entry] of partial) {
+    const archive = path.join(res, kind === 'ion' ? 'ion-dist.asar' : 'app.asar');
+    assert(asar.extractFile(archive, path.normalize(entry)).equals(partialBytes), entry);
+  }
   assert.deepEqual(targets.map(n => hashFile(path.join(res, n + '.orig.bak'))), upgraded);
   assert.equal(restorePatch({ customPath: root }).success, true);
   assert.deepEqual(hashes(), upgraded);

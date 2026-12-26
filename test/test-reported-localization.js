@@ -12,8 +12,8 @@ const zh = require('../dict/ion-zh-CN.json');
 const shellZh = require('../dict/zh-CN.json');
 const translatedDocs = require('../dict/long-docs-zh-CN.json');
 const linuxHelpFixture = require('./fixtures/inference-help-6.28899.json');
-const currentHelpFixture = require('./fixtures/inference-help-19.56994.1.json');
-const currentUiFixture = require('./fixtures/desktop-ui-19.56994.1.json');
+const currentHelpFixture = require('./fixtures/inference-help-20.3155.1.json');
+const currentUiFixture = require('./fixtures/desktop-ui-20.3155.1.json');
 const retirements = require('../dict/catalog-retirements.json');
 const retired = retirements.find(row => row.clientVersion === '18.35363.0');
 
@@ -28,6 +28,13 @@ function protectedParts(text) {
 }
 
 const labels = {
+  'e/4U0ncl0h': 'PIN 码', jwo1yfU8Tw: 'PIN 码', QNuHCRQprM: 'PIN 码',
+  AJ2W7itqO2: '置顶', puLNUJezx6: '置顶', 'WATN+gDedS': '转发',
+  b9eW0AZlJl: '打开产物', GebYkabqA7: '删除产物', '7tJmPLpUEM': '未命名产物',
+  cXAlMRerxW: '定时任务', 'cc+3C6KB4m': '定时任务', dG8VrMkuAT: '定时任务',
+  '81cjBVJqo9': '电子邮件', '7OGek7kK1B': '邮箱',
+  '1ZiV0mGoCh': '此任务的浏览器', EtmEC06aQo: '正在等待其他实时画面关闭',
+  IPGpvR8ww9: '允许 {email} 访问此文件夹？', FwGTDFcdvX: '部分更改未能保存。',
   yg7hCzm7lg: '在侧边栏显示', ghioPlDq4x: '已自动关闭', 'KmZGokg/4C': '已关闭',
   'vXX3bY6A/C': '先回退到此处，再发送编辑后的消息', jlXY1qCwxf: '回退到此处',
   'x+veFm1mg9': '发送时会回退到此处', xPrBeIYyem: '回退并发送',
@@ -189,6 +196,20 @@ assert.equal(matchIonTranslations({}, zh, [key])[key], 'Claude');
 assert.equal(matchIonTranslations({}, zh)[key], 'Cowork');
 assert.equal(zh[key], 'Cowork');
 assert.equal(currentUiFixture.requireSharedModules, true);
+assert.match(zh['+wS7mj6Fua'], /仅输入.*切勿输入 PIN 码、密码或支付验证码/);
+assert.match(zh['71AQFwFXTi'], /其他|另一个网站/);
+assert.match(zh['z/7teU4+2c'], /能看到.*保持登录状态.*以您的身份操作/);
+assert.match(zh['xBSnhqUd/J'], /=0 \{没有可删除的登录信息。.*无法撤销/);
+assert.match(zh.PkGjvwHRs8, /仅收件邮箱/);
+assert.match(zh.HbdDAwMMY9, /无法确定.*先检查已发送/);
+assert.match(zh['2pqeRjDRRQ'], /mac \{Command\+Z\} other \{Ctrl\+Z\}/);
+for (const [id, record] of Object.entries(currentUiFixture.messages)) {
+  if (/\bin a minute\b/.test(record.english)) assert.match(zh[id], /(?:1|一)\s*分钟/, id);
+}
+assert.equal(currentUiFixture.messages['dgh7u/rfl7'].english, 'Search');
+assert.equal(zh['dgh7u/rfl7'], '搜索');
+assert.equal(shellZh['675jx5G/tk'], '保存 {count, plural, other {# 个文件}}，共 {size}');
+assert.equal(matchIonTranslations({ bSwtKn04os: 'Create artifact' }, zh).bSwtKn04os, '创建产物');
 
 const nativeStyles = JS_LITERAL_PATCHES.filter(patch => patch.intlMessages);
 assert.equal(nativeStyles.length, 3);
@@ -250,7 +271,7 @@ try {
   vm.runInContext(fs.readFileSync(path.join(root, 'factory.js'), 'utf8'), context);
   assert.equal(linuxHelpFixture.helpReferences, 184);
   assert.equal(resolveFixtureDocuments(linuxHelpFixture).length, 180);
-  assert.equal(resolveFixtureDocuments(currentHelpFixture).length, 235);
+  assert.equal(resolveFixtureDocuments(currentHelpFixture).length, 248);
   assert.equal(zh['IG5n0mukdA'], '键');
   assert.equal(zh['EcglP9ZtIw'], '密钥');
   assert.equal(zh['UAxIHLpY5k'], '进行中');
