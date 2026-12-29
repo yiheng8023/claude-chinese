@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。**v1.3.15** 适配 Windows **20.3155.1**。
+用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。**v1.3.16** 适配 Windows **20.3155.2**（同时兼容 **20.3155.1**）。
 
 > **Windows 10 / 11（x64）** 请从 [Anthropic 下载 Claude Desktop Win32（Squirrel）版](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect)，然后按 [快速开始](#快速开始) 安装汉化。
 
@@ -122,7 +122,14 @@ node cli.js restore
 
 ## 📋 版本适配说明
 
-### Windows 20.3155.1（v1.3.15）
+### Windows 20.3155.2（v1.3.16）
+
+- `20.3155.2` 为 `20.3155.1` 的构建重打包版本，外壳、主界面、独立窗口、动态词条与折叠配置说明均无文本变更。
+- 更新 `app.asar` 与 `ion-dist.asar` 归档头策略，并通过 `compatibleHeaderSha256s` 保持对 `20.3155.1` 的兼容。
+- 同步 41 个按需加载模块中 33 个重建后的源码 SHA-256 指纹，并在首屏引导映射中登记 `20.3155.2`。
+- 审阅范围维持 205 个桌面模块、17,443 条消息与 248 篇配置说明。
+
+### 已发布版本 v1.3.15（20.3155.1）
 
 - 在官方 Squirrel 原版的第三方推理模式下，**语言菜单有 11 项，未列简体或繁体中文**。外壳随附 `zh-Hans` 和 `zh-Hant`，主界面尚未随附中文词库。其他账号和客户端请以实际菜单和 [Claude 官方语言说明](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language) 为准。
 - `node cli.js status` 分开报告外壳和主界面的中文词库。已安装汉化时，双 ASAR 版本从校验过的原版备份读取这项信息。若原版主界面已附带简体中文词库，工具会跳过安装和还原，保留原文件。
@@ -130,20 +137,10 @@ node cli.js restore
 - **按需加载的界面**也纳入了核查。浏览器操作、通行密钥、人工验证、撤销提示和共享邀请等界面仅在特定条件下出现。本版核对了 41 个此类模块的 2,709 条消息，补齐其中 1,815 个键，含 3 条保留原格式的变量模板。汉化不会开启这些功能。
 - 合计审阅 205 个桌面模块、17,443 条消息和 248 篇配置说明。检查范围以原版客户端随附的资源为准，各账号实际可见的界面可能不同。
 
-### 已发布版本 v1.3.14（19.56994.1）
-
-- **适配无 `i18n/en-US.json` 新架构**：`19.56994.1` 的 `ion-dist.asar` 移除了 `i18n/en-US.json`（英文改由 JS 源码内嵌）。工具现支持从前端源码提取 `defaultMessage` 做漂移分析与校验，安装时不伪造英文目录，并结合已审阅的 `variantIds` 保留多义词区分。
-- **新增 `frame-shell` 独立窗口壳层汉化**：生成 `i18n/frame-shell/zh-CN.json` 并在 `frame-shell.html` 的 `data-shipped` / `data-catalogs` 元数据中注册 `zh-CN`。
-- **结构化首屏与内容锚点补丁**：首屏词库加载（`core/first-paint.js`）改用结构化特征匹配以适配变量重命名；限定界面补丁（`dict/scoped-ui-zh-CN.json` 与 `core/deprecation-ui.js`）改用业务内容锚点定位，减少构建哈希轮换导致的失效；移除已失效的隐藏开发者调试菜单补丁。
-- **词库与折叠说明更新**：
-  - Shell 层补译 12 条新词条（同期原版 `zh-Hans.json` 已覆盖其余 631 条缺口），同步 `dict/en-US.base.json` 至 `1,381` 条。
-  - Ion 主界面新增 **1,264** 条译文并修正 3 条既有译文（合计 **44,223** 条，审阅覆盖 **133** 个桌面活跃模块 / **12,742** 条消息），涵盖设置、用量图表、键盘快捷键（含消息格式与侧面板标签页）、搜索框、环境密钥、SSH 连接、插件连接器、分屏与变更图表、兼容性预警以及无 `ja-JP` 对应项的新编译调用文案；同步登记 **63** 个 `variantIds` 与 **285** 个 `extraIds`。
-  - 第三方推理折叠说明补译 30 篇新增或改写正文（合计 **235** 篇），同步更新 4 条 `claude-sonnet-5` 模型校验提示与 `deprecation-zh-CN.json` 新增说明项。
-  - 适配 `builtin-api-skills-zh-description` 新增的 `displayName` 字段；新增侧边会话插件弹窗技能简介映射（`builtin-popover-skills-zh-description`），并补齐内置技能 `draft-design-system` 简介。
-  - 详见 [Claude Desktop 官方更新日志](https://claude.com/docs/cowork/changelog) 与 [第三方推理配置更新日志](https://claude.com/docs/third-party/claude-desktop/configuration-changelog)。
-
 <details>
-<summary>展开历史版本适配记录（6.28899.2 ~ 19.39161.7）</summary>
+<summary>展开历史版本适配记录（6.28899.2 ~ 19.56994.1）</summary>
+
+- **19.56994.1**：适配移除 `i18n/en-US.json` 的新布局（源码内嵌英文提取与 `variantIds` 多义词区分），新增 `frame-shell` 独立窗口壳层汉化，首屏加载与限定界面补丁改用结构化/内容锚点匹配并移除失效调试菜单补丁；外壳补译 12 条，Ion 主界面新增 1,264 条、修订 3 条（审阅 133 个模块 / 12,742 条消息），折叠说明补译 30 篇（合计 235 篇），同步更新 `builtin-api-skills-zh-description`、`builtin-popover-skills-zh-description` 与 `draft-design-system`。
 
 - **19.39161.7**：新增 449 条主界面译文与 12 条外壳译文，涵盖输入框插件菜单、连接器工具、旧服务器兼容性预警（保留原时区与管理员报告原文）、产物文件夹与共享权限等；安装时保留原生简繁外壳词库并复用通过参数校验的同版本官方简体缺口补齐。
 - **19.39161.4**：补齐“从头开始 → 最近”、“显示 → 完整列表”及会话导入、定时任务、开发服务器与用量预算条件提示，适配新版预加载词库流程，核对 233 篇配置说明。
@@ -183,7 +180,7 @@ npm run test:matrix
 # 本地化一致性、折叠说明与 UI 覆盖审计
 npm run audit
 
-# 单独校验已审阅桌面模块覆盖（20.3155.1，205 个模块 / 17,443 条消息）
+# 单独校验已审阅桌面模块覆盖（20.3155.2，205 个模块 / 17,443 条消息）
 npm run audit:ui
 
 # npm 依赖安全审计（中危及以上或查询失败返回非零）
@@ -242,7 +239,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows 官网待注册更新修复脚本
 │   └── windows-shortcut.js / .ps1     # Windows 快捷方式创建工具
 ├── test/                              # 自动化回归测试套件与精简快照（fixtures/）
-│   ├── fixtures/                      # 当前 20.3155.1 与 Linux 基线 6.28899.6 快照
+│   ├── fixtures/                      # 当前 20.3155.2 与 Linux 基线 6.28899.6 快照
 │   ├── verify-dict.js                 # 字典语法与完整性断言
 │   ├── test-icu.js                    # ICU 语法与宿主英文对照校验
 │   ├── test-icu-structure.js          # 嵌套 ICU 结构校验

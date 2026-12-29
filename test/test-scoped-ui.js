@@ -68,11 +68,13 @@ try {
   const [date, details, language] = require('../core/deprecation-ui').records;
   const { labels, effects } = require('../dict/deprecation-zh-CN.json');
   const zh = require('../dict/ion-zh-CN.json');
-  const sample = require('./fixtures/desktop-ui-20.3155.1.json');
+  const sample = require('./fixtures/desktop-ui-20.3155.2.json');
   const { retiredTranslations } = require('../core/catalogs');
-  for (const layer of ['shell', 'ion']) {
-    const baseline = require('../dict/catalog-retirements.json').find(x => x.clientVersion === '19.39161.4')[layer];
-    assert.deepEqual(retiredTranslations(layer, baseline.compatibleHeaderSha256s[0]), retiredTranslations(layer, baseline.headerSha256));
+  for (const version of ['19.39161.4', '20.3155.2']) {
+    for (const layer of ['shell', 'ion']) {
+      const baseline = require('../dict/catalog-retirements.json').find(x => x.clientVersion === version)[layer];
+      assert.deepEqual(retiredTranslations(layer, baseline.compatibleHeaderSha256s[0]), retiredTranslations(layer, baseline.headerSha256));
+    }
   }
   const banner = 'NX4f230O/B';
   assert.match(sample.messages[banner].english, /some older servers/);

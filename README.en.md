@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Release **v1.3.15** targets Windows **20.3155.1**.
+A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Release **v1.3.16** targets Windows **20.3155.2** (compatible with **20.3155.1**).
 
 > **Windows 10 / 11 (x64)**: [Download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect), then follow [Quick Start](#quick-start) to install the localization.
 
@@ -122,7 +122,14 @@ node cli.js restore
 
 ## 📋 Release Adaptation Notes
 
-### Windows 20.3155.1 (v1.3.15)
+### Windows 20.3155.2 (v1.3.16)
+
+- `20.3155.2` is a build repack of `20.3155.1` with zero text changes across shell, main UI, window frame, dynamic messages, and expandable inference help texts.
+- Updates `app.asar` and `ion-dist.asar` archive-header policies and keeps `20.3155.1` compatible via `compatibleHeaderSha256s`.
+- Refreshes the source SHA-256 fingerprints of 33 rebuilt modules among the 41 on-demand conditional modules and registers `20.3155.2` in the first-paint bootstrap mapping.
+- Reviewed coverage remains 205 desktop modules, 17,443 messages, and 248 help texts.
+
+### Published v1.3.15 (20.3155.1)
 
 - **Built-in languages** vary by surface. On the unmodified Squirrel build tested in third-party inference mode, the language menu offered 11 options and neither Chinese script. The shell ships `zh-Hans` and `zh-Hant` catalogs. The main interface has no bundled Chinese catalog. Check your own account menu and the [official language guide](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language).
 - **Installation and restore** both skip an original client that already ships a Simplified Chinese main interface catalog. `node cli.js status` reports the shell and main catalogs separately. On patched dual-ASAR installations it checks the verified original backups.
@@ -130,20 +137,10 @@ node cli.js restore
 - **On-demand UI** includes browser actions, passkeys, human verification, undo notices and sharing invitations. We reviewed 2,709 messages across 41 such modules and added 1,815 entries, including three variable templates that keep their original formatting. The patch leaves feature availability unchanged.
 - The review covers 205 desktop modules, 17,443 messages and 248 help texts bundled with the client. The screens available to each account may vary.
 
-### Published v1.3.14 (19.56994.1)
-
-- **No-`i18n/en-US.json` layout support**: `19.56994.1` removes `i18n/en-US.json` from `ion-dist.asar` (English now ships inline in JS). The toolkit extracts `defaultMessage` directly from renderer bundles for drift analysis and checks, never fabricates `en-US.json`, and keeps version-specific disambiguation via reviewed `variantIds`.
-- **`frame-shell` localization**: generates `i18n/frame-shell/zh-CN.json` and registers `zh-CN` inside `frame-shell.html` (`data-shipped` / `data-catalogs`).
-- **Resilient structural and anchor matching**: `core/first-paint.js` matches structural anchors across renamed minified symbols; `dict/scoped-ui-zh-CN.json` and `core/deprecation-ui.js` match explicit content anchors instead of brittle chunk hashes; the obsolete hidden developer-menu patch was removed.
-- **Catalog and help updates**:
-  - Shell layer adds 12 new translations (the build's native `zh-Hans.json` covers the remaining 631 gaps) and syncs `dict/en-US.base.json` to `1,381` entries.
-  - Ion UI adds **1,264** translations and updates 3 existing entries (**44,223** total keys; reviewed scope covers **133** active desktop modules / **12,742** messages), including Settings, Usage charts, Keyboard shortcuts (message formatting and side-panel tabs), search inputs, environment secrets, SSH connections, plugin connectors, split-view and change diagrams, compatibility notices, and compiled call messages absent from `ja-JP.json`; registers **63** `variantIds` and **285** `extraIds`.
-  - Expandable third-party inference help adds 30 new or revised entries (**235** total reviewed bodies), updates 4 `claude-sonnet-5` validation hints, and adds new `deprecation-zh-CN.json` notices.
-  - Updates `builtin-api-skills-zh-description` to tolerate the new `displayName` spread field, adds `builtin-popover-skills-zh-description` for the side-panel plugin popover, and adds the `draft-design-system` built-in skill description.
-  - References: [Claude Desktop changelog](https://claude.com/docs/cowork/changelog) · [Configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog).
-
 <details>
-<summary>Expand previous adaptation history (6.28899.2 – 19.39161.7)</summary>
+<summary>Expand previous adaptation history (6.28899.2 – 19.56994.1)</summary>
+
+- **19.56994.1**: adapted to the layout without `i18n/en-US.json` (inline English extraction and `variantIds` disambiguation), added `frame-shell` localization, switched first-paint and scoped UI patches to structural/content anchors, and removed the obsolete hidden dev-menu patch; added 12 shell entries, 1,264 Ion UI entries with 3 fixes (133 modules / 12,742 messages reviewed), and 30 help texts (235 total), and updated `builtin-api-skills-zh-description`, `builtin-popover-skills-zh-description`, and `draft-design-system`.
 
 - **19.39161.7**: added 449 UI translations and 12 shell entries covering composer plugin menus, connector tools, server compatibility warnings (preserving original time zones and admin report text), artifact folders, and sharing permissions; preserved native Chinese shell catalogs and reused validated official Simplified Chinese entries for gaps.
 - **19.39161.4**: localized "Recent" under "Start from scratch", "Lists in full" under "Show", and conditional notices for session imports, scheduled tasks, dev servers, and budgets; adapted first-paint loading and reviewed 233 inference help texts.
@@ -183,7 +180,7 @@ npm run test:matrix
 # Consistency, expandable help, and UI coverage audits
 npm run audit
 
-# Reviewed desktop module coverage check (20.3155.1, 205 modules / 17,443 messages)
+# Reviewed desktop module coverage check (20.3155.2, 205 modules / 17,443 messages)
 npm run audit:ui
 
 # npm dependency advisory audit (fails on moderate+ or query error)
@@ -242,7 +239,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows pending-update repair helper
 │   └── windows-shortcut.js / .ps1     # Windows shortcut creator
 ├── test/                              # Automated regression suites & pruned fixtures/
-│   ├── fixtures/                      # Current 20.3155.1 and Linux 6.28899.6 snapshots
+│   ├── fixtures/                      # Current 20.3155.2 and Linux 6.28899.6 snapshots
 │   ├── verify-dict.js                 # Dictionary syntax and completeness assertions
 │   ├── test-icu.js                    # ICU syntax & installed English comparison
 │   ├── test-icu-structure.js          # Nested ICU structure checks

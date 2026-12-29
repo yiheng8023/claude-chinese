@@ -9,7 +9,7 @@ const { records: scoped, scopedSourceFiles } = require('../core/scoped-ui');
 const { matchIonTranslations, mergeTranslations, retiredTranslations, inlineIonTranslations } = require('../core/catalogs');
 const snapshots = [
   require('../test/fixtures/desktop-ui-6.28899.6.json'),
-  require('../test/fixtures/desktop-ui-20.3155.1.json')
+  require('../test/fixtures/desktop-ui-20.3155.2.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');

@@ -12,8 +12,8 @@ const zh = require('../dict/ion-zh-CN.json');
 const shellZh = require('../dict/zh-CN.json');
 const translatedDocs = require('../dict/long-docs-zh-CN.json');
 const linuxHelpFixture = require('./fixtures/inference-help-6.28899.json');
-const currentHelpFixture = require('./fixtures/inference-help-20.3155.1.json');
-const currentUiFixture = require('./fixtures/desktop-ui-20.3155.1.json');
+const currentHelpFixture = require('./fixtures/inference-help-20.3155.2.json');
+const currentUiFixture = require('./fixtures/desktop-ui-20.3155.2.json');
 const retirements = require('../dict/catalog-retirements.json');
 const retired = retirements.find(row => row.clientVersion === '18.35363.0');
 

@@ -7564,14 +7564,20 @@
     }
   },
   {
-    "clientVersion": "20.3155.1",
+    "clientVersion": "20.3155.2",
     "shell": {
-      "headerSha256": "5753c6a9b9998f0367644899fb560eaaa9823181777bb71e2bf69a1344ffd2e0",
+      "headerSha256": "4b87d8121de4a715c7f931e31b973ae10ed59644fe56db7a6754e9fa02e749cd",
+      "compatibleHeaderSha256s": [
+        "5753c6a9b9998f0367644899fb560eaaa9823181777bb71e2bf69a1344ffd2e0"
+      ],
       "ids": [],
       "extraIds": []
     },
     "ion": {
-      "headerSha256": "d35b34b601656e21ba28dfc02f99c4dc544cd50b5ad1ac9a32a20422087ad63c",
+      "headerSha256": "fd28832472c56ea58e03ad760465a00ab499207ee1cff8fee9c7cba1e732c91f",
+      "compatibleHeaderSha256s": [
+        "d35b34b601656e21ba28dfc02f99c4dc544cd50b5ad1ac9a32a20422087ad63c"
+      ],
       "ids": [],
       "extraIds": [
         "+4u2KJ9dYm",

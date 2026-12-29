@@ -70,6 +70,7 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   assert.equal(patchFirstPaint(latestFile, latestPrimed), latestPrimed);
   const v20File = bootstrapFiles.get('20.3155.1');
   assert.equal(v20File, 'shared-32-C1oeVz77.js');
+  assert.equal(bootstrapFiles.get('20.3155.2'), v20File);
   assert.equal(patchFirstPaint(v20File, latestSource), latestPrimed);
   assert.equal(patchFirstPaint(v20File, latestPrimed), latestPrimed);
   assert.throws(() => patchFirstPaint(v20File, latestSource.replace('firstTry,r', 'other,r')), /首帧/);
