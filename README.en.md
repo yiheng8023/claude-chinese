@@ -231,7 +231,7 @@ claude-chinese/
 │   └── catalog-policy.json            # Extra keys and active help hashes per archive
 ├── core/                              # Injection, detection, and transaction engine
 │   ├── patcher.js                     # Core patch and restore engine
-│   ├── catalogs.js                    # Catalog reader, inline source extractor & variant matcher
+│   ├── catalogs.js                    # Catalog reader, inline source extractor & policy merger
 │   ├── asar-transaction.js            # Dual-ASAR staging, recovery records & rollback
 │   ├── file-replacement.js            # Same-directory replacement and flush verification
 │   ├── launch-lock.js                 # Launch and write mutex

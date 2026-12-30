@@ -231,7 +231,7 @@ claude-chinese/
 │   └── catalog-policy.json            # 按原版归档选择额外键与活跃说明哈希
 ├── core/                              # 注入、探测与事务引擎
 │   ├── patcher.js                     # 核心注入与还原引擎
-│   ├── catalogs.js                    # 英文目录读取、源码提取与变体匹配
+│   ├── catalogs.js                    # 英文目录读取、源码提取与策略合并
 │   ├── asar-transaction.js            # 双 ASAR 事务暂存、恢复记录与回滚
 │   ├── file-replacement.js            # 同目录文件替换与刷盘校验
 │   ├── launch-lock.js                 # 启动与写入互斥锁

@@ -322,6 +322,9 @@ for (const titleField of ['', '...e.display_name&&{title:e.display_name},', '...
 }
 
 const popoverSkillPatch = JS_LITERAL_PATCHES.find(rule => rule.id === 'builtin-popover-skills-zh-description');
+assert.equal(popoverSkillPatch.files, undefined, 'Popover skill description patch must not hard-pin a chunk filename');
+assert.equal(zh['3/hTzeFLXO'], '删除产物失败。');
+assert.equal(zh.YZl5LT6OZn, '服务端自动模式检查');
 {
   const original = 'function og(e,t){return e.skills.filter(OI).map(n=>{var r=Ky(n.name);return{label:r,description:n.description,onSelect:()=>t(gA(n.name,e.name),r,n.description,n.argumentHint)}})}';
   const localized = original.replace(popoverSkillPatch.enPattern, popoverSkillPatch.zhSnippet);

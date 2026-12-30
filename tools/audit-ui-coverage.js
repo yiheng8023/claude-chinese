@@ -89,7 +89,7 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   let conditionalFilesChecked = 0;
   if (policy.extraIds) {
     const merged = hasEnglishCatalog
-      ? mergeTranslations(english(english, translated), policy.extraIds)
+      ? mergeTranslations(english, translated, policy.extraIds)
       : inlineIonTranslations(knownIds || [], translated, policy);
     const dynamicEn = JSON.parse(read('i18n/dynamic/en-US.json'));
     const mergedDynamic = mergeTranslations(dynamicEn, dynamic, policy.dynamicExtraIds);

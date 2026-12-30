@@ -392,7 +392,6 @@ const JS_LITERAL_PATCHES = [
   },
   {
     id: 'builtin-popover-skills-zh-description',
-    files: ['c1b58851d-2u_p_WnI.js'],
     description: '侧边会话插件弹窗内置技能简介中文映射',
     enGuard: '.skills.filter(',
     zhGuard: '.skills.filter(',
