@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { patchShellLocale, shellWithNativeFallback } = require('../core/shell-locale');
+const { patchShellLocale, patchGatedMessagesLocale, shellWithNativeFallback } = require('../core/shell-locale');
 
 const base = Object.freeze({ own: 'Ours', ready: 'Ready {name}', count: '{n, plural, other {# items}}', markup: 'Plain', bad: 'Bad' });
 const simplified = Object.freeze({ own: '官方', ready: '{name} 已就绪', count: '{n} 项', markup: '<a>超链接</a>', bad: 1, old: '已过期' });
@@ -24,6 +24,56 @@ for (const name of ['fwt', 'DTt', '$newMap_42']) {
 const unrelated = 'const settings={en:"en-US",secret:"not a locale map"};';
 assert.equal(patchShellLocale(unrelated).content, unrelated);
 assert.equal(patchShellLocale(unrelated).mapCount, 0);
+
+// Main-process 3P gatedMessagesFor allowlist and lazy loader must accept zh-CN while preserving fallback.
+let gatedAsyncDone = 0;
+process.on('beforeExit', () => assert.equal(gatedAsyncDone, 2, 'gatedMessagesFor async assertions must complete'));
+for (const loaderStyle of [
+  'd={"de-DE":()=>Promise.resolve().then(()=>require("./index.chunk-de.js")),"fr-FR":()=>Promise.resolve().then(()=>require("./index.chunk-fr.js")),"ja-JP":()=>Promise.resolve().then(()=>require("./index.chunk-ja.js"))}',
+  'd={"de-DE":()=>Promise.resolve().then((()=>require("./index.chunk-de.js"))),"fr-FR":()=>Promise.resolve().then((()=>require("./index.chunk-fr.js"))),"ja-JP":()=>Promise.resolve().then((()=>require("./index.chunk-ja.js")))}'
+]) {
+  const gatedSource =
+    'var r="en-US.de-DE.fr-FR.ko-KR.ja-JP.es-419.es-ES.it-IT.hi-IN.pt-BR.id-ID.zh-Hans.zh-Hant".split("."),' +
+    loaderStyle + ';' +
+    'function m({appLocale:e,accountLocale:t}){let n=(e||t||"en-US").toLowerCase();return r.find(e=>e.toLowerCase()===n)??"en-US"}' +
+    'async function v(e){let n=await d[e.locale]?.();return{...e,messages:Object.fromEntries(Object.entries(e.messages).map(([k,val])=>[k,n?.default?.[k]??val]))}}' +
+    'exports.gatedMessagesFor=async function(e){return v({locale:m(e),messages:{"secret:rmpphu":"English note"}})};';
+  const unpatchedCtx = vm.createContext({ exports: {}, require: () => ({}), Promise });
+  vm.runInContext(gatedSource, unpatchedCtx);
+  assert.equal(unpatchedCtx.m({ appLocale: 'zh-CN', accountLocale: 'zh-CN' }), 'en-US');
+
+  const patched = patchGatedMessagesLocale(gatedSource);
+  assert.equal(patched.matchCount, 1);
+  assert.equal(patched.loaderCount, 1);
+  const patchedCtx = vm.createContext({
+    exports: {},
+    Promise,
+    require: id => id === './gated-zh-CN.js'
+      ? { default: { 'secret:rmpphu': '测试译文' }, keptHere: { 'secret:rmpphu': '测试译文' } }
+      : {}
+  });
+  vm.runInContext(patched.content, patchedCtx);
+  assert.equal(patchedCtx.m({ appLocale: 'zh-CN' }), 'zh-CN');
+  assert.equal(patchedCtx.m({ accountLocale: 'zh-CN' }), 'zh-CN');
+  assert.equal(patchedCtx.m({ appLocale: 'ja-JP' }), 'ja-JP');
+  assert.equal(patchedCtx.m({ appLocale: 'xx-YY' }), 'en-US');
+  patchedCtx.exports.gatedMessagesFor({ appLocale: 'zh-CN' }).then(result => {
+    assert.equal(result.locale, 'zh-CN');
+    assert.equal(result.messages['secret:rmpphu'], '测试译文');
+    gatedAsyncDone++;
+  });
+
+  const idempotent = patchGatedMessagesLocale(patched.content);
+  assert.equal(idempotent.matchCount, 1);
+  assert.equal(idempotent.loaderCount, 1);
+  assert.equal(idempotent.content, patched.content);
+
+  const nonGated = 'var r="en-US.de-DE.fr-FR.ja-JP".split(".");';
+  const unchanged = patchGatedMessagesLocale(nonGated);
+  assert.equal(unchanged.matchCount, 0);
+  assert.equal(unchanged.loaderCount, 0);
+  assert.equal(unchanged.content, nonGated);
+}
 
 const { JS_LITERAL_PATCHES } = require('../core/patcher');
 const picker = JS_LITERAL_PATCHES.find(patch => patch.id === 'language-picker-zh-cn-display');

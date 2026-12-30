@@ -1,6 +1,6 @@
 {
   "name": "claude-chinese",
-  "version": "1.3.16",
+  "version": "1.3.17",
   "description": "Claude Desktop 中文汉化工具包 (Chinese Localization for Claude Desktop)",
   "main": "cli.js",
   "engines": {
@@ -16,7 +16,7 @@
     "test:ast": "node test/test-ast-syntax.js",
     "test:matrix": "node tools/upstream-compatibility-matrix.js",
     "verify:client": "node tools/verify-client.js",
-    "audit": "node tools/comprehensive-audit.js && node tools/ultimate-consistency-audit.js && node tools/audit-inference-help.js && node tools/audit-ui-coverage.js",
+    "audit": "node tools/comprehensive-audit.js && node tools/ultimate-consistency-audit.js && node tools/audit-inference-help.js && node tools/audit-ui-coverage.js && node tools/audit-gated-messages.js && node tools/audit-full-catalog.js",
     "audit:deps": "npm audit --audit-level=moderate",
     "scan:drift": "node tools/drift-detector.js",
     "compile": "node tools/compile-zh-dict.js",

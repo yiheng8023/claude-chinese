@@ -9,7 +9,7 @@ const { records: scoped, scopedSourceFiles } = require('../core/scoped-ui');
 const { matchIonTranslations, mergeTranslations, retiredTranslations, inlineIonTranslations } = require('../core/catalogs');
 const snapshots = [
   require('../test/fixtures/desktop-ui-6.28899.6.json'),
-  require('../test/fixtures/desktop-ui-20.3155.2.json')
+  require('../test/fixtures/desktop-ui-20.10192.1.json')
 ];
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');
@@ -120,7 +120,10 @@ function auditUiCoverage(info = getClaudeInstallation()) {
       const frameRef = files.find(file => /^i18n\/frame-shell\/(?!zh-CN)[^/]+\.json$/.test(file));
       if (frameRef) {
         const frameIds = Object.keys(JSON.parse(read(frameRef)));
-        const frame = Object.fromEntries(frameIds.filter(id => Object.hasOwn(merged, id)).map(id => [id, merged[id]]));
+        const frameLookup = hasEnglishCatalog ? merged : matchIonTranslations({}, translated, policy.variantIds);
+        const frame = Object.fromEntries(frameIds
+          .filter(id => Object.hasOwn(merged, id) || Object.hasOwn(frameLookup, id))
+          .map(id => [id, Object.hasOwn(merged, id) ? merged[id] : frameLookup[id]]));
         checkCatalog('i18n/frame-shell/zh-CN.json', frame);
       }
       installedCatalogChecked = true;

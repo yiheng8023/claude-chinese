@@ -2564,5 +2564,7 @@
   "jiNGTkwKN8": "无法打开 {host}",
   "orcC+0Vbww": "你的杀毒软件已拦截 {filename}。如果你信任它，请在杀毒软件中允许后再重新下载。",
   "pjnfqPcSWB": "Claude 将更改其某项安全设置。",
-  "675jx5G/tk": "保存 {count, plural, other {# 个文件}}，共 {size}"
+  "675jx5G/tk": "保存 {count, plural, other {# 个文件}}，共 {size}",
+  "ZsohOqOTmK": "永不允许",
+  "pL1+CmvJlk": "如果这不是您预期的操作，请选择“{cancel}”。"
 }

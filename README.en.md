@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Release **v1.3.16** targets Windows **20.3155.2** (compatible with **20.3155.1**).
+A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Release **v1.3.17** targets Windows **20.10192.1** (retaining historical policy compatibility for **20.3155.2** / **20.3155.1**).
 
 > **Windows 10 / 11 (x64)**: [Download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect), then follow [Quick Start](#quick-start) to install the localization.
 
@@ -24,7 +24,7 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Rel
 ## 🌟 Key Features
 
 - **Native i18n overlays**: generate Chinese catalogs incrementally while keeping official English or inline source messages as fallback, without fabricating a missing `i18n/en-US.json`.
-- **Multi-layer coverage**: covers native Shell menus, Ion/Web UI, the `frame-shell` standalone window shell, dynamic model descriptions, and expandable third-party inference help texts.
+- **Multi-layer coverage**: covers native Shell menus, main-process gated messages (`secret:*`), Ion/Web UI, the `frame-shell` standalone window shell, dynamic model descriptions, and expandable third-party inference help texts.
 - **Structural and anchor matching**: main-process locale registration, first-paint catalog priming, and scoped UI patches match stable code structures or content anchors instead of depending solely on rotating build chunk hashes and minified names.
 - **Consistent terminology and validation**: distinguishes Diff from Change and Branch from Fork, preserves configuration keys, model IDs, and protocol names, parses ICU messages and placeholders, and syntax-checks modified JavaScript.
 - **Recoverable installation**: stages and verifies target files before replacement, persists recovery records, retains matching original backups, checks file SHA-256, toolkit version, and dictionary digests, and refuses to downgrade a newer official build with stale backups.
@@ -122,23 +122,26 @@ node cli.js restore
 
 ## 📋 Release Adaptation Notes
 
-### Windows 20.3155.2 (v1.3.16)
+### Windows 20.10192.1 (v1.3.17)
+
+- **Shell catalog**: adds 2 entries not covered by the build's native `zh-Hans.json` (`ZsohOqOTmK`, `pL1+CmvJlk`), bringing `dict/en-US.base.json` to **1,384** keys.
+- **Main-process gated catalog and post-install English fallback fix**: adds `dict/gated-zh-CN.json` (covering all **1,832** `secret:*` gated messages), registers the `zh-CN` allowlist and lazy loader module (`.vite/build/gated-zh-CN.js`) in `core/shell-locale.js`, and fixes the renderer gated-locale fallback deadlock in `core/first-paint.js` that could leave the UI in English after install or update.
+- **Full main UI and window-frame catalogs**: additively merges **18,036** new translations into `dict/ion-zh-CN.json` (**65,968** total), achieving 100% coverage of all **44,267** main UI keys, **3,225** `frame-shell` keys, and **2,019** `inlineOnly` extra keys in `20.10192.1`, and fixes `frame-shell/zh-CN.json` dropping keys absent from the main catalog.
+- **Third-party inference help docs**: translates **35** new, revised, or dynamically constructed help bodies with AST coverage across all **262** active bodies (including all 14 bodies expanded from 11 dynamic/wrapper calls, synced with `activeHelpHashes`); updates `core/deprecation-ui.js` and adds 2 revised notice effects in `dict/deprecation-zh-CN.json`.
+- **Anchor-scoped UI patches**: updates source file mappings for all 95 existing rules and 9 minified/text changes, and appends 7 new configuration validation messages (**102** rules in `dict/scoped-ui-zh-CN.json`); registers `20.10192.1` (`shared-32-C-qa5qCI.js`) in the first-paint bootstrap map.
+- **Zero-blind-spot audit gates**: adds `tools/audit-gated-messages.js` and `tools/audit-full-catalog.js` and upgrades `tools/audit-inference-help.js` with AST evaluation of dynamic calls and `activeHelpHashes` verification, all wired into `npm run audit`; preserves the reviewed baseline of **208** desktop modules and **17,950** messages (including **43** on-demand conditional modules / **2,469** messages), and adds `20.10192.1` archive-header policies for `app.asar` and `ion-dist.asar` while keeping existing policies intact.
+
+### Published v1.3.16 (20.3155.2)
 
 - `20.3155.2` is a build repack of `20.3155.1` with zero text changes across shell, main UI, window frame, dynamic messages, and expandable inference help texts.
 - Updates `app.asar` and `ion-dist.asar` archive-header policies and keeps `20.3155.1` compatible via `compatibleHeaderSha256s`.
 - Refreshes the source SHA-256 fingerprints of 33 rebuilt modules among the 41 on-demand conditional modules and registers `20.3155.2` in the first-paint bootstrap mapping.
 - Reviewed coverage remains 205 desktop modules, 17,443 messages, and 248 help texts.
 
-### Published v1.3.15 (20.3155.1)
-
-- **Built-in languages** vary by surface. On the unmodified Squirrel build tested in third-party inference mode, the language menu offered 11 options and neither Chinese script. The shell ships `zh-Hans` and `zh-Hant` catalogs. The main interface has no bundled Chinese catalog. Check your own account menu and the [official language guide](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language).
-- **Installation and restore** both skip an original client that already ships a Simplified Chinese main interface catalog. `node cli.js status` reports the shell and main catalogs separately. On patched dual-ASAR installations it checks the verified original backups.
-- **UI dictionary changes** include 3,709 new entries and 17 corrections. Translations cover the 1,171 new main interface keys and 105 new window frame keys since the previous build. The two sets share 103 keys. Updates cover first paint, session permissions, WSL folders, plugins and third-party inference settings.
-- **On-demand UI** includes browser actions, passkeys, human verification, undo notices and sharing invitations. We reviewed 2,709 messages across 41 such modules and added 1,815 entries, including three variable templates that keep their original formatting. The patch leaves feature availability unchanged.
-- The review covers 205 desktop modules, 17,443 messages and 248 help texts bundled with the client. The screens available to each account may vary.
-
 <details>
-<summary>Expand previous adaptation history (6.28899.2 – 19.56994.1)</summary>
+<summary>Expand previous adaptation history (6.28899.2 – 20.3155.1)</summary>
+
+- **20.3155.1**: added 3,709 UI entries and 17 fixes (covering 1,171 new main UI keys and 105 window-frame keys, 103 shared), reviewed 2,709 messages across 41 on-demand modules and filled 1,815 keys (205 modules / 17,443 messages / 248 help texts total); split shell vs main catalog reporting in `node cli.js status` and skipped install/restore when the original main UI ships Simplified Chinese.
 
 - **19.56994.1**: adapted to the layout without `i18n/en-US.json` (inline English extraction and `variantIds` disambiguation), added `frame-shell` localization, switched first-paint and scoped UI patches to structural/content anchors, and removed the obsolete hidden dev-menu patch; added 12 shell entries, 1,264 Ion UI entries with 3 fixes (133 modules / 12,742 messages reviewed), and 30 help texts (235 total), and updated `builtin-api-skills-zh-description`, `builtin-popover-skills-zh-description`, and `draft-design-system`.
 
@@ -177,10 +180,10 @@ npm run test:ast
 # Upstream compatibility matrix and mutation testing
 npm run test:matrix
 
-# Consistency, expandable help, and UI coverage audits
+# Consistency, expandable help, UI coverage, gated messages, and full catalog audits
 npm run audit
 
-# Reviewed desktop module coverage check (20.3155.2, 205 modules / 17,443 messages)
+# Reviewed desktop module coverage check (20.10192.1, 208 modules / 17,950 messages)
 npm run audit:ui
 
 # npm dependency advisory audit (fails on moderate+ or query error)
@@ -192,7 +195,7 @@ npm run verify:client -- "<installation root>"
 
 See [package-lock.json](package-lock.json) for resolved versions of `@electron/asar` and transitive dependencies. `npm run audit:deps` requires access to the npm advisory service; query errors fail closed and do not by themselves indicate a vulnerability.
 
-- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,382 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
+- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,384 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
 - **ICU firewall (`test/test-icu.js`)**: parses every ICU message and compares against the installed English catalogs when available.
 - **Lifecycle and transactions (`test/test-restore-cycle.js`, `test/test-asar-lifecycle.js`, `test/test-asar-transaction.js`)**: checks install, idempotence, rollback, upgrade protection, native Chinese shell preservation, and the `19.56994.1+` layout without `i18n/en-US.json`.
 - **Cross-platform probing (`test/test-cross-platform-live.js`)**: validates auto-detection and loose-layout patching/restoration across Windows, macOS, and Linux.
@@ -210,12 +213,13 @@ claude-chinese/
 │   ├── ci.yml                         # Cross-platform CI test pipeline
 │   └── upstream-matrix-sentinel.yml   # Daily compatibility & security sentinel
 ├── dict/                              # Localization dictionaries and retirement data
-│   ├── en-US.base.json                # Shell baseline English keys (1,382 entries)
+│   ├── en-US.base.json                # Shell baseline English keys (1,384 entries)
 │   ├── zh-CN.json                     # Shell menu dictionary
 │   ├── ion-zh-CN.json                 # Web/Ion core UI & frame-shell shared dictionary
 │   ├── dynamic-zh-CN.json             # Dynamic model feature & badge dictionary
+│   ├── gated-zh-CN.json               # Main-process gated messages (1,832 secret:* keys)
 │   ├── long-docs-zh-CN.json           # Expandable third-party inference help texts
-│   ├── scoped-ui-zh-CN.json           # Anchor-scoped UI context patches (95 rules)
+│   ├── scoped-ui-zh-CN.json           # Anchor-scoped UI context patches (102 rules)
 │   ├── deprecation-zh-CN.json         # Deprecation & server compatibility notice labels
 │   ├── ion-source-variants.json       # Exact-English overrides for reused message IDs
 │   └── catalog-retirements.json       # Archive retirement policies, extra IDs & help hashes
@@ -229,17 +233,17 @@ claude-chinese/
 │   ├── squirrel-installation.js       # Windows Squirrel release index resolver
 │   ├── localization-state.js          # Toolkit version and dictionary digest fingerprint
 │   ├── localization-target.js         # Protected installation guard
-│   ├── first-paint.js                 # Structural first-paint catalog priming patch
+│   ├── first-paint.js                 # Structural first-paint priming & gated fallback patch
 │   ├── scoped-ui.js                   # Anchor-scoped patch registry and fast guard
 │   ├── deprecation-ui.js              # Notice localization patch (preserves raw admin report)
-│   ├── shell-locale.js                # Main-process locale registration & native fallback
+│   ├── shell-locale.js                # Main-process locale & gated loader registration, native fallback
 │   ├── permissions.js                 # Windows ACL inspection and cleanup
 │   ├── preflight.js                   # Environment preflight checker
 │   ├── windows-package.js / .ps1      # Windows registered-package inspection helper
 │   ├── windows-official-repair.ps1    # Windows pending-update repair helper
 │   └── windows-shortcut.js / .ps1     # Windows shortcut creator
 ├── test/                              # Automated regression suites & pruned fixtures/
-│   ├── fixtures/                      # Current 20.3155.2 and Linux 6.28899.6 snapshots
+│   ├── fixtures/                      # Current 20.10192.1 and Linux 6.28899.6 snapshots
 │   ├── verify-dict.js                 # Dictionary syntax and completeness assertions
 │   ├── test-icu.js                    # ICU syntax & installed English comparison
 │   ├── test-icu-structure.js          # Nested ICU structure checks
@@ -265,8 +269,10 @@ claude-chinese/
 │   ├── drift-detector.js              # Upstream drift analyzer
 │   ├── comprehensive-audit.js         # Dictionary, HTML tag, term & ICU audit
 │   ├── ultimate-consistency-audit.js  # 8-point global consistency audit
-│   ├── audit-inference-help.js        # Expandable help source-fingerprint check
+│   ├── audit-inference-help.js        # Expandable help AST & active-hash check
 │   ├── audit-ui-coverage.js           # Reviewed desktop module coverage check
+│   ├── audit-gated-messages.js        # Main-process gated messages integrity & parity audit
+│   ├── audit-full-catalog.js          # Full main, frame-shell & inlineOnly catalog coverage audit
 │   ├── ui-coverage.js                 # AST message extraction & validation library
 │   ├── icu-validator.js               # ICU parser and comparator
 │   ├── native-translation.js          # Upstream-standardized patch helper

@@ -5,7 +5,8 @@ const path = require('node:path');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { artifactPaths, hashFile, readMeta, verifyIntegrity } = require('../core/asar-transaction');
-const { bootstrapFiles, patchFirstPaint } = require('../core/first-paint');
+const { bootstrapFiles, patchFirstPaint, patchGatedLocaleFallback, hasPatchedGatedLocaleFallback } = require('../core/first-paint');
+const { patchGatedMessagesLocale } = require('../core/shell-locale');
 
 function verifyClient(customPath) {
   const info = getClaudeInstallation(customPath);
@@ -71,6 +72,30 @@ function verifyClient(customPath) {
   }
   assert.equal(registered, 1, '主进程中文语言注册');
   const startupChecks = [];
+  const origAppBuildFiles = asar.listPackage(app + '.orig.bak').filter(file => file.endsWith('.js') && file.includes('build'));
+  let gatedMessagesVerified = false;
+  let gatedCatalogBundled = false;
+  for (const file of origAppBuildFiles) {
+    const entry = file.replace(/^[\\/]/, '');
+    const original = asar.extractFile(app + '.orig.bak', entry).toString('utf8');
+    if (!original.includes('exports.gatedMessagesFor=')) continue;
+    const expected = patchGatedMessagesLocale(original);
+    assert.equal(expected.matchCount, 1, '门控词库语言白名单匹配');
+    assert.equal(expected.loaderCount, 1, '门控词库懒加载映射匹配');
+    const installed = asar.extractFile(app, entry).toString('utf8');
+    assert(installed !== original && installed === expected.content, '门控词库语言白名单与加载器补丁');
+    gatedMessagesVerified = true;
+    const gatedDictPath = path.join(__dirname, '..', 'dict', 'gated-zh-CN.json');
+    if (fs.existsSync(gatedDictPath)) {
+      const gatedDict = JSON.parse(fs.readFileSync(gatedDictPath, 'utf8'));
+      const expectedModule = `"use strict";var e=${JSON.stringify(gatedDict)};exports.default=e,exports.keptHere=e;\n`;
+      const bundled = asar.extractFile(app, path.join('.vite', 'build', 'gated-zh-CN.js')).toString('utf8');
+      assert.equal(bundled, expectedModule, '门控词库中文模块字节不一致');
+      gatedCatalogBundled = true;
+    }
+  }
+  if (gatedMessagesVerified) startupChecks.push('gated-messages-locale-registered');
+  if (gatedCatalogBundled) startupChecks.push('gated-messages-catalog-bundled');
   const knownBootstrap = bootstrapFiles.get(info.version);
   const candidateFiles = knownBootstrap
     ? [path.join('assets', 'v1', knownBootstrap)]
@@ -83,6 +108,17 @@ function verifyClient(customPath) {
     startupChecks.push('desktop-catalog-priming');
     break;
   }
+  let gatedFallbackVerified = false;
+  for (const file of [...origIonEntries].filter(item => /^assets\/v1\/shared-[^/]+\.js$/.test(item))) {
+    const entry = path.normalize(file);
+    const original = asar.extractFile(ion + '.orig.bak', entry).toString('utf8');
+    if (patchGatedLocaleFallback(original) === original) continue;
+    const installed = asar.extractFile(ion, entry).toString('utf8');
+    assert.equal(hasPatchedGatedLocaleFallback(installed), true, '渲染进程门控词库回退补丁');
+    assert.equal(patchGatedLocaleFallback(installed), installed, '渲染进程门控词库回退补丁幂等');
+    gatedFallbackVerified = true;
+  }
+  if (gatedFallbackVerified) startupChecks.push('gated-locale-fallback');
   function fuseWire(file) {
     const buffer = fs.readFileSync(file);
     const index = buffer.indexOf('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX');

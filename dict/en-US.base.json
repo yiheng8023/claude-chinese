@@ -1380,5 +1380,7 @@
   "jiNGTkwKN8": "Can’t open {host}",
   "orcC+0Vbww": "Your antivirus software blocked {filename}. If you trust it, allow it there, then download it again.",
   "pjnfqPcSWB": "Claude will change one of its security settings.",
-  "675jx5G/tk": "Saves {count, plural, one {# file} other {# files}}, {size}"
+  "675jx5G/tk": "Saves {count, plural, one {# file} other {# files}}, {size}",
+  "ZsohOqOTmK": "Never allow",
+  "pL1+CmvJlk": "If you weren’t expecting this, choose “{cancel}”."
 }

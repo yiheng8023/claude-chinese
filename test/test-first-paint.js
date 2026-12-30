@@ -1,6 +1,13 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const { patchFirstPaint, bootstrapFile, bootstrapFiles } = require('../core/first-paint');
+const {
+  patchFirstPaint,
+  patchGatedLocaleFallback,
+  restoreGatedLocaleFallback,
+  hasPatchedGatedLocaleFallback,
+  bootstrapFile,
+  bootstrapFiles
+} = require('../core/first-paint');
 
 // Desktop skips the HTML preloader. Exercise the two points where the renderer
 // used to return before fetching the catalog or waiting for its result.
@@ -71,6 +78,9 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   const v20File = bootstrapFiles.get('20.3155.1');
   assert.equal(v20File, 'shared-32-C1oeVz77.js');
   assert.equal(bootstrapFiles.get('20.3155.2'), v20File);
+  const v20LatestFile = bootstrapFiles.get('20.10192.1');
+  assert.equal(v20LatestFile, 'shared-32-C-qa5qCI.js');
+  assert.equal(patchFirstPaint(v20LatestFile, latestSource), latestPrimed);
   assert.equal(patchFirstPaint(v20File, latestSource), latestPrimed);
   assert.equal(patchFirstPaint(v20File, latestPrimed), latestPrimed);
   assert.throws(() => patchFirstPaint(v20File, latestSource.replace('firstTry,r', 'other,r')), /首帧/);
@@ -106,5 +116,137 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   assert.equal(patchFirstPaint(bootstrapFile, patched), patched);
   assert.throws(() => patchFirstPaint(bootstrapFile, source.replace('armed', 'changed')), /首帧/);
   assert.throws(() => patchFirstPaint(bootstrapFile, source.replace('n+500', 'n+800')), /首帧/);
+
+  // Gated catalog locale comparator must accept en-US fallback for zh-CN without relaxing other locales.
+  const variants = [
+    {
+      label: '20.3155.2',
+      source:
+        'var Nh=["en-US","de-DE","ja-JP","zh-CN"];function gIV(e){return Nh.includes(e)}' +
+        'function VN(){return!0}function NU(e,t){return e===t||!gIV(t)&&e==="en-US"}' +
+        'function p0z(e,t,n,r){return e!==void 0&&n===r&&NU(e.locale,t)&&VN(e)?e:void 0}',
+      cmp: 'NU',
+      gate: 'p0z'
+    },
+    {
+      label: '20.10192.1',
+      source:
+        'var Nh=["en-US","de-DE","ja-JP","zh-CN"];function ndk(e){return Nh.includes(e)}' +
+        'function cG(){return!0}function _R(e,t){return e===t||!ndk(t)&&e==="en-US"}' +
+        'function pjq(e,t,n,r){return e!==void 0&&n===r&&_R(e.locale,t)&&cG(e)?e:void 0}',
+      cmp: '_R',
+      gate: 'pjq'
+    }
+  ];
+  const runGatedScenario = (code, cmp, gate, { publicData, gatedMessages, fetchLocale, targetLocale, liveMessagesLocale }) => {
+    const ctx = vm.createContext({});
+    vm.runInContext(code, ctx);
+    const r = ctx[gate](gatedMessages, fetchLocale, 'org-1', 'org-1');
+    const y = !!publicData;
+    const b = !!r;
+    const x = y;
+    const S = b || !gatedMessages;
+    const C = x && S;
+    if ((!x && !S) || (targetLocale && targetLocale !== liveMessagesLocale && !(y && S))) {
+      return { result: null, cmpMatched: ctx[cmp](gatedMessages.locale, fetchLocale) };
+    }
+    return {
+      result: { locale: C ? fetchLocale : undefined, gatedApplied: b, publicApplied: y },
+      cmpMatched: ctx[cmp](gatedMessages.locale, fetchLocale)
+    };
+  };
+  for (const v of variants) {
+    assert.equal(hasPatchedGatedLocaleFallback(v.source), false, v.label);
+    const deadlocked = runGatedScenario(v.source, v.cmp, v.gate, {
+      publicData: { k: '中文' },
+      gatedMessages: { locale: 'en-US' },
+      fetchLocale: 'zh-CN',
+      targetLocale: 'zh-CN',
+      liveMessagesLocale: 'en-US'
+    });
+    assert.equal(deadlocked.result, null, `${v.label} unpatched must reproduce deadlock`);
+    assert.equal(deadlocked.cmpMatched, false, `${v.label} unpatched comparator rejects en-US for zh-CN`);
+
+    const secondLaunchDeadlock = runGatedScenario(v.source, v.cmp, v.gate, {
+      publicData: { k: '中文' },
+      gatedMessages: { locale: 'en-US' },
+      fetchLocale: 'zh-CN',
+      targetLocale: null,
+      liveMessagesLocale: null
+    });
+    assert.deepEqual(secondLaunchDeadlock.result, { locale: undefined, gatedApplied: false, publicApplied: true });
+
+    const patchedGated = patchGatedLocaleFallback(v.source);
+    assert.notEqual(patchedGated, v.source, `${v.label} must be patched`);
+    assert.equal(hasPatchedGatedLocaleFallback(patchedGated), true, `${v.label} marker detected`);
+    assert.equal(patchGatedLocaleFallback(patchedGated), patchedGated, `${v.label} idempotent`);
+    assert.equal(restoreGatedLocaleFallback(patchedGated), v.source, `${v.label} reversible`);
+
+    assert.deepEqual(
+      runGatedScenario(patchedGated, v.cmp, v.gate, {
+        publicData: { k: '中文' },
+        gatedMessages: { locale: 'en-US' },
+        fetchLocale: 'zh-CN',
+        targetLocale: 'zh-CN',
+        liveMessagesLocale: 'en-US'
+      }),
+      { result: { locale: 'zh-CN', gatedApplied: true, publicApplied: true }, cmpMatched: true }
+    );
+    assert.deepEqual(
+      runGatedScenario(patchedGated, v.cmp, v.gate, {
+        publicData: { k: '中文' },
+        gatedMessages: { locale: 'zh-CN' },
+        fetchLocale: 'zh-CN',
+        targetLocale: 'zh-CN',
+        liveMessagesLocale: 'en-US'
+      }),
+      { result: { locale: 'zh-CN', gatedApplied: true, publicApplied: true }, cmpMatched: true }
+    );
+    assert.deepEqual(
+      runGatedScenario(patchedGated, v.cmp, v.gate, {
+        publicData: { k: '中文' },
+        gatedMessages: { locale: 'en-US' },
+        fetchLocale: 'zh-CN',
+        targetLocale: null,
+        liveMessagesLocale: null
+      }),
+      { result: { locale: 'zh-CN', gatedApplied: true, publicApplied: true }, cmpMatched: true }
+    );
+    assert.deepEqual(
+      runGatedScenario(patchedGated, v.cmp, v.gate, {
+        publicData: { k: '中文' },
+        gatedMessages: { locale: 'zh-CN' },
+        fetchLocale: 'zh-CN',
+        targetLocale: null,
+        liveMessagesLocale: null
+      }),
+      { result: { locale: 'zh-CN', gatedApplied: true, publicApplied: true }, cmpMatched: true }
+    );
+    assert.deepEqual(
+      runGatedScenario(patchedGated, v.cmp, v.gate, {
+        publicData: { k: '日本語' },
+        gatedMessages: { locale: 'en-US' },
+        fetchLocale: 'ja-JP',
+        targetLocale: 'ja-JP',
+        liveMessagesLocale: 'en-US'
+      }),
+      { result: null, cmpMatched: false }
+    );
+    assert.deepEqual(
+      runGatedScenario(patchedGated, v.cmp, v.gate, {
+        publicData: { k: 'English' },
+        gatedMessages: { locale: 'zh-CN' },
+        fetchLocale: 'en-US',
+        targetLocale: 'en-US',
+        liveMessagesLocale: 'zh-CN'
+      }),
+      { result: null, cmpMatched: false }
+    );
+  }
+  const unrelatedJs = 'function f(a,b){return a===b||!ok(b)&&a==="en-US"}function g(){return 1}';
+  assert.equal(patchGatedLocaleFallback(unrelatedJs), unrelatedJs);
+  assert.equal(hasPatchedGatedLocaleFallback(unrelatedJs), false);
+  assert.equal(restoreGatedLocaleFallback(unrelatedJs), unrelatedJs);
+
   console.log('PASS: desktop Chinese first paint, original preload, other locales and failed catalog');
 })().catch(error => { console.error(error); process.exitCode = 1; });

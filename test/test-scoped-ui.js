@@ -68,7 +68,7 @@ try {
   const [date, details, language] = require('../core/deprecation-ui').records;
   const { labels, effects } = require('../dict/deprecation-zh-CN.json');
   const zh = require('../dict/ion-zh-CN.json');
-  const sample = require('./fixtures/desktop-ui-20.3155.2.json');
+  const sample = require('./fixtures/desktop-ui-20.10192.1.json');
   const { retiredTranslations } = require('../core/catalogs');
   for (const version of ['19.39161.4', '20.3155.2']) {
     for (const layer of ['shell', 'ion']) {
@@ -82,7 +82,7 @@ try {
   assert.match(zh[banner], /\{when, select, within \{在一天内\} other \{很快\}\}/);
   const inputs = { when: 'within', day: 'tomorrow', hours: 5, date: 'January 5, 2027' };
   const showDate = (locale, t, d) => vm.runInNewContext('({' + date.after + '})', {
-    v: inputs, m: { locale }, t, d, _6: () => '12:00 PM PT'
+    v: inputs, m: { locale }, t, d, qz: () => '12:00 PM PT'
   });
   const day = '2027-01-05';
   const formatted = showDate('zh-CN', day);
@@ -114,8 +114,8 @@ try {
     }]
   };
   const clipboard = JSON.stringify(raw);
-  const view = locale => vm.runInNewContext('const ' + details.after + '; U', {
-    m: { locale }, _: raw, H: true, $: [], G1: (cache, index, value) => value, gl: (component, props) => props, j$: null
+  const view = locale => vm.runInNewContext('const ' + details.after + '; W', {
+    m: { locale }, _: raw, U: true, $: [], G1: (cache, index, value) => value, t0: (component, props) => props, KB: null
   });
   const localeOf = e => vm.runInNewContext('({' + language.after + '}).lang', { e });
   const shown = view('zh-CN');

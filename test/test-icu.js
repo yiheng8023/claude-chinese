@@ -71,6 +71,23 @@ if (fs.existsSync(dynZhPath)) {
   assert.strictEqual(dynInvalidCount, 0, 'Dynamic 词库不应有大括号不闭合或结构破坏的词条');
 }
 
+// 4. 验证主进程门控词库 (gated-zh-CN.json)
+const gatedZhPath = path.join(__dirname, '../dict/gated-zh-CN.json');
+let gatedTotal = 0;
+let gatedInvalidCount = 0;
+if (fs.existsSync(gatedZhPath)) {
+  const gatedZh = JSON.parse(fs.readFileSync(gatedZhPath, 'utf8'));
+  gatedTotal = Object.keys(gatedZh).length;
+  for (const [key, text] of Object.entries(gatedZh)) {
+    if (typeof text === 'string' && !validateSyntax(text).valid) {
+      console.error(`[Gated 词库语法错误] key: ${key}, text: ${text}`);
+      gatedInvalidCount++;
+    }
+  }
+  console.log(`[Gated 门控词库] 已通过语法结构校验: ${gatedTotal - gatedInvalidCount} / ${gatedTotal}`);
+  assert.strictEqual(gatedInvalidCount, 0, 'Gated 词库不应有大括号不闭合或结构破坏的词条');
+}
+
 const info = getClaudeInstallation();
 for (const [layer, dict] of [['ion', 'ion-zh-CN.json'], ['dynamic', 'dynamic-zh-CN.json']]) {
   const official = readOfficialCatalog(info, layer);
@@ -79,4 +96,4 @@ for (const [layer, dict] of [['ion', 'ion-zh-CN.json'], ['dynamic', 'dynamic-zh-
   assert.deepEqual(result.invalid.map(item => ({ key: item.key, errors: item.errors })), [], `${layer} 当前宿主变量结构不匹配`);
   console.log(`[${layer}] 已对照当前宿主校验 ${result.validCount} 项，未收录 ${result.missing.length} 项保留英文回退。`);
 }
-console.log(`✅ ICU 校验通过：外壳英文对照与 ${ionTotal + dynTotal} 项消息语法检查完成。`);
+console.log(`✅ ICU 校验通过：外壳英文对照与 ${ionTotal + dynTotal + gatedTotal} 项消息语法检查完成。`);

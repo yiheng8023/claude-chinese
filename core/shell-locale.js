@@ -31,4 +31,32 @@ function patchShellLocale(content) {
   return { content: patched, mapCount };
 }
 
-module.exports = { patchShellLocale, shellWithNativeFallback };
+/** Register zh-CN in the 3P main-process gatedMessagesFor locale allowlist and lazy loader map. */
+function patchGatedMessagesLocale(content) {
+  if (!content.includes('exports.gatedMessagesFor=')) return { content, matchCount: 0, loaderCount: 0 };
+  let matchCount = 0;
+  const pattern = /"(en-US\.de-DE\.[^"]+)"\.split\("\."\)/g;
+  let patched = content.replace(pattern, (match, list) => {
+    if (!list.includes('.fr-FR.') || !list.includes('.ja-JP.')) return match;
+    matchCount++;
+    if (list.split('.').includes('zh-CN')) return match;
+    return `"${list}.zh-CN".split(".")`;
+  });
+  let loaderCount = 0;
+  const loaderPattern = /(?<![\w$])([A-Za-z_$][\w$]*)\s*=\s*\{((?:\s*"[A-Za-z0-9-]+"\s*:\s*\(\)\s*=>\s*Promise\.resolve\(\)\.then\([^}]+\)\s*,?)+)\}/g;
+  patched = patched.replace(loaderPattern, (match, name, entries) => {
+    if (!entries.includes('"de-DE"') || !entries.includes('"fr-FR"') || !entries.includes('"ja-JP"') || !entries.includes('require("./')) {
+      return match;
+    }
+    const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (!new RegExp(`\\b${escapedName}\\s*\\[[^\\]]+\\.locale\\]\\s*\\?\\.\\s*\\(\\s*\\)`).test(patched)) {
+      return match;
+    }
+    loaderCount++;
+    if (entries.includes('"zh-CN"')) return match;
+    return match.slice(0, -1) + ',"zh-CN":()=>Promise.resolve().then(()=>require("./gated-zh-CN.js"))}';
+  });
+  return { content: patched, matchCount, loaderCount };
+}
+
+module.exports = { patchShellLocale, patchGatedMessagesLocale, shellWithNativeFallback };

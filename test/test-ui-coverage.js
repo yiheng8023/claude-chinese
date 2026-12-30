@@ -101,7 +101,7 @@ const plural = { sourceFiles: [{ ...review.sourceFiles[0], ids: ['plural'] }], m
 validateReview(plural, { plural: '{count, plural, other {# 个文件}}' });
 const pluralLinks = { ...plural, messages: { plural: { english: '{count, plural, one {<link>one file</link>} other {<link># files</link>}}' } } };
 validateReview(pluralLinks, { plural: '{count, plural, other {<link># 个文件</link>}}' });
-const currentReview = require('./fixtures/desktop-ui-20.3155.2.json');
+const currentReview = require('./fixtures/desktop-ui-20.10192.1.json');
 {
   // CI without a client still has to catch an installer silently dropping JS-only keys.
   const conditional = currentReview.sourceFiles.filter(r => r.conditional);
@@ -109,8 +109,8 @@ const currentReview = require('./fixtures/desktop-ui-20.3155.2.json');
   const extra = new Set(require('../dict/catalog-retirements.json')
     .find(row => row.clientVersion === currentReview.clientVersion).ion.extraIds);
   assert(currentReview.requireConditionalModules);
-  assert.equal(conditional.length, 41);
-  assert.equal(ids.size, 2709);
+  assert.equal(conditional.length, 43);
+  assert.equal(ids.size, 2469);
   for (const id of ids) assert.equal(extra.has(id), Boolean(currentReview.messages[id].inlineOnly), id);
 }
 const currentEnglish = Object.fromEntries(Object.entries(currentReview.messages).map(([id, rec]) => [id, rec.english]));

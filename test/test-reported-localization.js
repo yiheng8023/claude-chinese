@@ -12,8 +12,8 @@ const zh = require('../dict/ion-zh-CN.json');
 const shellZh = require('../dict/zh-CN.json');
 const translatedDocs = require('../dict/long-docs-zh-CN.json');
 const linuxHelpFixture = require('./fixtures/inference-help-6.28899.json');
-const currentHelpFixture = require('./fixtures/inference-help-20.3155.2.json');
-const currentUiFixture = require('./fixtures/desktop-ui-20.3155.2.json');
+const currentHelpFixture = require('./fixtures/inference-help-20.10192.1.json');
+const currentUiFixture = require('./fixtures/desktop-ui-20.10192.1.json');
 const retirements = require('../dict/catalog-retirements.json');
 const retired = retirements.find(row => row.clientVersion === '18.35363.0');
 
@@ -271,7 +271,32 @@ try {
   vm.runInContext(fs.readFileSync(path.join(root, 'factory.js'), 'utf8'), context);
   assert.equal(linuxHelpFixture.helpReferences, 184);
   assert.equal(resolveFixtureDocuments(linuxHelpFixture).length, 180);
-  assert.equal(resolveFixtureDocuments(currentHelpFixture).length, 248);
+  assert.equal(resolveFixtureDocuments(currentHelpFixture).length, 262);
+  // 20.10192.1 user-reported gated messages, dynamic help docs, and filter menu labels
+  const gatedZh = require('../dict/gated-zh-CN.json');
+  for (const secretId of [
+    'secret:rmpphu', 'secret:ov9oki', 'secret:13y1onp', 'secret:136drt4',
+    'secret:1fo3bpl', 'secret:2hok7t', 'secret:nwmz3p', 'secret:1cgx1jn',
+    'secret:nu5qu7', 'secret:uze0t6', 'secret:fefix7', 'secret:fieu20',
+    'secret:vpclrp', 'secret:1dgy31v'
+  ]) {
+    assert(Object.hasOwn(gatedZh, secretId), `Missing gated translation: ${secretId}`);
+    assert.match(gatedZh[secretId], /\p{Script=Han}/u, `Gated translation must contain Chinese: ${secretId}`);
+  }
+  const currentDocs = resolveFixtureDocuments(currentHelpFixture);
+  const workspaceFoldersDoc = currentDocs.find(text => text.includes('`%OneDrive%`'));
+  assert(workspaceFoldersDoc, 'Dynamic allowedWorkspaceFolders help doc must be included in active fixture');
+  assert.match(translatedDocs[workspaceFoldersDoc], /\p{Script=Han}/u, 'allowedWorkspaceFolders help doc must be translated');
+  for (const filterId of [
+    '+U6ozcnv4r', '0wJ7N+noSq', '3eoQft8aze', '5knGgZnlRq', '8romu1MaJ9',
+    'b5rB+5upcX', 'BvKoiIaFdJ', 'D7t8nvHp8w', 'G77BL4679r', 'JCuww4OJ/t',
+    'k36uSwr4q5', 'OHBd9phuGo', 'qSMN007JE4', 'QTY4XrXcyt', 'u9D1Xen+Pf',
+    'UvLihb5JBI', 'yqhs/ALTJm'
+  ]) {
+    assert(Object.hasOwn(zh, filterId), `Missing filter menu translation: ${filterId}`);
+    assert.match(zh[filterId], /\p{Script=Han}/u, `Filter menu translation must contain Chinese: ${filterId}`);
+  }
+  assert.equal(zh.WTrOy36sdu, 'Chat');
   assert.equal(zh['IG5n0mukdA'], '键');
   assert.equal(zh['EcglP9ZtIw'], '密钥');
   assert.equal(zh['UAxIHLpY5k'], '进行中');

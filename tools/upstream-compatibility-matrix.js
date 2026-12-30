@@ -28,15 +28,31 @@ function runCompatibilityMatrix(options = {}) {
   report.sourceScope = resDir ? 'installed-client' : 'synthetic-fixtures';
   if (resDir && fs.existsSync(path.join(resDir, 'app.asar'))) {
     const asar = require('@electron/asar');
-    const { patchShellLocale } = require('../core/shell-locale');
+    const { patchShellLocale, patchGatedMessagesLocale } = require('../core/shell-locale');
     const app = path.join(resDir, 'app.asar');
     let maps = 0;
+    let hasGatedMessagesModule = false;
+    let gatedMatches = 0;
+    let gatedLoaderMatches = 0;
     for (const file of asar.listPackage(app).filter(file => file.endsWith('.js') && file.includes('build'))) {
-      maps += patchShellLocale(asar.extractFile(app, file.replace(/^[\\/]/, '')).toString('utf8')).mapCount;
+      const code = asar.extractFile(app, file.replace(/^[\\/]/, '')).toString('utf8');
+      maps += patchShellLocale(code).mapCount;
+      if (code.includes('exports.gatedMessagesFor=')) {
+        hasGatedMessagesModule = true;
+        const gatedRes = patchGatedMessagesLocale(code);
+        gatedMatches += gatedRes.matchCount;
+        gatedLoaderMatches += gatedRes.loaderCount;
+      }
     }
     report.shellLocale = { matches: maps, passed: maps === 1 };
     if (maps !== 1) report.allPassed = false;
     console.log(`主进程语言注册结构匹配: ${maps}（要求 1）`);
+    if (hasGatedMessagesModule) {
+      const passed = gatedMatches === 1 && gatedLoaderMatches === 1;
+      report.gatedMessagesLocale = { matches: gatedMatches, loaderMatches: gatedLoaderMatches, passed };
+      if (!passed) report.allPassed = false;
+      console.log(`主进程门控词库语言结构匹配: allowlist=${gatedMatches}, loader=${gatedLoaderMatches}（各要求 1）`);
+    }
   }
 
   if (!resDir || !fs.existsSync(resDir)) {

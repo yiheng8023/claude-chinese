@@ -9,7 +9,8 @@ const bootstrapFiles = new Map([
   ['19.39161.7', 'shared-32-BkSc86MD.js'],
   ['19.56994.1', 'shared-32-D9-rIGld.js'],
   ['20.3155.1', 'shared-32-C1oeVz77.js'],
-  ['20.3155.2', 'shared-32-C1oeVz77.js']
+  ['20.3155.2', 'shared-32-C1oeVz77.js'],
+  ['20.10192.1', 'shared-32-C-qa5qCI.js']
 ]);
 const preload = 'let t=window.__I18N_CATALOG_PRELOAD__;' +
   'if(!t?.responses||t.locale!==e)return;let n=D9(e);for(let e of[n.base,n.dynamic])if(!t.responses[e])return;' +
@@ -103,4 +104,41 @@ function replacePair(source, preload, prime, gate, wait) {
   return source.replace(preload, prime).replace(gate, wait);
 }
 
-module.exports = { patchFirstPaint, bootstrapFile, bootstrapFiles };
+// When zh-CN is added to the client locale allowlist, backend gated_messages
+// (1P cloud or pre-switch bootstrap) may still carry locale "en-US". Accept
+// that en-US fallback for zh-CN so locale switches do not deadlock in Kd/zZ1.
+const gatedLocaleFallbackRe = /function ([\w$]+)\(([\w$]+),([\w$]+)\)\{return \2===\3\|\|!([\w$]+)\(\3\)&&\2==="en-US"\}(?=function [\w$]+\([\w$]+,[\w$]+,[\w$]+,[\w$]+\)\{return [\w$]+!==void 0&&[\w$]+===[\w$]+&&\1\([\w$]+\.locale,[\w$]+\))/g;
+const gatedLocaleFallbackPatchedRe = /function ([\w$]+)\(([\w$]+),([\w$]+)\)\{return \2===\3\|\|\(!([\w$]+)\(\3\)\|\|\3==="zh-CN"\)&&\2==="en-US"\}(?=function [\w$]+\([\w$]+,[\w$]+,[\w$]+,[\w$]+\)\{return [\w$]+!==void 0&&[\w$]+===[\w$]+&&\1\([\w$]+\.locale,[\w$]+\))/g;
+
+function hasPatchedGatedLocaleFallback(source) {
+  if (!source.includes('==="en-US"}function ')) return false;
+  gatedLocaleFallbackPatchedRe.lastIndex = 0;
+  const matched = gatedLocaleFallbackPatchedRe.test(source);
+  gatedLocaleFallbackPatchedRe.lastIndex = 0;
+  return matched;
+}
+
+function patchGatedLocaleFallback(source) {
+  if (!source.includes('==="en-US"}function ')) return source;
+  return source.replace(
+    gatedLocaleFallbackRe,
+    'function $1($2,$3){return $2===$3||(!$4($3)||$3==="zh-CN")&&$2==="en-US"}'
+  );
+}
+
+function restoreGatedLocaleFallback(source) {
+  if (!source.includes('==="en-US"}function ')) return source;
+  return source.replace(
+    gatedLocaleFallbackPatchedRe,
+    'function $1($2,$3){return $2===$3||!$4($3)&&$2==="en-US"}'
+  );
+}
+
+module.exports = {
+  patchFirstPaint,
+  patchGatedLocaleFallback,
+  restoreGatedLocaleFallback,
+  hasPatchedGatedLocaleFallback,
+  bootstrapFile,
+  bootstrapFiles
+};

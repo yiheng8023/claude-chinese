@@ -1,7 +1,7 @@
 // Only the display props are localized. Claude also serializes the original
 // report for administrators, and uses the original paths as dismissal keys.
 const dictionary = require('../dict/deprecation-zh-CN.json');
-const file = 'assets/v1/ccee75a7a-1HYwbD0s.js';
+const file = 'assets/v1/ccee75a7a-DHNN0OxL.js';
 const anchor = ['sendToHostManager', 'config-deprecation-list'];
 
 // The desktop passes both YYYY-MM-DD deadlines and UTC instants. Preserve
@@ -56,14 +56,14 @@ function noticeDetails(report, dictionary, date) {
 const records = [
   {
     file, anchor, english: 'Configuration notice date', translation: '配置预警日期',
-    before: 'time:_6(t),...v,...d',
-    after: 'time:_6(t),...v,...(m.locale==="zh-CN"?{...d,date:(' + noticeDate + ')(d?.date??t)}:d)'
+    before: 'time:qz(t),...v,...d',
+    after: 'time:qz(t),...v,...(m.locale==="zh-CN"?{...d,date:(' + noticeDate + ')(d?.date??t)}:d)'
   },
   {
     file, anchor, english: 'Configuration notice details', translation: '配置预警详情',
-    before: 'U=G1($,58,gl(j$,{groups:_.groups,serverAdvice:_.serverAdvice,headed:H}))',
-    after: 'U=G1($,58,gl(j$,{...(m.locale==="zh-CN"?(' + noticeDetails + ')(_,' +
-      JSON.stringify(dictionary) + ',' + noticeDate + '):{groups:_.groups,serverAdvice:_.serverAdvice}),headed:H}))'
+    before: 'W=G1($,61,t0(KB,{groups:_.groups,serverAdvice:_.serverAdvice,headed:U}))',
+    after: 'W=G1($,61,t0(KB,{...(m.locale==="zh-CN"?(' + noticeDetails + ')(_,' +
+      JSON.stringify(dictionary) + ',' + noticeDate + '):{groups:_.groups,serverAdvice:_.serverAdvice}),headed:U}))'
   },
   {
     file, anchor, english: 'Configuration notice language', translation: '配置预警语言',

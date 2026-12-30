@@ -9,8 +9,13 @@ const { canWriteDirectory, grantPermissions, sanitizePermissions } = require('./
 const { execSync, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const asar = require('@electron/asar');
-const { patchShellLocale, shellWithNativeFallback } = require('./shell-locale');
-const { patchFirstPaint } = require('./first-paint');
+const { patchShellLocale, patchGatedMessagesLocale, shellWithNativeFallback } = require('./shell-locale');
+const {
+  patchFirstPaint,
+  patchGatedLocaleFallback,
+  restoreGatedLocaleFallback,
+  hasPatchedGatedLocaleFallback
+} = require('./first-paint');
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
@@ -643,6 +648,7 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
       const isOurPatched = (fileManifest[file] && getCurrentHash() === fileManifest[file].patchedHash) ||
                            current.includes(',"zh-CN"]') ||
                            current.includes('var __ZH_DOCS__=') ||
+                           hasPatchedGatedLocaleFallback(current) ||
                            activePatches.some(p => {
                              const guard = p.zhGuard || p.enGuard;
                              if (guard && !current.includes(guard)) return false;
@@ -658,6 +664,7 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
     }
 
     let newContent = isAsarMode ? patchFirstPaint(file, content) : content;
+    newContent = patchGatedLocaleFallback(newContent);
     let modified = newContent !== content;
 
     // 1. 语言白名单正则放宽追加 ,"zh-CN"]
@@ -868,11 +875,13 @@ function applyPatchDirect(options, stagedAsar = false) {
     const shellZhPath = path.join(__dirname, '../dict/zh-CN.json');
     const ionZhPath = path.join(__dirname, '../dict/ion-zh-CN.json');
     const dynZhPath = path.join(__dirname, '../dict/dynamic-zh-CN.json');
+    const gatedZhPath = path.join(__dirname, '../dict/gated-zh-CN.json');
 
     const shellZh = fs.existsSync(shellZhPath) ? JSON.parse(fs.readFileSync(shellZhPath, 'utf8')) : {};
     const ionZh = fs.existsSync(ionZhPath) ? JSON.parse(fs.readFileSync(ionZhPath, 'utf8')) : {};
     const dynZh = fs.existsSync(dynZhPath) ? JSON.parse(fs.readFileSync(dynZhPath, 'utf8')) : {};
-    for (const [layer, dictionary] of [['shell', shellZh], ['ion', ionZh], ['dynamic', dynZh]]) {
+    const gatedZh = fs.existsSync(gatedZhPath) ? JSON.parse(fs.readFileSync(gatedZhPath, 'utf8')) : {};
+    for (const [layer, dictionary] of [['shell', shellZh], ['ion', ionZh], ['dynamic', dynZh], ['gated', gatedZh]]) {
       for (const [key, text] of Object.entries(dictionary)) {
         const check = typeof text === 'string' ? validateSyntax(text) : { valid: false, errors: ['词条不是字符串'] };
         if (!check.valid) throw new Error(`${layer} 词条 ${key} 的 ICU 语法无效: ${check.errors.join('; ')}`);
@@ -986,9 +995,11 @@ function applyPatchDirect(options, stagedAsar = false) {
             const refFrame = fs.readdirSync(tmpFrameShell).find(name => name.endsWith('.json') && !name.startsWith('zh-CN'));
             if (refFrame) {
               const frameKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(tmpFrameShell, refFrame), 'utf8')));
+              const frameLookup = hasBaseIonEn ? mergedIon : matchIonTranslations({}, ionZh, retiredIon.variantIds);
               const frameZh = {};
               for (const id of frameKeys) {
                 if (Object.hasOwn(mergedIon, id)) frameZh[id] = mergedIon[id];
+                else if (Object.hasOwn(frameLookup, id)) frameZh[id] = frameLookup[id];
               }
               const frameFile = path.join(tmpFrameShell, 'zh-CN.json');
               if (!fs.existsSync(frameFile)) fs.writeFileSync(frameFile, JSON.stringify(frameZh), 'utf8');
@@ -1074,6 +1085,9 @@ function applyPatchDirect(options, stagedAsar = false) {
             // B. 注册主进程中文语言，保留默认英文回退
             const viteBuildDir = path.join(tmpAppExtract, '.vite', 'build');
             let shellLocaleMaps = 0;
+            let hasGatedMessagesModule = false;
+            let gatedLocaleMaps = 0;
+            let gatedLoaderMaps = 0;
             if (fs.existsSync(viteBuildDir)) {
               const jsFiles = fs.readdirSync(viteBuildDir).filter(f => f.endsWith('.js'));
               for (const f of jsFiles) {
@@ -1081,15 +1095,32 @@ function applyPatchDirect(options, stagedAsar = false) {
                 let content = fs.readFileSync(fullF, 'utf8');
                 const patched = patchShellLocale(content);
                 shellLocaleMaps += patched.mapCount;
-                if (patched.content !== content) {
-                  const syntax = validateJsSyntax(patched.content);
+                let nextContent = patched.content;
+                if (nextContent.includes('exports.gatedMessagesFor=')) {
+                  hasGatedMessagesModule = true;
+                  const gated = patchGatedMessagesLocale(nextContent);
+                  gatedLocaleMaps += gated.matchCount;
+                  gatedLoaderMaps += gated.loaderCount;
+                  nextContent = gated.content;
+                }
+                if (nextContent !== content) {
+                  const syntax = validateJsSyntax(nextContent);
                   if (!syntax.valid) throw new Error(`主进程语言补丁语法校验失败 (${f}): ${syntax.error}`);
-                  fs.writeFileSync(fullF, patched.content, 'utf8');
+                  fs.writeFileSync(fullF, nextContent, 'utf8');
                 }
               }
             }
             if (fs.existsSync(appI18nDir) && shellLocaleMaps !== 1) {
               throw new Error(`主进程语言注册未通过验证 (${shellLocaleMaps} 个匹配)，上游结构可能已变更。`);
+            }
+            if (hasGatedMessagesModule && (gatedLocaleMaps !== 1 || gatedLoaderMaps !== 1)) {
+              throw new Error(`主进程门控词库语言注册未通过验证 (allowlist=${gatedLocaleMaps}, loader=${gatedLoaderMaps})，上游结构可能已变更。`);
+            }
+            if (hasGatedMessagesModule && Object.keys(gatedZh).length > 0) {
+              const gatedModuleContent = `"use strict";var e=${JSON.stringify(gatedZh)};exports.default=e,exports.keptHere=e;\n`;
+              const gatedSyntax = validateJsSyntax(gatedModuleContent);
+              if (!gatedSyntax.valid) throw new Error(`门控词库模块语法校验失败: ${gatedSyntax.error}`);
+              fs.writeFileSync(path.join(viteBuildDir, 'gated-zh-CN.js'), gatedModuleContent, 'utf8');
             }
 
             // C. 重新打包 app.asar 并保持原生模块 unpacked
@@ -1355,6 +1386,7 @@ function restorePatchUnlocked(options) {
           const isOurPatched = (fileManifest[file] && currentHash === fileManifest[file].patchedHash) ||
                                current.includes(',"zh-CN"]') ||
                                current.includes('var __ZH_DOCS__=') ||
+                               hasPatchedGatedLocaleFallback(current) ||
                                activePatches.some(p => {
                                  const guard = p.zhGuard || p.enGuard;
                                  if (guard && !current.includes(guard)) return false;
@@ -1370,6 +1402,7 @@ function restorePatchUnlocked(options) {
           let content = fs.readFileSync(fullPath, 'utf8');
           const hasAnyZhFeature = content.includes(',"zh-CN"]') ||
                                   content.includes('__ZH_DOCS__') ||
+                                  hasPatchedGatedLocaleFallback(content) ||
                                   activePatches.some(p => p.zhGuard && content.includes(p.zhGuard));
           if (!hasAnyZhFeature) {
             continue;
@@ -1378,6 +1411,11 @@ function restorePatchUnlocked(options) {
           let modified = false;
           if (content.includes(',"zh-CN"]')) {
             content = content.replace(',"zh-CN"]', ']');
+            modified = true;
+          }
+          const restoredGated = restoreGatedLocaleFallback(content);
+          if (restoredGated !== content) {
+            content = restoredGated;
             modified = true;
           }
           for (const patch of activePatches) {
