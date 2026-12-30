@@ -5,10 +5,9 @@
 const fs = require('fs');
 const path = require('path');
 const { getClaudeInstallation } = require('../core/msix-detector');
-const { JS_LITERAL_PATCHES, safeTest } = require('../core/patcher');
+const { JS_LITERAL_PATCHES } = require('../core/patcher');
 
-const asar = require('@electron/asar');
-const { hasNativeTranslation } = require('./native-translation');
+const { readJsModules, patchStatus } = require('./native-translation');
 
 function runDriftDetection(customEnPath = null, options = {}) {
   const { readOfficialCatalog } = require('../core/catalogs');
@@ -34,7 +33,8 @@ function runDriftDetection(customEnPath = null, options = {}) {
   const zhKeys = Object.keys(zhDict);
 
   const newKeys = upstreamKeys.filter(k => !zhDict[k]);
-  const staleKeys = zhKeys.filter(k => !upstreamDict[k]);
+  const active = new Set([...upstreamKeys, ...(source?.activeKeys || []), ...(source?.frameKeys || []), ...(source?.extraIds || [])]);
+  const staleKeys = zhKeys.filter(k => !active.has(k));
   const matchedKeys = upstreamKeys.filter(k => zhDict[k]);
 
   const coverage = upstreamKeys.length > 0
@@ -46,60 +46,10 @@ function runDriftDetection(customEnPath = null, options = {}) {
   if (resourcesDir) {
     const dynamicEn = readOfficialCatalog(info, 'dynamic')?.dictionary || {};
     const dynamicZh = require('../dict/dynamic-zh-CN.json');
-    const asarPath = path.join(resourcesDir, 'ion-dist.asar');
-    const assetsDir = path.join(resourcesDir, 'ion-dist', 'assets', 'v1');
-    const scopedNames = new Set(JS_LITERAL_PATCHES.flatMap(patch => patch.files || []));
-    const scopedSources = new Map();
-    let allJsContent = '';
-
-    function collectJs(file, read) {
-      const name = path.posix.basename(file.replaceAll('\\', '/'));
-      if (scopedNames.has(name)) scopedSources.set(name, '');
-      try {
-        const source = read();
-        allJsContent += source + '\n';
-        if (scopedNames.has(name)) scopedSources.set(name, source);
-      } catch (_) {}
-    }
-
-    if (fs.existsSync(asarPath)) {
-      try {
-        const list = asar.listPackage(asarPath);
-        const jsEntries = list.filter(e => (e.startsWith('\\assets\\v1\\') || e.startsWith('/assets/v1/')) && e.endsWith('.js'));
-        for (const entry of jsEntries) {
-          collectJs(entry, () => asar.extractFile(asarPath, entry.replace(/^[\\\/]/, '')).toString('utf8'));
-        }
-      } catch (_) {}
-    } else if (fs.existsSync(assetsDir)) {
-      const jsFiles = fs.readdirSync(assetsDir).filter(f => f.endsWith('.js'));
-      for (const f of jsFiles) {
-        collectJs(f, () => fs.readFileSync(path.join(assetsDir, f), 'utf8'));
-      }
-    }
-
-    if (allJsContent) {
-      for (const patch of (JS_LITERAL_PATCHES || [])) {
-        const sources = patch.files
-          ? patch.files.filter(file => scopedSources.has(file)).map(file => scopedSources.get(file))
-          : [allJsContent];
-        let status = 'DRIFTED';
-        if (!sources.length) {
-          status = 'OUTSIDE_MODULE_SCOPE';
-        } else if (sources.some(source => safeTest(patch.zhPattern, source))) {
-          status = 'ACTIVE_PATCHED';
-        } else if (sources.some(source => safeTest(patch.enPattern, source))) {
-          status = 'MATCHED_UNPATCHED';
-        } else if (hasNativeTranslation(patch, allJsContent, upstreamDict, zhDict, dynamicEn, dynamicZh)) {
-          status = 'UPSTREAM_STANDARDIZED';
-        }
-
-        jsPatchesStatus.push({
-          id: patch.id,
-          description: patch.description,
-          status,
-          healthy: status !== 'DRIFTED'
-        });
-      }
+    const modules = readJsModules(resourcesDir);
+    for (const patch of JS_LITERAL_PATCHES) {
+      const status = patchStatus(patch, modules, upstreamDict, zhDict, dynamicEn, dynamicZh);
+      jsPatchesStatus.push({ id: patch.id, description: patch.description, status, healthy: status !== 'DRIFTED' });
     }
   }
 
@@ -129,7 +79,7 @@ if (require.main === module) {
   console.log(`📊 官方词条总量: ${report.totalUpstreamKeys}`);
   console.log(`🇨🇳 当前词条收录率 (含保留英文术语): ${report.coverage} (${report.matchedKeysCount} / ${report.totalUpstreamKeys})`);
   console.log(`✨ 新增未汉化词条: ${report.newKeysCount}`);
-  console.log(`📋 未出现在当前英文目录的译文（含历史与代码内文案）: ${report.staleKeysCount}`);
+  console.log(`📋 其他平台或当前目录以外的译文: ${report.staleKeysCount}`);
 
   if (report.jsPatchesStatus && report.jsPatchesStatus.length > 0) {
     console.log(`\n🛡️ JS 硬编码补丁守卫状态 (${report.jsPatchesStatus.length} 项):`);

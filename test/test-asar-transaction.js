@@ -24,7 +24,7 @@ function writeVersion(version, mapName = 'DTt') {
   fs.writeFileSync(path.join(app, 'native', 'keep.bin'), 'unpacked asset');
   fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ version }));
   for (const file of [path.join(ion, 'i18n', 'en-US.json'), path.join(ion, 'i18n', 'dynamic', 'en-US.json'), path.join(app, 'resources', 'i18n', 'en-US.json')]) {
-    fs.writeFileSync(file, JSON.stringify({ greeting: `Original ${version}`, '1uz/I31pXU': '1M' }));
+    fs.writeFileSync(file, JSON.stringify({ greeting: `Original ${version}`, '0tdTmF40hs': '1M' }));
   }
   fs.writeFileSync(path.join(app, 'resources', 'i18n', 'zh-Hans.json'), '{"greeting": "原生简体", "obsolete": "旧条目"}\n');
   fs.writeFileSync(path.join(app, 'resources', 'i18n', 'zh-Hant.json'), '{"greeting": "原生繁體"}\n');
@@ -220,7 +220,7 @@ try {
     assert.deepEqual(archiveHashes(), originalArchives);
     for (const name of archives) assert.equal(fs.existsSync(path.join(resources, `${name}.orig.bak`)), false);
   }
-  // Exercise 19.56994.1+ layout: no i18n/en-US.json, separate frame-shell catalog & HTML metadata.
+  // Exercise the inline catalog layout: no i18n/en-US.json, separate frame-shell catalog & HTML metadata.
   const modernRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-modern-layout-'));
   try {
     const modernRes = path.join(modernRoot, 'resources');
@@ -232,10 +232,10 @@ try {
     fs.mkdirSync(path.join(modernIon, 'assets', 'v1'), { recursive: true });
     fs.mkdirSync(path.join(modernApp, 'resources', 'i18n'), { recursive: true });
     fs.mkdirSync(path.join(modernApp, '.vite', 'build'), { recursive: true });
-    fs.writeFileSync(path.join(modernApp, 'package.json'), JSON.stringify({ version: '19.56994.1' }));
-    fs.writeFileSync(path.join(modernIon, 'i18n', 'ja-JP.json'), JSON.stringify({ '1uz/I31pXU': '1M', 'REjwwA6IIq': 'Auto' }));
+    fs.writeFileSync(path.join(modernApp, 'package.json'), JSON.stringify({ version: '20.10192.1' }));
+    fs.writeFileSync(path.join(modernIon, 'i18n', 'ja-JP.json'), JSON.stringify({ '0tdTmF40hs': '1M', '09snYUm2u1': 'Auto' }));
     fs.writeFileSync(path.join(modernIon, 'i18n', 'dynamic', 'en-US.json'), JSON.stringify({ XPiJIxyAVt: 'Recommended' }));
-    fs.writeFileSync(path.join(modernIon, 'i18n', 'frame-shell', 'ja-JP.json'), JSON.stringify({ '1uz/I31pXU': '1M' }));
+    fs.writeFileSync(path.join(modernIon, 'i18n', 'frame-shell', 'ja-JP.json'), JSON.stringify({ '0tdTmF40hs': '1M' }));
     fs.writeFileSync(path.join(modernIon, 'frame-shell.html'), '<meta name="frame-shell-i18n" data-shipped="en-US,ja-JP" data-catalogs="ja-JP:12345678">');
     fs.writeFileSync(path.join(modernIon, 'assets', 'v1', 'bundle.js'), 'const languages=["en-US","ja-JP"];');
     fs.writeFileSync(path.join(modernApp, 'resources', 'i18n', 'en-US.json'), JSON.stringify({ fAfGa5kWf6: 'New Code Window' }));
@@ -249,14 +249,14 @@ try {
     ]));
     assert.equal(applyPatch({ customPath: modernRoot }).success, true);
     const patchedIonFiles = asar.listPackage(path.join(modernRes, 'ion-dist.asar')).map(f => f.replace(/\\/g, '/'));
-    assert(!patchedIonFiles.includes('/i18n/en-US.json'), 'Must not fabricate i18n/en-US.json on 19.56994.1+');
+    assert(!patchedIonFiles.includes('/i18n/en-US.json'), 'Must not fabricate i18n/en-US.json for an inline catalog');
     assert(patchedIonFiles.includes('/i18n/zh-CN.json'));
     assert(patchedIonFiles.includes('/i18n/frame-shell/zh-CN.json'));
     const patchedFrameHtml = asar.extractFile(path.join(modernRes, 'ion-dist.asar'), 'frame-shell.html').toString('utf8');
     assert.match(patchedFrameHtml, /data-shipped="en-US,ja-JP,zh-CN"/);
     assert.match(patchedFrameHtml, /data-catalogs="ja-JP:12345678,zh-CN:[a-f0-9]{8}"/);
     const modernIonZh = JSON.parse(asar.extractFile(path.join(modernRes, 'ion-dist.asar'), path.join('i18n', 'zh-CN.json')));
-    assert.equal(modernIonZh.REjwwA6IIq, '模型菜单中的 Auto');
+    assert.equal(modernIonZh['09snYUm2u1'], '自动');
     assert.equal(modernIonZh.AIvzlmeIFj, '用 Claude 编辑', 'Unregistered no-en-US builds must retain !inJaJP translations');
     assert.equal(restorePatch({ customPath: modernRoot }).success, true);
     const restoredFrameHtml = asar.extractFile(path.join(modernRes, 'ion-dist.asar'), 'frame-shell.html').toString('utf8');

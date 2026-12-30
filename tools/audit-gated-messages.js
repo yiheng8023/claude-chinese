@@ -5,6 +5,7 @@ const vm = require('node:vm');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
+const { renderGatedModule } = require('../core/catalogs');
 const { validateSyntax, validatePair, extractVariables } = require('./icu-validator');
 
 const DICT_PATH = path.join(__dirname, '..', 'dict', 'gated-zh-CN.json');
@@ -31,6 +32,7 @@ const BRAND_OR_TOKEN_ONLY = new Set([
   'api', 'cli', 'json', 'usb', 'pdf', 'csv', 'html', 'markdown', 'github',
   'gitlab', 'jira', 'linear', 'notion', 'slack', 'figma', 'canva',
 ]);
+const RETAINED_PRODUCTS = { 'secret:1i165xb': 'Design' };
 
 async function extractGatedMessagesFromArchive(archivePath) {
   asar.uncacheAll();
@@ -106,12 +108,12 @@ function validateGatedPair(id, en, zh) {
   if (Object.hasOwn(EXACT_TERMS, en) && zh !== EXACT_TERMS[en]) {
     errors.push(`固定术语不匹配: 期望 "${EXACT_TERMS[en]}"`);
   }
-  if (/\bfork/i.test(en) && zh.includes('分支')) errors.push('fork 禁止包含“分支”');
+  if (/\bfork/i.test(en) && !/\bbranch/i.test(en) && zh.includes('分支')) errors.push('fork 禁止包含“分支”');
   if (/\bdiffs?\b/i.test(en) && (zh.includes('变更') || (zh.includes('更改') && !/\bchanges?\b/i.test(en)))) {
     errors.push('diff 禁止使用“变更”');
   }
   if ((en === 'Diff' || en === 'diff') && !zh.includes('差异')) errors.push('Diff 必须包含“差异”');
-  if (zh === en && !isRetainedToken(en)) errors.push('疑似未翻译英文原文');
+  if (zh === en && RETAINED_PRODUCTS[id] !== en && !isRetainedToken(en)) errors.push('疑似未翻译英文原文');
   return errors;
 }
 
@@ -150,6 +152,8 @@ async function auditGatedMessages(info = getClaudeInstallation()) {
   if (missing.length) {
     throw new Error(`gated-zh-CN 缺少 ${missing.length} 条门控词条: ${missing.slice(0, 10).join(', ')}`);
   }
+  const stale = dictKeys.filter(id => !Object.hasOwn(extracted.messages, id));
+  if (stale.length) throw Error('门控词库含未引用的键: ' + stale.slice(0, 10).join(', '));
   if (invalid.length) {
     const sample = invalid.slice(0, 10).map(x => `[${x.id}] ${x.errors.join('; ')}`).join(' | ');
     throw new Error(`gated-zh-CN 有 ${invalid.length} 条校验失败: ${sample}`);
@@ -159,14 +163,8 @@ async function auditGatedMessages(info = getClaudeInstallation()) {
   if (info.isPatched && !info.needsUpdate) {
     asar.uncacheAll();
     const raw = asar.extractFile(appArchive, path.join('.vite', 'build', 'gated-zh-CN.js')).toString('utf8');
-    const mod = { exports: {} };
-    vm.runInNewContext(raw, { exports: mod.exports, module: mod });
-    const bundledKeys = Object.keys(mod.exports.default || {});
-    const missingBundled = Object.keys(extracted.messages).filter(id => !Object.hasOwn(mod.exports.default || {}, id));
-    if (missingBundled.length) {
-      throw new Error(`已安装 app.asar 的 gated-zh-CN.js 缺少 ${missingBundled.length} 条词条`);
-    }
-    bundledChecked = bundledKeys.length > 0;
+    if (raw !== renderGatedModule(dict)) throw Error('已安装的门控词库与当前译文不一致。');
+    bundledChecked = true;
   }
 
   return {

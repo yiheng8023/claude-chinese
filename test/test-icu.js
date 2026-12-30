@@ -92,7 +92,8 @@ const info = getClaudeInstallation();
 for (const [layer, dict] of [['ion', 'ion-zh-CN.json'], ['dynamic', 'dynamic-zh-CN.json']]) {
   const official = readOfficialCatalog(info, layer);
   if (!official) { console.log(`[${layer}] 未安装可读取的宿主，英文对照检查跳过。`); continue; }
-  const result = validateDictionary(official.dictionary, JSON.parse(fs.readFileSync(path.join(__dirname, '../dict', dict), 'utf8')));
+  const translations = JSON.parse(fs.readFileSync(path.join(__dirname, '../dict', dict), 'utf8'));
+  const result = validateDictionary(official.dictionary, translations);
   assert.deepEqual(result.invalid.map(item => ({ key: item.key, errors: item.errors })), [], `${layer} 当前宿主变量结构不匹配`);
   console.log(`[${layer}] 已对照当前宿主校验 ${result.validCount} 项，未收录 ${result.missing.length} 项保留英文回退。`);
 }

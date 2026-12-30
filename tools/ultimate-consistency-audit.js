@@ -59,7 +59,7 @@ for (const [k, zhVal] of Object.entries(ionZh)) {
   }
   // The billing ID is shared upstream. The reviewed permission module uses
   // the dedicated permission-mode ID through a source-scoped patch.
-  if (enVal === 'Plan' && zhVal !== (k === 'fz0z4cb6fQ' ? '套餐' : '计划')) {
+  if (enVal === 'Plan' && zhVal !== ((k === 'fz0z4cb6fQ' || k === '71ERMHuO8x') ? '套餐' : '计划')) {
     console.log(`  ⚠️ [Plan 用词不一致] [${k}] -> "${zhVal}"`);
     issues.push({ key: k, type: 'mode_inconsistency', en: enVal, zh: zhVal });
   }
@@ -135,7 +135,7 @@ for (const [k, zhVal] of Object.entries(ionZh)) {
 
   // 1. 英文为 Fork 动作/派生，中文绝对严禁出现“分支”
   if (/\bfork/i.test(enVal)) {
-    if (zhVal.includes('分支')) {
+    if (zhVal.includes('分支') && !/\bbranch/i.test(enVal)) {
       console.log(`  ⚠️ [Fork 误用分支] [${k}] EN: "${enVal}" -> ZH: "${zhVal}" (必须统一为“分叉”)`);
       forkErrors++;
       issues.push({ key: k, type: 'fork_branch_confusion', en: enVal, zh: zhVal });
@@ -189,14 +189,14 @@ let stateMachineErrors = 0;
 const STATE_MACHINE_KEYS = [
   '5DvVdHWYeP', 'WSaR3s9y+0', 'HQcXlU4DEE', 'UXI5kx9c08', 'WCIAidgueo',
   'gKeZD/jxpC', 'MTgdhQxTPQ', 'JIsnwRlH0D', 'sjdp6mtP7Y', '9GA6hZ6RkN',
-  'RIbw6nN4dR', '+B6q99cXCl', '7ZK71R9n1B', '5iGwHk/pKZ', '5KajyzHSXj',
-  'nxxRes7Qf3', 'V/QOi0yNF0', 'Lsex8QeaTL', 'YBctaBAMh/', '6LJ9la6t+4',
-  'WcmN0GCOgd', 'RxYks1LFQg', 'YQEir3q/V5', 'IwRaId+4hv', 'kbCx2ZYlvk',
-  'ZgCKHNUoS+', 'gAR0atqpRn', 'sciEMhbXbm', 'Jdgq0BVjao',
-  'MVQTRBWYud', 'cPnivFkT6E', 'tTVI3GQeyu', '14+jcDS33B', 'wT63jkA9qK',
+  'RIbw6nN4dR', '+B6q99cXCl', '7ZK71R9n1B', '4eilsgmbAQ', '5KajyzHSXj',
+  'nxxRes7Qf3', 'V/QOi0yNF0', 'Lsex8QeaTL', 'YBctaBAMh/', 'SgjVwZ25ei',
+  'WcmN0GCOgd', 'RxYks1LFQg', 'YQEir3q/V5', 'IwRaId+4hv', 'gfvI3osI74',
+  'ZgCKHNUoS+', 'gAR0atqpRn', 'VjDO7OOqjz', 'tWdQuWA1xO',
+  'aPbb+dH8aM', 'cPnivFkT6E', 'tTVI3GQeyu', '14+jcDS33B', 'wT63jkA9qK',
   'y5DX5NCmrm', 'MM7OHMBA9j', '242T21lCRb', '8XsqEcZQPV', 'ZdOS6uyq8n',
-  '4+310Bnuvz', 'HNOICFXsf+', '8HFdOJrw5u', 'XDtMLEgWf6', 'ncpruch8SM',
-  'zuMUqU9v6W', 'u/hJEKf1tL', '9j5ma+F5F5', 'cv9VNYMHXY', 'LVG1dX6B8u',
+  '4+310Bnuvz', 'XJU1UZCozL', '8HFdOJrw5u', 'XDtMLEgWf6', 'ncpruch8SM',
+  'zuMUqU9v6W', 'u/hJEKf1tL', 'cv9VNYMHXY', 'LVG1dX6B8u',
   'WSkLyhVgSu', 'X9Z2S33opa', 'tEIdSD1dER', 'ze8mOEi4wo', '0AQGELjf8F',
   'QE4MKdaawu'
 ];

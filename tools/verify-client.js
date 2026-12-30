@@ -6,6 +6,7 @@ const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { artifactPaths, hashFile, readMeta, verifyIntegrity } = require('../core/asar-transaction');
 const { bootstrapFiles, patchFirstPaint, patchGatedLocaleFallback, hasPatchedGatedLocaleFallback } = require('../core/first-paint');
+const { renderGatedModule } = require('../core/catalogs');
 const { patchGatedMessagesLocale } = require('../core/shell-locale');
 
 function verifyClient(customPath) {
@@ -88,7 +89,7 @@ function verifyClient(customPath) {
     const gatedDictPath = path.join(__dirname, '..', 'dict', 'gated-zh-CN.json');
     if (fs.existsSync(gatedDictPath)) {
       const gatedDict = JSON.parse(fs.readFileSync(gatedDictPath, 'utf8'));
-      const expectedModule = `"use strict";var e=${JSON.stringify(gatedDict)};exports.default=e,exports.keptHere=e;\n`;
+      const expectedModule = renderGatedModule(gatedDict);
       const bundled = asar.extractFile(app, path.join('.vite', 'build', 'gated-zh-CN.js')).toString('utf8');
       assert.equal(bundled, expectedModule, '门控词库中文模块字节不一致');
       gatedCatalogBundled = true;

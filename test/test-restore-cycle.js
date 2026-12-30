@@ -25,17 +25,17 @@ fs.writeFileSync(path.join(mockRes, 'en-US.json'), baseEn, 'utf8');
 fs.writeFileSync(path.join(mockIon, 'en-US.json'), baseEn, 'utf8');
 fs.writeFileSync(path.join(mockDyn, 'en-US.json'), baseEn, 'utf8');
 
-// 逼真的多 Bundle 分离架构 (language.js, worktree.js, unrelated.js)
+// 逼真的多 Bundle 分离架构 (language.js, effort.js, unrelated.js)
 const origLangJsA = 'const xu=["en-US","ja-JP"];';
-const origWorktreeJsA = 'label:"Inside project (.claude/worktrees)"; label:"Custom...";';
+const origEffortJsA = 'const message=levels[idx]?.badge?.message,shown=render("effortLevelBadged");';
 const origUnrelatedJsA = 'const unrelatedCode = true;';
 
 const langJsPath = path.join(mockAssets, 'language-bundle.js');
-const worktreeJsPath = path.join(mockAssets, 'worktree-bundle.js');
+const effortJsPath = path.join(mockAssets, 'effort-bundle.js');
 const unrelatedJsPath = path.join(mockAssets, 'unrelated-bundle.js');
 
 fs.writeFileSync(langJsPath, origLangJsA, 'utf8');
-fs.writeFileSync(worktreeJsPath, origWorktreeJsA, 'utf8');
+fs.writeFileSync(effortJsPath, origEffortJsA, 'utf8');
 fs.writeFileSync(unrelatedJsPath, origUnrelatedJsA, 'utf8');
 
 try {
@@ -60,8 +60,8 @@ try {
     console.error('❌ 错误: 未生成 language-bundle.js.orig.bak！');
     process.exit(1);
   }
-  if (!fs.existsSync(`${worktreeJsPath}.orig.bak`)) {
-    console.error('❌ 错误: 未生成 worktree-bundle.js.orig.bak！');
+  if (!fs.existsSync(`${effortJsPath}.orig.bak`)) {
+    console.error('❌ 错误: 未生成 effort-bundle.js.orig.bak！');
     process.exit(1);
   }
   if (fs.existsSync(`${unrelatedJsPath}.orig.bak`)) {
@@ -70,12 +70,12 @@ try {
   }
   console.log('   ✅ JS 按需精确物理出厂备份就绪，未修改文件 0 冗余备份！');
 
-  // 2. 【P0/P1 验证】二次重复执行 applyPatch (多 bundle 分离场景下，即使 worktree 不含 "zh-CN"，也绝不污染 .orig.bak)
+  // 2. 【P0/P1 验证】二次重复执行 applyPatch (多 bundle 分离场景下，即使 effort 不含 "zh-CN"，也绝不污染 .orig.bak)
   console.log('\n2. 执行二次重复 applyPatch({ customPath: mockDir })...');
   applyPatch({ customPath: mockDir });
-  const bakWorktreeAfterDouble = fs.readFileSync(`${worktreeJsPath}.orig.bak`, 'utf8');
-  if (bakWorktreeAfterDouble !== origWorktreeJsA) {
-    console.error('❌ 错误: 二次安装污染了独立 worktree-bundle.js 的 .orig.bak 物理基准备份！');
+  const bakEffortAfterDouble = fs.readFileSync(`${effortJsPath}.orig.bak`, 'utf8');
+  if (bakEffortAfterDouble !== origEffortJsA) {
+    console.error('❌ 错误: 二次安装污染了独立 effort-bundle.js 的 .orig.bak 物理基准备份！');
     process.exit(1);
   }
   console.log('   ✅ 二次重复安装幂等验证通过，独立 Literal Bundle 基准备份未被污染！');
@@ -99,8 +99,8 @@ try {
 
   // 验证各 Bundle 文件是否 100% 物理恢复为原始内容 A
   const restoredLangJsA = fs.readFileSync(langJsPath, 'utf8');
-  const restoredWorktreeJsA = fs.readFileSync(worktreeJsPath, 'utf8');
-  if (restoredLangJsA !== origLangJsA || restoredWorktreeJsA !== origWorktreeJsA) {
+  const restoredEffortJsA = fs.readFileSync(effortJsPath, 'utf8');
+  if (restoredLangJsA !== origLangJsA || restoredEffortJsA !== origEffortJsA) {
     console.error('❌ 错误: JS 物理还原后内容与原始出厂内容不一致！');
     process.exit(1);
   }
@@ -117,9 +117,9 @@ try {
   // 4. 【P0/P1 验证】模拟官方升级为全新多 Bundle 版本 B
   console.log('\n4. 模拟官方升级为全新 JS 资源 (版本 B)...');
   const origLangJsB = 'const xu=["en-US","ja-JP"]; const featureB=true;';
-  const origWorktreeJsB = 'label:"Inside project (.claude/worktrees)"; label:"Custom..."; const wb=true;';
+  const origEffortJsB = 'const message=levels[idx]?.badge?.message,shown=render("effortLevelBadged"); const wb=true;';
   fs.writeFileSync(langJsPath, origLangJsB, 'utf8');
-  fs.writeFileSync(worktreeJsPath, origWorktreeJsB, 'utf8');
+  fs.writeFileSync(effortJsPath, origEffortJsB, 'utf8');
 
   // 在版本 B 上打补丁并二次重复打补丁
   applyPatch({ customPath: mockDir });
@@ -128,8 +128,8 @@ try {
   // 还原版本 B
   restorePatch({ customPath: mockDir });
   const restoredLangJsB = fs.readFileSync(langJsPath, 'utf8');
-  const restoredWorktreeJsB = fs.readFileSync(worktreeJsPath, 'utf8');
-  if (restoredLangJsB !== origLangJsB || restoredWorktreeJsB !== origWorktreeJsB) {
+  const restoredEffortJsB = fs.readFileSync(effortJsPath, 'utf8');
+  if (restoredLangJsB !== origLangJsB || restoredEffortJsB !== origEffortJsB) {
     console.error('❌ 错误: 版本 B 还原后未能恢复为版本 B 原版！');
     process.exit(1);
   }
@@ -146,9 +146,9 @@ try {
 
   // 5.2 模拟官方静默更新为版本 C（直接覆写 bundle，磁盘上留下版本 B 的 .orig.bak）
   const origLangJsC = 'const xu=["en-US","ja-JP"]; const featureC=true;';
-  const origWorktreeJsC = 'label:"Inside project (.claude/worktrees)"; label:"Custom..."; const wc=true;';
+  const origEffortJsC = 'const message=levels[idx]?.badge?.message,shown=render("effortLevelBadged"); const wc=true;';
   fs.writeFileSync(langJsPath, origLangJsC, 'utf8');
-  fs.writeFileSync(worktreeJsPath, origWorktreeJsC, 'utf8');
+  fs.writeFileSync(effortJsPath, origEffortJsC, 'utf8');
 
   // 5.3 触发守护进程或再次安装 applyPatch
   applyPatch({ customPath: mockDir });
@@ -194,14 +194,21 @@ try {
   fs.writeFileSync(enUsBakPath, legacyBakContent, 'utf8');
 
   // 6.2 构造官方最新版本推送的 en-US.json (包含全新键值且未被污染)
-  const officialNewEnContent = JSON.stringify({ "key": "New pristine baseline", "newUpstreamKey": "Fresh from Anthropic" });
+  const officialNewEnContent = JSON.stringify({ "key": "New pristine baseline", "newUpstreamKey": "Fresh from Anthropic", "jiNGTkwKN8": "Can’t open {host}", "broken": "Open {host}" });
   fs.writeFileSync(enUsPath, officialNewEnContent, 'utf8');
 
+  const nativePath = path.join(mockRes, 'zh-Hans.json');
+  const nativeSource = JSON.stringify({ jiNGTkwKN8: '无法打开 {host}', broken: '打开', obsolete: '无效' });
+  fs.writeFileSync(nativePath, nativeSource, 'utf8');
   // 6.3 执行 applyPatch
   applyPatch({ customPath: mockDir });
 
   // 6.4 断言：新生成的 zh-CN.json 必须基于官方最新 en-US.json，包含 newUpstreamKey
   const generatedZh = JSON.parse(fs.readFileSync(path.join(mockRes, 'zh-CN.json'), 'utf8'));
+  assert.equal(generatedZh.jiNGTkwKN8, '无法打开 {host}');
+  assert.equal(generatedZh.broken, 'Open {host}');
+  assert.equal(generatedZh.obsolete, undefined);
+  assert.equal(fs.readFileSync(nativePath, 'utf8'), nativeSource);
   if (generatedZh.newUpstreamKey !== 'Fresh from Anthropic') {
     console.error('❌ 致命错误: applyPatch 增量字典合并未能采纳官方最新 en-US，错误回退至陈旧备份！');
     process.exit(1);

@@ -7,7 +7,7 @@ const path = require('path');
 const os = require('os');
 const { applyPatch, restorePatch, JS_LITERAL_PATCHES, safeTest } = require('../core/patcher');
 const { getClaudeInstallation } = require('../core/msix-detector');
-const { hasNativeTranslation } = require('./native-translation');
+const { readJsModules, patchStatus } = require('./native-translation');
 
 function runCompatibilityMatrix(options = {}) {
   console.log('====================================================');
@@ -63,35 +63,7 @@ function runCompatibilityMatrix(options = {}) {
 
   // 1. 测试真实或沙盒环境中的 JS 硬编码补丁抗混淆拓扑命中
   console.log('【阶段 1】JS 硬编码补丁拓扑命中率矩阵 (Patch Hit Rate Matrix)');
-  const assetsDir = resDir ? path.join(resDir, 'ion-dist', 'assets', 'v1') : null;
-  const asarPath = resDir ? path.join(resDir, 'ion-dist.asar') : null;
-  const scopedNames = new Set(JS_LITERAL_PATCHES.flatMap(patch => patch.files || []));
-  const scopedSource = new Map();
-  let allJs = '';
-  function collectJs(file, content) {
-    allJs += content + '\n';
-    if (scopedNames.has(file)) scopedSource.set(file, content);
-  }
-
-  if (asarPath && fs.existsSync(asarPath)) {
-    const asar = require('@electron/asar');
-    try {
-      const list = asar.listPackage(asarPath);
-      const jsEntries = list.filter(e => (e.startsWith('\\assets\\v1\\') || e.startsWith('/assets/v1/')) && e.endsWith('.js'));
-      for (const entry of jsEntries) {
-        try {
-          const file = entry.split(/[\\/]/).at(-1);
-          collectJs(file, asar.extractFile(asarPath, entry.replace(/^[\\\/]/, '')).toString('utf8'));
-        } catch (_) {}
-      }
-    } catch (_) {}
-  } else if (assetsDir && fs.existsSync(assetsDir)) {
-    const files = fs.readdirSync(assetsDir).filter(f => f.endsWith('.js') && !f.endsWith('.orig.bak'));
-    for (const f of files) {
-      collectJs(f, fs.readFileSync(path.join(assetsDir, f), 'utf8'));
-    }
-  }
-
+  const modules = readJsModules(resDir);
   const ionZhPath = path.join(__dirname, '../dict/ion-zh-CN.json');
   const ionZh = fs.existsSync(ionZhPath) ? JSON.parse(fs.readFileSync(ionZhPath, 'utf8')) : {};
   const official = require('../core/catalogs').readOfficialCatalog(info);
@@ -105,29 +77,16 @@ function runCompatibilityMatrix(options = {}) {
   let outOfScopeCount = 0;
 
   for (const patch of JS_LITERAL_PATCHES) {
-    let status = 'UNKNOWN';
-    if (allJs) {
-      const sources = patch.files ? patch.files.filter(file => scopedSource.has(file)).map(file => scopedSource.get(file)) : [allJs];
-      if (!sources.length) {
-        status = 'OUTSIDE_MODULE_SCOPE';
-        outOfScopeCount++;
-      } else if (sources.some(source => safeTest(patch.zhPattern, source))) {
-        status = 'ACTIVE_PATCHED';
-        activeHits++;
-      } else if (sources.some(source => safeTest(patch.enPattern, source))) {
-        status = 'ACTIVE_READY';
-        activeHits++;
-      } else if (hasNativeTranslation(patch, allJs, ionEn, ionZh, dynamicEn, dynamicZh)) {
-        status = 'UPSTREAM_STANDARDIZED';
-        standardizedCount++;
-      } else {
-        status = 'MISSING_UNMATCHED';
-        missingCount++;
-        report.allPassed = false;
-      }
-    } else {
-      status = 'ACTIVE_SYNTHETIC';
+    let status = modules.size ? patchStatus(patch, modules, ionEn, ionZh, dynamicEn, dynamicZh) : 'NOT_CHECKED';
+    if (status === 'OUTSIDE_MODULE_SCOPE') outOfScopeCount++;
+    if (status === 'UPSTREAM_STANDARDIZED') standardizedCount++;
+    if (status === 'MATCHED_UNPATCHED' || status === 'ACTIVE_PATCHED') {
+      if (status === 'MATCHED_UNPATCHED') status = 'ACTIVE_READY';
       activeHits++;
+    } else if (status === 'DRIFTED') {
+      status = 'MISSING_UNMATCHED';
+      missingCount++;
+      report.allPassed = false;
     }
 
     report.patchesHealth[patch.id] = {
@@ -135,7 +94,7 @@ function runCompatibilityMatrix(options = {}) {
       status
     };
 
-    const icon = status === 'MISSING_UNMATCHED' ? '❌' : (status === 'UPSTREAM_STANDARDIZED' ? 'ℹ️' : '✅');
+    const icon = status === 'MISSING_UNMATCHED' ? '❌' : (['UPSTREAM_STANDARDIZED', 'NOT_CHECKED', 'OUTSIDE_MODULE_SCOPE'].includes(status) ? 'ℹ️' : '✅');
     console.log(`  ${icon} [${patch.id}]: ${patch.description} -> ${status}`);
   }
 
@@ -146,12 +105,9 @@ function runCompatibilityMatrix(options = {}) {
   const totalLongDocs = Object.keys(longDocs).length;
 
   console.log(`  📊 当前收录长文档总数: ${totalLongDocs} 篇`);
-  let zFnDetected = false;
-  if (allJs) {
+  if (modules.size) {
     const zFnMultiRegex = /function\s+([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{return\{text:\2,\.\.\.\3\}\}/;
-    const hasHeader = allJs.includes('var __ZH_DOCS__=');
-    if (hasHeader || safeTest(zFnMultiRegex, allJs)) {
-      zFnDetected = true;
+    if ([...modules.values()].some(src => src.includes('var __ZH_DOCS__=') || safeTest(zFnMultiRegex, src))) {
       console.log('  ✅ 成功检测到长文档拦截锚点注入/可用状态！');
     } else {
       console.log('  ⚠️ 未直接匹配到默认长文档函数签名，进入变异模式检测...');
@@ -245,8 +201,9 @@ function runCompatibilityMatrix(options = {}) {
 
   // 4. 统计与终审报告
   console.log('\n====================================================');
-  console.log(`兼容矩阵测试完成: 活跃补丁命中 ${activeHits} | 上游标准化 ${standardizedCount} | 其他版本的限定模块 ${outOfScopeCount} | 脱靶未命中 ${missingCount}`);
-  console.log(`综合健康判定: ${report.allPassed ? '🎉 100% PASS (事前兼容矩阵全线绿灯)' : '⚠️ 存在需要适配的变动'}`);
+  console.log(`兼容矩阵测试完成: 活跃补丁命中 ${activeHits} | 上游标准化 ${standardizedCount} | 其他平台的限定模块 ${outOfScopeCount} | 脱靶未命中 ${missingCount}`);
+  report.metrics = { activeHits, standardizedCount, outOfScopeCount, missingCount };
+  console.log(`综合健康判定: ${report.allPassed ? (modules.size ? '通过' : '合成测试通过，未检查真实客户端') : '⚠️ 存在需要适配的变动'}`);
   console.log('====================================================\n');
 
   return report;

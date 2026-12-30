@@ -20,9 +20,9 @@ console.log('=== 全维度本地化审计开始 ===\n');
 
 let issuesCount = 0;
 
-// 1. 检查 1uz/I31pXU (1M 误翻)
-if (ionZh['1uz/I31pXU'] !== '1M') {
-  console.log(`[发现问题] 1uz/I31pXU 当前为 "${ionZh['1uz/I31pXU']}"，应修复为 "1M" (上下文规格)`);
+// 1. 检查 0tdTmF40hs (1M 误翻)
+if (ionZh['0tdTmF40hs'] !== '1M') {
+  console.log(`[发现问题] 0tdTmF40hs 当前为 "${ionZh['0tdTmF40hs']}"，应修复为 "1M" (上下文规格)`);
   issuesCount++;
 }
 

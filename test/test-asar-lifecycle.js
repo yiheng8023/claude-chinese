@@ -31,11 +31,11 @@ try {
   fs.mkdirSync(mockDyn, { recursive: true });
 
   // 逼真的 JS 包含 es-419 数字白名单与硬编码特征
-  const sampleJsContent = 'const langList=["en-US","de-DE","es-419","fr-FR"]; const osm={"checkedRole":"radio"}; label:"Inside project (.claude/worktrees)"; function getDoc(text, extra){return{text:text,...extra}}';
+  const sampleJsContent = 'const langList=["en-US","de-DE","es-419","fr-FR"]; const osm={"checkedRole":"radio"}; const message=levels[idx]?.badge?.message,shown=render("effortLevelBadged"); function getDoc(text, extra){return{text:text,...extra}}';
   fs.writeFileSync(path.join(mockAssets, 'bundle-1.js'), sampleJsContent, 'utf8');
 
   // 初始 en-US 字典
-  const sampleEnUs = JSON.stringify({ "test.key": "Original English", "1uz/I31pXU": "1M" }, null, 2);
+  const sampleEnUs = JSON.stringify({ "test.key": "Original English", "0tdTmF40hs": "1M" }, null, 2);
   fs.writeFileSync(path.join(mockI18n, 'en-US.json'), sampleEnUs, 'utf8');
   fs.writeFileSync(path.join(mockDyn, 'en-US.json'), sampleEnUs, 'utf8');
 
@@ -101,14 +101,14 @@ try {
 
   const jsInAsar = fs.readFileSync(path.join(extractedDir, 'assets', 'v1', 'bundle-1.js'), 'utf8');
   assert(jsInAsar.includes(',"zh-CN"]'), 'JS 语言白名单必须放宽并追加 ,"zh-CN"]！');
-  assert(jsInAsar.includes('项目目录内 (.claude/worktrees)'), '硬编码补丁必须成功注入！');
+  assert(jsInAsar.includes('m==="Recommended"?"推荐"'), '硬编码补丁必须成功注入！');
   console.log('  ✅ ASAR 内部 JS 白名单穿透与硬编码补丁注入验证通过');
 
   const ionZhInAsar = JSON.parse(fs.readFileSync(path.join(extractedDir, 'i18n', 'zh-CN.json'), 'utf8'));
   assert(Object.keys(ionZhInAsar).length > 1000, 'ASAR 内部 zh-CN.json 必须包含全量中文词条！');
 
   const enUsInAsar = JSON.parse(fs.readFileSync(path.join(extractedDir, 'i18n', 'en-US.json'), 'utf8'));
-  assert(enUsInAsar['1uz/I31pXU'] === '1M', '模型上下文规格应保持不变');
+  assert(enUsInAsar['0tdTmF40hs'] === '1M', '模型上下文规格应保持不变');
   assert.strictEqual(fs.readFileSync(path.join(extractedDir, 'i18n', 'en-US.json'), 'utf8'), sampleEnUs, 'English catalog bytes must remain unchanged');
   console.log('  ✅ ASAR 内部 zh-CN.json 已生成，原版 en-US.json 字节保持不变');
   fs.rmSync(extractedDir, { recursive: true, force: true });

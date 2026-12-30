@@ -14,14 +14,17 @@ function staticText(node) {
   return null;
 }
 function walk(ast, visit) {
-  const stack = [ast];
+  const stack = [ast, ast];
   while (stack.length) {
     const node = stack.pop();
-    visit(node);
+    const parent = stack.pop();
+    const scope = node.type === 'FunctionDeclaration' || node.type === 'FunctionExpression' ||
+      node.type === 'ArrowFunctionExpression' ? node : parent;
+    if (visit(node, scope) === false) continue;
     for (const value of Object.values(node)) {
       if (Array.isArray(value)) {
-        for (const child of value) if (child?.type) stack.push(child);
-      } else if (value?.type) stack.push(value);
+        for (const child of value) if (child?.type) stack.push(scope, child);
+      } else if (value?.type) stack.push(scope, value);
     }
   }
 }
@@ -39,6 +42,43 @@ function calleeKey(node) {
 function isLabelCall(args) {
   return args.length === 2 || (args.length === 3 && args[2].type === 'ObjectExpression');
 }
+function isFormatCall(args) {
+  // Some formatters append a label or a dynamic cache key after the values.
+  return (args.length === 3 || args.length === 4 ||
+    (args.length === 5 && (args[3].type === 'ObjectExpression' ||
+      (staticText(args[3]) === null && staticText(args[4]) !== null)))) &&
+    staticText(args[0]) === null;
+}
+
+// React may cache the message, its description and ID in separate variables.
+// Only pair literals from one sequence that are consumed together in the same
+// function. The closest string to an ID can be a translator note.
+function collectCachedMessages(scope, sequence, isKnown, add) {
+  const strings = new Map();
+  for (const entry of sequence.expressions) {
+    if (entry.type !== 'AssignmentExpression' || entry.operator !== '=' || entry.left.type !== 'Identifier') continue;
+    const key = entry.left.name;
+    strings.set(key, strings.has(key) ? null : staticText(entry.right));
+  }
+  const text = node => node?.type === 'Identifier' ? strings.get(node.name) : null;
+  walk(scope, (node, owner) => {
+    if (owner !== scope) return false;
+    if (node.start < sequence.end) return;
+    let id, english;
+    if (node.type === 'ObjectExpression') {
+      for (const p of node.properties) {
+        if (p.type !== 'Property' || p.computed) continue;
+        const key = p.key.name ?? staticText(p.key);
+        if (key === 'id') id = text(p.value);
+        if (key === 'defaultMessage') english = text(p.value);
+      }
+    } else if (node.type === 'CallExpression' && isFormatCall(node.arguments)) {
+      english = text(node.arguments[1]);
+      id = text(node.arguments[2]);
+    }
+    if (id && ID_RE.test(id) && isKnown(id) && english) add(id, english);
+  });
+}
 function collectMessages(source, catalog = {}, knownIds = null) {
   const ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true });
   const isKnown = id => Object.hasOwn(catalog, id) || Boolean(knownIds?.has(id));
@@ -54,7 +94,11 @@ function collectMessages(source, catalog = {}, knownIds = null) {
   const confirmedTable = new Set();
   const calls = [];
   // 第一遍扫描：识别已由已知词典/语言包锚定的编译调用与三元组表构造函数，并收集对象字面量描述符。
-  walk(ast, node => {
+  walk(ast, (node, scope) => {
+    if (node.type === 'SequenceExpression' && scope !== ast && node.expressions.some(item => {
+      const id = item.type === 'AssignmentExpression' && staticText(item.right);
+      return id && ID_RE.test(id) && isKnown(id);
+    })) collectCachedMessages(scope, node, isKnown, add);
     if (node.type === 'CallExpression') {
       calls.push(node);
       const args = node.arguments;
@@ -68,7 +112,7 @@ function collectMessages(source, catalog = {}, knownIds = null) {
           return;
         }
       }
-      if ((args.length === 3 || args.length === 4) && staticText(args[0]) === null) {
+      if (isFormatCall(args)) {
         const eng = staticText(args[1]), id = staticText(args[2]);
         if (eng !== null && id !== null && ID_RE.test(id) && isKnown(id)) confirmed3.add(name);
       }
@@ -92,29 +136,31 @@ function collectMessages(source, catalog = {}, knownIds = null) {
     const id = staticText(node);
     if (id !== null && Object.hasOwn(catalog, id)) add(id, catalog[id]);
   });
-  // 第二遍扫描：提取编译后的三元组表、3/4 参数调用和 2 参数调用；无 knownIds 时禁止无锚定提取以保持严格性。
+  // Only infer unanchored IDs when a reference locale was supplied.
   const allowUnanchored = knownIds !== null;
   for (const node of calls) {
     const args = node.arguments;
     const name = calleeKey(node);
     if (args.length >= 3 && args.length % 3 === 0) {
       const allStr = args.every(arg => staticText(arg) !== null);
-      const isTriples = allStr && args.every((arg, i) => i % 3 !== 2 || ID_RE.test(staticText(arg))) &&
-        args.every((arg, i) => i % 3 !== 0 || /^[A-Za-z0-9_.-]+$/.test(staticText(arg)));
+      const isTriples = allStr && args.every((arg, i) => i % 3 !== 2 || ID_RE.test(staticText(arg)));
       if (isTriples) {
-        const anchored = (name && confirmedTable.has(name)) ||
-          args.some((arg, i) => i % 3 === 2 && isKnown(staticText(arg))) ||
+        // A known ID anchors the table even when its row names are phrases,
+        // paths or namespaced keys. Keep strict keys for inferred tables.
+        const known = args.some((arg, i) => i % 3 === 2 && isKnown(staticText(arg)));
+        const strictKeys = args.every((arg, i) => i % 3 !== 0 || /^[A-Za-z0-9_.-]+$/.test(staticText(arg)));
+        const inferred = (name && confirmedTable.has(name)) ||
           (allowUnanchored && args.length >= 6 && args.filter((arg, i) => i % 3 === 2 && isHashLikeId(staticText(arg))).length >= 2);
-        if (anchored) {
+        if (known || (strictKeys && inferred)) {
           for (let i = 2; i < args.length; i += 3) add(staticText(args[i]), staticText(args[i - 1]));
           continue;
         }
       }
     }
-    if ((args.length === 3 || args.length === 4) && staticText(args[0]) === null) {
+    if (isFormatCall(args)) {
       const eng = staticText(args[1]), id = staticText(args[2]);
       if (eng !== null && id !== null && ID_RE.test(id)) {
-        if (isKnown(id) || (name && confirmed3.has(name)) || (allowUnanchored && isHashLikeId(id))) {
+        if (isKnown(id) || (name && confirmed3.has(name)) || (allowUnanchored && args.length < 5 && isHashLikeId(id))) {
           add(id, eng);
           continue;
         }
@@ -201,6 +247,9 @@ function validateReview(review, translated, dynamic = {}) {
     retainedEnglish: Object.values(review.messages).filter(x => x.retainReason).length };
 }
 function validateSources(review, readSource, catalog, files, knownIds = null) {
+  for (const { file, sha256 } of review.literalSources || []) {
+    if (hash(readSource(file)) !== sha256) throw Error('Literal source changed; review required: ' + file);
+  }
   // The conditional notice also consumes non-ICU English from two data modules.
   for (const { file, sha256 } of review.noticeSources || []) {
     if (hash(readSource(file)) !== sha256) throw Error(`Notice source changed; review required: ${file}`);

@@ -19,7 +19,7 @@ const {
 const { applyAsarTransaction, restoreAsarTransaction } = require('./asar-transaction');
 const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
-const { retiredTranslations, mergeTranslations, matchIonTranslations, inlineIonTranslations } = require('./catalogs');
+const { renderGatedModule, catalogPolicy, mergeTranslations, inlineIonTranslations } = require('./catalogs');
 const { validatePair, validateSyntax } = require('../tools/icu-validator');
 const { scopedUiPatches, matchesFile, buildPatchGuard } = require('./scoped-ui');
 
@@ -265,7 +265,7 @@ function closeClaude(info) {
   }
 }
 
-// 19.9903 uses one native label map for the picker and both session menus.
+// The output style picker and the two session menus can share one label map.
 const outputStyleMessages = {
   '7Aqe2/LqFL': 'Default', fP3lpE6jZm: 'Concise', PU7g6ODOnN: 'Explanatory',
   '8oYUR2OjUo': 'Learning', UVxHtW9jAk: 'Proactive'
@@ -276,160 +276,6 @@ const outputStyleMessages = {
  * 配备可感知命中统计 (Hit Counter) 与漂移告警 (Drift Alert) 机制
  */
 const JS_LITERAL_PATCHES = [
-  {
-    id: 'worktrees-location-default',
-    description: 'Claude Code 工作树默认位置下拉选项',
-    enGuard: 'worktrees',
-    zhGuard: 'worktrees',
-    enPattern: /label:\s*["']Inside project \(\.claude\/worktrees\)["']/g,
-    zhSnippet: 'label:"项目目录内 (.claude/worktrees)"',
-    zhPattern: /label:\s*["']项目目录内 \(\.claude\/worktrees\)["']/g,
-    restoreEn: 'label:"Inside project (.claude/worktrees)"',
-    intlKey: 'eI3zYFFnpz'
-  },
-  {
-    id: 'worktrees-location-custom',
-    description: 'Claude Code 工作树自定义位置下拉选项',
-    enGuard: 'Custom...',
-    zhGuard: '自定义...',
-    enPattern: /label:\s*["']Custom\.\.\.["']/g,
-    zhSnippet: 'label:"自定义..."',
-    zhPattern: /label:\s*["']自定义\.\.\.["']/g,
-    restoreEn: 'label:"Custom..."',
-    intlKey: 'lKjjJ7PIFW'
-  },
-  {
-    id: 'sidebar-toggle-tooltip',
-    description: '侧边栏收起/展开按钮提示词',
-    enGuard: 'Expand sidebar',
-    zhGuard: '收起侧边栏',
-    enPattern: /content:([a-zA-Z0-9_$]+)\?"Expand sidebar":"Collapse sidebar"/g,
-    zhSnippet: 'content:$1?"展开侧边栏":"收起侧边栏"',
-    zhPattern: /content:([a-zA-Z0-9_$]+)\?"展开侧边栏":"收起侧边栏"/g,
-    restoreEn: 'content:$1?"Expand sidebar":"Collapse sidebar"',
-    intlKey: 'WB0Ad2QFAl'
-  },
-  {
-    id: 'sidebar-toggle-aria',
-    description: '侧边栏收起/展开无障碍标签',
-    enGuard: 'Expand sidebar',
-    zhGuard: '收起侧边栏',
-    enPattern: /"aria-label":([a-zA-Z0-9_$]+)\?"Expand sidebar":"Collapse sidebar"/g,
-    zhSnippet: '"aria-label":$1?"展开侧边栏":"收起侧边栏"',
-    zhPattern: /"aria-label":([a-zA-Z0-9_$]+)\?"展开侧边栏":"收起侧边栏"/g,
-    restoreEn: '"aria-label":$1?"Expand sidebar":"Collapse sidebar"',
-    intlKey: '+G35mRWa75'
-  },
-  {
-    id: 'sidebar-search-tooltip',
-    description: '侧边栏搜索按钮提示词',
-    enGuard: 'content:"Search"',
-    zhGuard: 'content:"搜索"',
-    enPattern: /content:"Search",shortcut:([a-zA-Z0-9_$]+),side:"bottom"/g,
-    zhSnippet: 'content:"搜索",shortcut:$1,side:"bottom"',
-    zhPattern: /content:"搜索",shortcut:([a-zA-Z0-9_$]+),side:"bottom"/g,
-    restoreEn: 'content:"Search",shortcut:$1,side:"bottom"',
-    intlKey: 'xmcVZ0BU63'
-  },
-  {
-    id: 'filter-status-label',
-    description: 'Code 模式侧边栏过滤菜单 Status 标签',
-    enGuard: 'label:"Status"',
-    zhGuard: 'label:"状态"',
-    enPattern: /label:"Status",options:([a-zA-Z0-9_$]+),value:([a-zA-Z0-9_$]+),onChange:([a-zA-Z0-9_$]+),active:"active"!==/g,
-    zhSnippet: 'label:"状态",options:$1,value:$2,onChange:$3,active:"active"!==',
-    zhPattern: /label:"状态",options:([a-zA-Z0-9_$]+),value:([a-zA-Z0-9_$]+),onChange:([a-zA-Z0-9_$]+),active:"active"!==/g,
-    restoreEn: 'label:"Status",options:$1,value:$2,onChange:$3,active:"active"!==',
-    intlKey: 'tzMNF3jWoU'
-  },
-  {
-    id: 'filter-last-activity-label',
-    description: 'Code 模式侧边栏过滤菜单 Last activity 标签',
-    enGuard: 'label:"Last activity"',
-    zhGuard: 'label:"最近活动"',
-    enPattern: /label:"Last activity",options:([a-zA-Z0-9_$]+),value:String\(([a-zA-Z0-9_$]+)\)/g,
-    zhSnippet: 'label:"最近活动",options:$1,value:String($2)',
-    zhPattern: /label:"最近活动",options:([a-zA-Z0-9_$]+),value:String\(([a-zA-Z0-9_$]+)\)/g,
-    restoreEn: 'label:"Last activity",options:$1,value:String($2)',
-    intlKey: 'pEcdNTP2U6'
-  },
-  {
-    id: 'filter-show-empty-folders',
-    description: '侧边栏过滤菜单显示空文件夹选项',
-    enGuard: 'Show empty folders',
-    zhGuard: '显示空文件夹',
-    enPattern: /children:"Show empty folders"/g,
-    zhSnippet: 'children:"显示空文件夹"',
-    zhPattern: /children:"显示空文件夹"/g,
-    restoreEn: 'children:"Show empty folders"',
-    intlKey: 'JCuww4OJ/t'
-  },
-  {
-    id: 'filter-clear-filters',
-    description: '侧边栏过滤菜单清除过滤器按钮',
-    enGuard: 'Clear filters',
-    zhGuard: '清除过滤器',
-    enPattern: /children:"Clear filters"/g,
-    zhSnippet: 'children:"清除过滤器"',
-    zhPattern: /children:"清除过滤器"/g,
-    restoreEn: 'children:"Clear filters"',
-    intlKey: 'F4gyn3vRX6'
-  },
-  {
-    id: 'filter-options-yM',
-    description: '侧边栏过滤状态选项 (活跃/已归档/全部)',
-    enGuard: '"Active"',
-    zhGuard: '"活跃"',
-    enPattern: /\[\["active","Active"\],\["archived","Archived"\],\["all","All"\]\]/g,
-    zhSnippet: '[["active","活跃"],["archived","已归档"],["all","全部"]]',
-    zhPattern: /\[\["active","活跃"\],\["archived","已归档"\],\["all","全部"\]\]/g,
-    restoreEn: '[["active","Active"],["archived","Archived"],["all","All"]]',
-    intlKey: 'zQvVDJ+j59'
-  },
-  {
-    id: 'filter-options-wM',
-    description: '侧边栏排序选项 (按字母/创建时间/最近)',
-    enGuard: '"Alphabetically"',
-    zhGuard: '"按字母顺序"',
-    enPattern: /\[\["alpha","Alphabetically"\],\["created","Created time"\],\["recency","Recency"\]\]/g,
-    zhSnippet: '[["alpha","按字母顺序"],["created","创建时间"],["recency","最近"]]',
-    zhPattern: /\[\["alpha","按字母顺序"\],\["created","创建时间"\],\["recency","最近"\]\]/g,
-    restoreEn: '[["alpha","Alphabetically"],["created","Created time"],["recency","Recency"]]',
-    intlKey: 'bF46uAWl+6'
-  },
-  {
-    id: 'filter-options-group-by-code',
-    description: 'Code 模式侧边栏分组选项 (日期/文件夹/状态/自定义/无)',
-    enGuard: 'group-by-code',
-    zhGuard: 'group-by-code',
-    enPattern: /return\[\["date","Date"\],\.\.\."code"===([a-zA-Z0-9_$]+)\?\[\["project","Folder"\]\]:\[\],\.\.\."code"===\1&&([a-zA-Z0-9_$]+)\?\[\["state","State"\]\]:\[\],\.\.\."code"===\1\?\[\["custom","Custom groups"\]\]:\[\],\["none","None"\]\]/g,
-    zhSnippet: 'return[["date","日期"],..."code"===$1?[["project","文件夹"]]:[],..."code"===$1&&$2?[["state","状态"]]:[],..."code"===$1?[["custom","自定义分组"]]:[],["none","无"]]',
-    zhPattern: /return\[\["date","日期"\],\.\.\."code"===([a-zA-Z0-9_$]+)\?\[\["project","文件夹"\]\]:\[\],\.\.\."code"===\1&&([a-zA-Z0-9_$]+)\?\[\["state","状态"\]\]:\[\],\.\.\."code"===\1\?\[\["custom","自定义分组"\]\]:\[\],\["none","无"\]\]/g,
-    restoreEn: 'return[["date","Date"],..."code"===$1?[["project","Folder"]]:[],..."code"===$1&&$2?[["state","State"]]:[],..."code"===$1?[["custom","Custom groups"]]:[],["none","None"]]',
-    intlKey: 'yqhs/ALTJm'
-  },
-  {
-    id: 'filter-group-by-label-fallback',
-    description: '侧边栏过滤菜单 Group by 回退标签',
-    enGuard: 'label:"Group by"',
-    zhGuard: 'label:"分组依据"',
-    enPattern: /label:"Group by",options:([a-zA-Z0-9_$]+),value:([a-zA-Z0-9_$]+),onChange:([a-zA-Z0-9_$]+),separatorBefore:"none"/g,
-    zhSnippet: 'label:"分组依据",options:$1,value:$2,onChange:$3,separatorBefore:"none"',
-    zhPattern: /label:"分组依据",options:([a-zA-Z0-9_$]+),value:([a-zA-Z0-9_$]+),onChange:([a-zA-Z0-9_$]+),separatorBefore:"none"/g,
-    restoreEn: 'label:"Group by",options:$1,value:$2,onChange:$3,separatorBefore:"none"',
-    intlKey: 'MHeS4mgvyP'
-  },
-  {
-    id: 'filter-sort-by-label-fallback',
-    description: '侧边栏过滤菜单 Sort by 回退标签',
-    enGuard: 'label:"Sort by"',
-    zhGuard: 'label:"排序方式"',
-    enPattern: /label:"Sort by",options:([a-zA-Z0-9_$]+),value:([a-zA-Z0-9_$]+),onChange:([a-zA-Z0-9_$]+)/g,
-    zhSnippet: 'label:"排序方式",options:$1,value:$2,onChange:$3',
-    zhPattern: /label:"排序方式",options:([a-zA-Z0-9_$]+),value:([a-zA-Z0-9_$]+),onChange:([a-zA-Z0-9_$]+)/g,
-    restoreEn: 'label:"Sort by",options:$1,value:$2,onChange:$3',
-    intlKey: '4WosAJhkMe'
-  },
   {
     id: 'output-style-labels-mapping',
     description: 'Code 模式输出风格下拉选项 (简洁/详尽/启发/主动)',
@@ -462,17 +308,6 @@ const JS_LITERAL_PATCHES = [
     zhPattern: /function ([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{var _osm=\{"Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"\};if\(\2!=="default"\)return _osm\[\2\]\|\|\2;let ([a-zA-Z0-9_$]+)=\3\.formatMessage\(\{defaultMessage:"Default",id:"7Aqe2\/LqFL"\}\);/g,
     restoreEn: 'function $1($2,$3,$4){if($2!=="default")return $2;let $5=$3.formatMessage({defaultMessage:"Default",id:"7Aqe2/LqFL"});',
     intlMessages: outputStyleMessages
-  },
-  {
-    id: 'sidebar-view-all-tooltip',
-    description: '侧边栏跳转详情悬浮提示词 (View all ➔ 查看全部)',
-    enGuard: '="View all"',
-    zhGuard: '="查看全部"',
-    enPattern: /([a-zA-Z0-9_$]+)="View all"/g,
-    zhSnippet: '$1="查看全部"',
-    zhPattern: /([a-zA-Z0-9_$]+)="查看全部"/g,
-    restoreEn: '$1="View all"',
-    intlKey: 'pFK6bJU0EM'
   },
   {
     id: 'activity-token-books-mapping',
@@ -557,6 +392,7 @@ const JS_LITERAL_PATCHES = [
   },
   {
     id: 'builtin-popover-skills-zh-description',
+    files: ['c1b58851d-2u_p_WnI.js'],
     description: '侧边会话插件弹窗内置技能简介中文映射',
     enGuard: '.skills.filter(',
     zhGuard: '.skills.filter(',
@@ -576,18 +412,6 @@ const JS_LITERAL_PATCHES = [
     zhPattern: /\(function\(m\)\{return m==="Recommended"\?"推荐":m\}\)\(([a-zA-Z0-9_$]+)\[([a-zA-Z0-9_$]+)\]\?\.badge\?\.message\)/g,
     restoreEn: '$1[$2]?.badge?.message',
     intlKey: null
-  },
-  {
-    id: 'effort-menu-recommended-badge',
-    description: '模型推理强度二级菜单 Recommended 徽标汉化 (Recommended ➔ 推荐)',
-    enGuard: 'badge?.message',
-    zhGuard: 'message==="Recommended"?"推荐"',
-    enPattern: /(?:([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\.badge\?\.message\?\2\.badge:void 0)(?=,([a-zA-Z0-9_$]+)=(?:[a-zA-Z0-9_$]+\([^)]+\)|[a-zA-Z0-9_$]+\(\2\)))/g,
-    zhSnippet: '$1=$2.badge?.message?{...$2.badge,message:$2.badge.message==="Recommended"?"推荐":$2.badge.message}:void 0',
-    zhPattern: /\{(?:\.\.\.[a-zA-Z0-9_$]+\.badge,)?message:([\w$]+)\.badge\.message==="Recommended"\?"推荐":\1\.badge\.message\}/g,
-    restoreEn: '$1.badge',
-    intlKey: 'XPiJIxyAVt',
-    intlLayer: 'dynamic'
   }
 ];
 JS_LITERAL_PATCHES.push(...scopedUiPatches);
@@ -605,7 +429,7 @@ for (const file of new Set(JS_LITERAL_PATCHES.flatMap(patch => patch.files || []
  * 遍历注入指定目录下的所有 JS 文件 (语言白名单放宽、硬编码补丁、折叠长文档拦截与 AST 语法自检)
  */
 function patchJsFiles(assetsDirectory, patchHits, options = {}) {
-  const { isAsarMode = false, fileManifest = {}, scopedFiles = new Set(), retiredHelp = [], activeHelp } = options;
+  const { isAsarMode = false, fileManifest = {}, scopedFiles = new Set(), activeHelp } = options;
   if (!assetsDirectory || !fs.existsSync(assetsDirectory)) return { count: 0, error: null };
 
   const jsFiles = fs.readdirSync(assetsDirectory).filter(f => f.endsWith('.js') && !f.endsWith('.orig.bak'));
@@ -613,11 +437,11 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
   const regexAdd = /\["en-US"(?:,"[a-zA-Z0-9_-]+")+\]/g;
   const longDocsPath = path.join(__dirname, '../dict/long-docs-zh-CN.json');
   const longDocs = fs.existsSync(longDocsPath) ? JSON.parse(fs.readFileSync(longDocsPath, 'utf8')) : null;
-  if (longDocs && (activeHelp || retiredHelp.length)) {
-    const hashes = new Set(activeHelp || retiredHelp);
+  if (longDocs && activeHelp) {
+    const hashes = new Set(activeHelp);
     for (const text of Object.keys(longDocs)) {
       const listed = hashes.has(getHash(text));
-      if (activeHelp ? !listed : listed) delete longDocs[text];
+      if (!listed) delete longDocs[text];
     }
   }
   const longDocsHeader = longDocs ? `var __ZH_DOCS__=${JSON.stringify(longDocs)},__ZH_CACHE__=Object.create(null);` : '';
@@ -852,6 +676,7 @@ function applyPatchDirect(options, stagedAsar = false) {
 
   try {
     let jsPatchedCount = 0;
+    let ionEntryCount = 0;
     const patchHits = {};
     const scopedFiles = new Set();
     for (const p of JS_LITERAL_PATCHES) {
@@ -925,9 +750,13 @@ function applyPatchDirect(options, stagedAsar = false) {
         } catch (e) {}
       }
 
-      const matched = zhDict === ionZh ? matchIonTranslations(baseEn, zhDict) : zhDict;
-      verifyPairs(baseEn, matched);
-      const merged = Object.assign({}, baseEn, matched);
+      verifyPairs(baseEn, zhDict);
+      let base = baseEn;
+      const nativePath = path.join(targetDir, 'zh-Hans.json');
+      if (zhDict === shellZh && fs.existsSync(nativePath)) {
+        base = shellWithNativeFallback(baseEn, JSON.parse(fs.readFileSync(nativePath, 'utf8')), zhDict);
+      }
+      const merged = mergeTranslations(base, zhDict);
       writeLooseCatalog(path.join(targetDir, 'zh-CN.json'), JSON.stringify(merged));
       return merged;
     };
@@ -937,7 +766,7 @@ function applyPatchDirect(options, stagedAsar = false) {
     // -------------------------------------------------------------
     if (isAsarMode) {
       // The transaction stages a verified original set and owns backups and rollback.
-      const retiredIon = retiredTranslations('ion', getRawHeaderSha256(asarPath));
+      const ionPolicy = catalogPolicy('ion', getRawHeaderSha256(asarPath));
       const tmpWorkDir = fs.mkdtempSync(path.join(appDir, 'repack-'));
       const tmpExtractDir = path.join(tmpWorkDir, 'ion');
       fs.mkdirSync(tmpExtractDir);
@@ -948,7 +777,7 @@ function applyPatchDirect(options, stagedAsar = false) {
         // 3. 注入前端 JS 资源
         const tmpAssets = path.join(tmpExtractDir, 'assets', 'v1');
         const patchRes = patchJsFiles(tmpAssets, patchHits, {
-          isAsarMode: true, scopedFiles, retiredHelp: retiredIon.helpHashes, activeHelp: retiredIon.activeHelpHashes
+          isAsarMode: true, scopedFiles, activeHelp: ionPolicy.activeHelpHashes
         });
         if (patchRes.error) {
           return { success: false, error: patchRes.error };
@@ -974,28 +803,28 @@ function applyPatchDirect(options, stagedAsar = false) {
           }
           let mergedIon;
           if (hasBaseIonEn) {
-            const matched = matchIonTranslations(baseIonEn, ionZh);
-            verifyPairs(baseIonEn, matched);
-            mergedIon = mergeTranslations(baseIonEn, matched, retiredIon.ids, retiredIon.extraIds);
+            verifyPairs(baseIonEn, ionZh);
+            mergedIon = mergeTranslations(baseIonEn, ionZh, ionPolicy.extraIds);
           } else {
-            // 19.56994.1+ removed i18n/en-US.json; keep translations referenced by any shipped locale or reviewed extraIds.
+            // The inline renderer has no en-US.json. Include its JS-only messages.
             const refFile = fs.readdirSync(tmpI18n).find(name => name.endsWith('.json') && !name.startsWith('zh-CN'));
             const activeKeys = refFile ? Object.keys(JSON.parse(fs.readFileSync(path.join(tmpI18n, refFile), 'utf8'))) : [];
-            mergedIon = inlineIonTranslations(activeKeys, ionZh, retiredIon);
+            mergedIon = inlineIonTranslations(activeKeys, ionZh, ionPolicy);
             verifyPairs(baseIonEn, mergedIon);
           }
+          ionEntryCount = Object.keys(mergedIon).length;
           fs.writeFileSync(path.join(tmpI18n, 'zh-CN.json'), JSON.stringify(mergedIon), 'utf8');
           const overridesFile = path.join(tmpI18n, 'zh-CN.overrides.json');
           if (!fs.existsSync(overridesFile)) fs.writeFileSync(overridesFile, '{}\n', 'utf8');
           // Keep the official English catalog untouched (never synthesize one when absent).
 
-          // 19.56994.1+ ships a separate frame-shell catalog and HTML metadata whitelist.
+          // Frame windows have a separate catalog and HTML language list.
           const tmpFrameShell = path.join(tmpI18n, 'frame-shell');
           if (fs.existsSync(tmpFrameShell)) {
             const refFrame = fs.readdirSync(tmpFrameShell).find(name => name.endsWith('.json') && !name.startsWith('zh-CN'));
             if (refFrame) {
               const frameKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(tmpFrameShell, refFrame), 'utf8')));
-              const frameLookup = hasBaseIonEn ? mergedIon : matchIonTranslations({}, ionZh, retiredIon.variantIds);
+              const frameLookup = hasBaseIonEn ? mergedIon : ionZh;
               const frameZh = {};
               for (const id of frameKeys) {
                 if (Object.hasOwn(mergedIon, id)) frameZh[id] = mergedIon[id];
@@ -1033,7 +862,7 @@ function applyPatchDirect(options, stagedAsar = false) {
             } catch (e) {}
           }
           verifyPairs(baseDynEn, dynZh);
-          const mergedDyn = mergeTranslations(baseDynEn, dynZh, [], retiredIon.dynamicExtraIds);
+          const mergedDyn = mergeTranslations(baseDynEn, dynZh, ionPolicy.dynamicExtraIds);
           fs.writeFileSync(path.join(tmpDyn, 'zh-CN.json'), JSON.stringify(mergedDyn), 'utf8');
           // Keep dynamic/en-US.json unchanged as well.
         }
@@ -1073,8 +902,8 @@ function applyPatchDirect(options, stagedAsar = false) {
                 }
               }
               verifyPairs(baseAppZh, shellZh);
-              const retiredShell = retiredTranslations('shell', getRawHeaderSha256(appAsarPath));
-              const mergedApp = mergeTranslations(baseAppZh, shellZh, retiredShell.ids, retiredShell.extraIds);
+              const shellPolicy = catalogPolicy('shell', getRawHeaderSha256(appAsarPath));
+              const mergedApp = mergeTranslations(baseAppZh, shellZh, shellPolicy.extraIds, ionZh);
               const compactApp = JSON.stringify(mergedApp);
               fs.writeFileSync(appZhPath, compactApp, 'utf8');
               // Older builds need an alias. Preserve any native locale on newer builds.
@@ -1117,7 +946,7 @@ function applyPatchDirect(options, stagedAsar = false) {
               throw new Error(`主进程门控词库语言注册未通过验证 (allowlist=${gatedLocaleMaps}, loader=${gatedLoaderMaps})，上游结构可能已变更。`);
             }
             if (hasGatedMessagesModule && Object.keys(gatedZh).length > 0) {
-              const gatedModuleContent = `"use strict";var e=${JSON.stringify(gatedZh)};exports.default=e,exports.keptHere=e;\n`;
+              const gatedModuleContent = renderGatedModule(gatedZh);
               const gatedSyntax = validateJsSyntax(gatedModuleContent);
               if (!gatedSyntax.valid) throw new Error(`门控词库模块语法校验失败: ${gatedSyntax.error}`);
               fs.writeFileSync(path.join(viteBuildDir, 'gated-zh-CN.js'), gatedModuleContent, 'utf8');
@@ -1181,7 +1010,7 @@ function applyPatchDirect(options, stagedAsar = false) {
 
       // 注入 Ion-Dist Web UI 层 zh-CN.json + zh-CN.overrides.json
       if (fs.existsSync(i18nDir)) {
-        createIncrementalZh(i18nDir, ionZh);
+        ionEntryCount = Object.keys(createIncrementalZh(i18nDir, ionZh)).length;
         writeLooseCatalog(path.join(i18nDir, 'zh-CN.overrides.json'), '{}\n');
       }
 
@@ -1247,7 +1076,7 @@ function applyPatchDirect(options, stagedAsar = false) {
       version: info.version,
       type: info.type,
       jsPatchedCount,
-      totalEntries: Object.keys(ionZh).length,
+      totalEntries: ionEntryCount,
       mode: isAsarMode ? 'asar_repack' : 'incremental_overlay',
       ...(!isAsarMode && { catalogHashes }),
       files: fileManifest

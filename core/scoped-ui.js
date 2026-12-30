@@ -2,7 +2,6 @@
 const path = require('node:path');
 const records = [...require('../dict/scoped-ui-zh-CN.json'), ...require('./deprecation-ui').records];
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const scopedSourceFiles = record => [record.file, ...(record.additionalFiles || [])];
 const anchorsOf = record => record.anchor
   ? (Array.isArray(record.anchor) ? record.anchor : [record.anchor])
   : null;
@@ -11,9 +10,9 @@ const scopedUiPatches = records.map((record, index) => {
   return {
     id: `scoped-ui-${index + 1}`,
     description: `界面限定文案: ${record.english}`,
-    // Records with explicit content anchors match any bundle containing all anchors,
-    // avoiding breakage when upstream rotates build chunk hashes.
-    files: anchors ? null : scopedSourceFiles(record).map(file => path.posix.basename(file)),
+    // The same diagnostic or menu can occur in an unrelated feature.
+    // Limit it to reviewed modules and check anchors inside each module.
+    files: [path.posix.basename(record.file)],
     anchors,
     enGuard: record.before,
     enPattern: new RegExp(escape(record.before), 'g'),
@@ -34,4 +33,4 @@ function buildPatchGuard(patches) {
   return text => pattern.test(text);
 }
 
-module.exports = { records, scopedUiPatches, matchesFile, scopedSourceFiles, buildPatchGuard };
+module.exports = { records, scopedUiPatches, matchesFile, buildPatchGuard };

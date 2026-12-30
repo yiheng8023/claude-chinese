@@ -3,111 +3,78 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const asar = require('@electron/asar');
 const { readMeta, baselineArtifacts, integrityRecords } = require('./asar-transaction');
-const retirements = require('../dict/catalog-retirements.json');
-const variants = require('../dict/ion-source-variants.json');
+const policy = require('../dict/catalog-policy.json');
 
-// The same ID can describe different products across desktop versions.
-// Only use a revised translation for the exact English text we reviewed, or
-// for explicit variantIds bound to a verified archive header without en-US.json.
-function matchIonTranslations(english, translations, variantIds = []) {
-  const result = { ...translations };
-  const pinned = new Set(variantIds);
-  for (const [id, variant] of Object.entries(variants)) {
-    if (Object.hasOwn(english, id)) {
-      if (english[id] === variant.english) result[id] = variant.translation;
-    } else if (pinned.has(id)) {
-      result[id] = variant.translation;
-    }
-  }
-  return result;
+// Windows and Linux ship the same messages in different ASAR files.
+// Match original bytes, even when reviewing a copy from another platform.
+function catalogPolicy(layer, headerSha256) {
+  const rule = policy[layer];
+  if (!headerSha256 || !rule?.headerSha256) return {};
+  return Object.values(rule.headerSha256).includes(headerSha256) ? rule : {};
 }
 
-// Older snapshots use retirement deltas. Full reviews list only extra IDs
-// referenced outside the English catalogs. Never inherit archive headers.
-const snapshots = new Map();
-for (const row of retirements) {
-  const snapshot = { ...row };
-  if (row.inheritIds) {
-    const previous = snapshots.get(row.previousVersion);
-    if (!previous) throw Error(`Missing retirement baseline for ${row.clientVersion}`);
-    for (const layer of ['shell', 'ion']) {
-      const ids = new Set([...previous[layer].ids, ...row[layer].ids]);
-      for (const id of row[layer].restoredIds || []) ids.delete(id);
-      snapshot[layer] = { ...row[layer], ids: [...ids] };
-    }
+// Preserve native fallback text. With a reviewed archive only include keys
+// shipped by this platform or referenced separately by its JS bundles.
+function mergeTranslations(base, translated, extraIds, extraTranslations = translated) {
+  if (!extraIds) return { ...base, ...translated };
+  const merged = { ...base };
+  for (const id of Object.keys(base)) {
+    if (Object.hasOwn(translated, id)) merged[id] = translated[id];
   }
-  snapshots.set(row.clientVersion, snapshot);
-}
-
-/** Apply each retirement list only to verified original archives. */
-function retiredTranslations(layer, headerSha256) {
-  for (const snapshot of snapshots.values()) {
-    const record = snapshot[layer];
-    if (headerSha256 && (record?.headerSha256 === headerSha256 ||
-      record?.compatibleHeaderSha256s?.includes(headerSha256))) return record;
-  }
-  return { ids: [], helpHashes: [] };
-}
-
-function mergeTranslations(base, translated, retiredIds = [], extraIds) {
-  if (extraIds) {
-    const merged = { ...base };
-    for (const id of [...Object.keys(base), ...extraIds]) {
-      if (Object.hasOwn(translated, id)) merged[id] = translated[id];
-    }
-    return merged;
-  }
-  const merged = { ...base, ...translated };
-  for (const id of retiredIds) {
-    if (!Object.hasOwn(base, id)) delete merged[id];
+  for (const id of extraIds) {
+    if (!Object.hasOwn(base, id) && Object.hasOwn(extraTranslations, id)) merged[id] = extraTranslations[id];
   }
   return merged;
 }
 
-// English is inline in recent renderers. Keep the same set of messages in
-// the installer and in the source audit, including conditional, JS-only IDs.
 function inlineIonTranslations(activeKeys, translated, policy) {
-  const matched = matchIonTranslations({}, translated, policy.variantIds);
-  if (!policy.extraIds) {
-    for (const id of policy.ids || []) delete matched[id];
-    return matched;
-  }
-  const allowed = new Set([...activeKeys, ...policy.extraIds]);
+  if (!policy.extraIds) return { ...translated };
   const merged = {};
-  for (const [id, text] of Object.entries(matched)) {
-    if (allowed.has(id)) merged[id] = text;
+  for (const id of [...activeKeys, ...policy.extraIds]) {
+    if (Object.hasOwn(translated, id)) merged[id] = translated[id];
   }
   return merged;
 }
 
-function extractArchiveIonCatalog(archive) {
+// Read the same original messages in the drift report, ICU checks and full
+// audit. A parse failure or a reused ID with two source strings is actionable.
+function extractInlineMessages(archive, entries, knownIds) {
   const { collectMessages } = require('../tools/ui-coverage');
-  const entries = asar.listPackage(archive).map(file => file.replace(/\\/g, '/').replace(/^\//, ''));
-  const refEntry = entries.find(file => /^i18n\/(?!zh-CN(?:\.overrides)?\.json$)[^/]+\.json$/.test(file));
-  const activeKeys = refEntry
-    ? Object.keys(JSON.parse(asar.extractFile(archive, path.normalize(refEntry)).toString('utf8')))
-    : [];
-  const activeIdSet = new Set(activeKeys);
   const dictionary = {};
-  const jsEntries = entries.filter(file => /^assets\/v1\/[^/]+\.js$/.test(file));
-  for (const entry of jsEntries) {
+  for (const entry of entries) {
+    if (!/^assets\/v1\/[^/]+\.js$/.test(entry)) continue;
     const source = asar.extractFile(archive, path.normalize(entry)).toString('utf8');
-    if (!source.includes('defaultMessage') && !/"[A-Za-z0-9+/]{10}"/.test(source)) continue;
-    try {
-      const messages = collectMessages(source, {}, activeIdSet);
-      for (const [id, text] of Object.entries(messages)) {
-        if (!Object.hasOwn(dictionary, id)) dictionary[id] = text;
+    if (!source.includes('defaultMessage') && !/["'\x60][A-Za-z0-9+/]{10}["'\x60]/.test(source)) continue;
+    for (const [id, text] of Object.entries(collectMessages(source, {}, knownIds))) {
+      if (Object.hasOwn(dictionary, id) && dictionary[id] !== text) {
+        throw Error('不同模块中的英文原文冲突: ' + id);
       }
-    } catch (_) {
-      // Skip bundles with unkeyed dynamic descriptors during best-effort source extraction.
+      dictionary[id] = text;
     }
   }
+  return dictionary;
+}
+
+function extractArchiveIonCatalog(archive, entries) {
+  const idsFor = pattern => {
+    const entry = [...entries].find(file => pattern.test(file));
+    if (!entry) return [];
+    return Object.keys(JSON.parse(asar.extractFile(archive, path.normalize(entry)).toString('utf8')));
+  };
+  const activeKeys = idsFor(/^i18n\/(?!zh-CN(?:\.overrides)?\.json$)[^/]+\.json$/);
+  const frameKeys = idsFor(/^i18n\/frame-shell\/(?!zh-CN)[^/]+\.json$/);
+  const dictionary = extractInlineMessages(archive, entries, new Set([...activeKeys, ...frameKeys]));
+  if (!Object.keys(dictionary).length) throw Error('未识别到主界面英文消息，无法检查此版本的词库。');
   return {
-    dictionary,
-    activeKeys,
-    source: `${archive} [assets/v1 defaultMessage]`,
+    dictionary, activeKeys, frameKeys,
+    source: archive + ' [assets/v1 defaultMessage]',
     scope: 'installed-client-source'
   };
+}
+
+// Both exported dictionaries must match the original module's import paths.
+function renderGatedModule(messages) {
+  return '"use strict";var e=' + JSON.stringify(messages) + ';exports.default=e,exports.keptHere=e;\n';
 }
 
 /** Read the matching installed English catalog, including current ASAR layouts. */
@@ -119,9 +86,9 @@ function readOfficialCatalog(info, layer = 'ion') {
     layer === 'dynamic' ? path.join('i18n', 'dynamic', 'en-US.json') : path.join('i18n', 'en-US.json');
   let archive = path.join(resources, archiveName);
   if (fs.existsSync(archive)) {
-    const meta = readMeta(resources);
-    // Older releases overwrote en-US; only use a coherent original backup set.
-    if (info.isPatched && meta.mode === 'asar_repack' && !meta.archives) {
+    // Resolve all originals as one set, including the executable on Windows.
+    if (info.isPatched) {
+      const meta = readMeta(resources);
       const baseline = baselineArtifacts(resources, meta);
       const item = baseline.find(item => item.name === archiveName);
       const exe = baseline.find(item => item.name === 'claude.exe');
@@ -137,18 +104,14 @@ function readOfficialCatalog(info, layer = 'ion') {
     const entries = new Set(asar.listPackage(archive).map(file => file.replace(/\\/g, '/').replace(/^\//, '')));
     const normalizedEntry = entry.replace(/\\/g, '/');
     if (entries.has(normalizedEntry)) {
-      return { dictionary: JSON.parse(asar.extractFile(archive, entry).toString('utf8')), source: `${archive} [${entry}]`, scope: 'installed-client' };
+      const policy = layer === 'ion' ? catalogPolicy('ion', crypto.createHash('sha256').update(asar.getRawHeader(archive).headerString).digest('hex')) : {};
+      return { dictionary: JSON.parse(asar.extractFile(archive, entry).toString('utf8')), extraIds: policy.extraIds, source: `${archive} [${entry}]`, scope: 'installed-client' };
     }
-    // 19.56994.1+ removed i18n/en-US.json from ion-dist.asar and ships English inline.
-    if (layer === 'ion') {
-      const sourceArchive = info.isPatched && fs.existsSync(archive + '.orig.bak') ? archive + '.orig.bak' : archive;
-      asar.uncacheAll();
-      return extractArchiveIonCatalog(sourceArchive);
-    }
+    if (layer === 'ion') return extractArchiveIonCatalog(archive, entries);
     return null;
   }
   const file = layer === 'shell' ? path.join(resources, 'en-US.json') : path.join(resources, 'ion-dist', entry);
   return fs.existsSync(file) ? { dictionary: JSON.parse(fs.readFileSync(file, 'utf8')), source: file, scope: 'installed-client' } : null;
 }
 
-module.exports = { readOfficialCatalog, retiredTranslations, mergeTranslations, matchIonTranslations, inlineIonTranslations };
+module.exports = { readOfficialCatalog, extractInlineMessages, renderGatedModule, catalogPolicy, mergeTranslations, inlineIonTranslations };

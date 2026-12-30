@@ -191,7 +191,7 @@ function handleInstall() {
       console.log('\n📦 [3/3] 汉化挂载完成！');
       console.log('✅ 增量汉化补丁挂载成功（保留官方原版英文为纯净兜底）！');
       console.log(`📦 适配版本: ${result.info.version}`);
-      console.log(`🇨🇳 Ion 词库条目数（含历史兼容条目）: ${result.info.entriesCount}`);
+      console.log(`🇨🇳 本次写入的 Ion 消息数（含保留原文）: ${result.info.entriesCount}`);
       if (result.info.warnings && result.info.warnings.length > 0) {
         console.log('\n⚠️ 注意 (存在潜在代码漂移项):');
         result.info.warnings.forEach(w => console.log(`   - ${w}`));
@@ -255,7 +255,7 @@ function handleDrift() {
   console.log(`📊 官方词条总量: ${report.totalUpstreamKeys}`);
   console.log(`🇨🇳 词条收录率 (含保留英文术语): ${report.coverage} (${report.matchedKeysCount} / ${report.totalUpstreamKeys})`);
   console.log(`✨ 新增未汉化词条: ${report.newKeysCount}`);
-  console.log(`📋 未出现在当前英文目录的译文（含历史与代码内文案）: ${report.staleKeysCount}`);
+  console.log(`📋 其他平台或当前目录以外的译文: ${report.staleKeysCount}`);
 }
 
 function verifyRegisteredWindowsClient(info) {

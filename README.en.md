@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Release **v1.3.17** targets Windows **20.10192.1** (retaining historical policy compatibility for **20.3155.2** / **20.3155.1**).
+A reversible Chinese localization toolkit for Anthropic **Claude Desktop**. This release targets **20.10192.1** on Windows and Linux x64. For an older client, keep using the [matching toolkit release](https://github.com/yiheng8023/claude-chinese/releases).
 
 > **Windows 10 / 11 (x64)**: [Download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect), then follow [Quick Start](#quick-start) to install the localization.
 
@@ -25,7 +25,7 @@ A recoverable Chinese localization toolkit for Anthropic **Claude Desktop**. Rel
 
 - **Native i18n overlays**: generate Chinese catalogs incrementally while keeping official English or inline source messages as fallback, without fabricating a missing `i18n/en-US.json`.
 - **Multi-layer coverage**: covers native Shell menus, main-process gated messages (`secret:*`), Ion/Web UI, the `frame-shell` standalone window shell, dynamic model descriptions, and expandable third-party inference help texts.
-- **Structural and anchor matching**: main-process locale registration, first-paint catalog priming, and scoped UI patches match stable code structures or content anchors instead of depending solely on rotating build chunk hashes and minified names.
+- **Scoped UI patches** use reviewed module paths and, where needed, check for context in the same module. Locale registration and first-paint catalog loading use code structure to locate the relevant calls.
 - **Consistent terminology and validation**: distinguishes Diff from Change and Branch from Fork, preserves configuration keys, model IDs, and protocol names, parses ICU messages and placeholders, and syntax-checks modified JavaScript.
 - **Recoverable installation**: stages and verifies target files before replacement, persists recovery records, retains matching original backups, checks file SHA-256, toolkit version, and dictionary digests, and refuses to downgrade a newer official build with stale backups.
 - **Bounded scope**: never creates a mirror client and does not alter Cowork eligibility, CC Switch routing, or the official updater.
@@ -75,7 +75,7 @@ bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
 
 On Linux, the extracted `.deb` resource directory is typically `<extraction dir>/usr/lib/claude-desktop/resources`. Keep the sibling `claude-desktop` executable intact, ensure the directory is writable, and quit the client first. Only `app.asar` and `ion-dist.asar` are backed up and modified; the Linux executable stays untouched.
 
-Official x64 `.deb` builds **5.11492.5** and **6.28899.6** passed installation, startup, and byte-for-byte restoration on Ubuntu (WSL 2); **6.28899.6** was also verified on Bazzite 45 (KDE Plasma Wayland). [Bazzite test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)
+We checked installation, catalog coverage and byte-for-byte restoration on a copy of the official **20.10192.1** x64 `.deb` extracted under Ubuntu (WSL 2). The [Bazzite 45 test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765) covers the older **6.28899.6** build on KDE Plasma Wayland.
 
 ### Method 2: CLI
 
@@ -122,7 +122,14 @@ node cli.js restore
 
 ## 📋 Release Adaptation Notes
 
-### Windows 20.10192.1 (v1.3.17)
+### Published v1.3.18 (20.10192.1)
+
+- **Client versions** — This release targets **20.10192.1** on Windows and Linux x64. For Windows **20.3155.2** or **20.3155.1**, or Linux **6.28899.6**, keep using [v1.3.16](https://github.com/yiheng8023/claude-chinese/releases/tag/v1.3.16). Keep original backups for the client build you have installed.
+- **Terminology** — `Plan` means 计划 in the permissions menu and 套餐 on subscription pages. `Code` can refer to the product, source code or a verification code. Project discussions, comment threads and email conversations have distinct labels, as do Git stash and stage.
+- **Coverage** — Both platforms share **46,289** unique keys across the main interface, standalone windows and inline messages. The audit checks **18,034** messages in **208** desktop modules, **1,832** conditional main-process messages and **262** inference configuration help articles.
+- **Catalog maintenance** — The toolkit drops obsolete translations and patch rules and reuses validated native Simplified Chinese shell labels. Audits verify each platform’s original file hashes, flag missing and obsolete keys, and check the installed translations. Backup and file integrity checks still apply to installation, reinstallation and restoration.
+
+### Published v1.3.17 (20.10192.1)
 
 - **Shell catalog**: adds 2 entries not covered by the build's native `zh-Hans.json` (`ZsohOqOTmK`, `pL1+CmvJlk`), bringing `dict/en-US.base.json` to **1,384** keys.
 - **Main-process gated catalog and post-install English fallback fix**: adds `dict/gated-zh-CN.json` (covering all **1,832** `secret:*` gated messages), registers the `zh-CN` allowlist and lazy loader module (`.vite/build/gated-zh-CN.js`) in `core/shell-locale.js`, and fixes the renderer gated-locale fallback deadlock in `core/first-paint.js` that could leave the UI in English after install or update.
@@ -152,7 +159,7 @@ node cli.js restore
 - **18.57950.2**: covered native menus, auto-compaction, browser previews/annotations, Auto mode setup, and 26 help texts; bundled Claude Code 2.1.341.
 - **18.35363.0 / 18.35363.2**: added 89 shell entries, 861 UI entries, and 18 help texts covering search, browser settings, HTML preview, blocked tool counts, and SSH/WSL connection failures.
 - **18.19841.1**: added 57 shell entries, 683 UI entries, and 75 help texts; bundled Claude Code 2.1.334.
-- **6.28899.2 / 6.28899.6**: added 214 shell entries, 194 UI entries, and 53 help texts covering artifact apps, third-party inference, MCP, SSH, and managed settings; 6.28899.6 serves as the Linux `.deb` baseline.
+- **6.28899.2 / 6.28899.6**: added 214 shell entries, 194 UI entries, and 53 help texts covering artifact apps, third-party inference, MCP, SSH, and managed settings. Linux testing for that release used the 6.28899.6 `.deb`.
 
 </details>
 
@@ -183,7 +190,7 @@ npm run test:matrix
 # Consistency, expandable help, UI coverage, gated messages, and full catalog audits
 npm run audit
 
-# Reviewed desktop module coverage check (20.10192.1, 208 modules / 17,950 messages)
+# Reviewed desktop module coverage check (20.10192.1, 208 modules / 18,034 messages)
 npm run audit:ui
 
 # npm dependency advisory audit (fails on moderate+ or query error)
@@ -195,7 +202,7 @@ npm run verify:client -- "<installation root>"
 
 See [package-lock.json](package-lock.json) for resolved versions of `@electron/asar` and transitive dependencies. `npm run audit:deps` requires access to the npm advisory service; query errors fail closed and do not by themselves indicate a vulnerability.
 
-- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,384 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
+- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,225 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
 - **ICU firewall (`test/test-icu.js`)**: parses every ICU message and compares against the installed English catalogs when available.
 - **Lifecycle and transactions (`test/test-restore-cycle.js`, `test/test-asar-lifecycle.js`, `test/test-asar-transaction.js`)**: checks install, idempotence, rollback, upgrade protection, native Chinese shell preservation, and the `19.56994.1+` layout without `i18n/en-US.json`.
 - **Cross-platform probing (`test/test-cross-platform-live.js`)**: validates auto-detection and loose-layout patching/restoration across Windows, macOS, and Linux.
@@ -212,17 +219,16 @@ claude-chinese/
 ├── .github/workflows/
 │   ├── ci.yml                         # Cross-platform CI test pipeline
 │   └── upstream-matrix-sentinel.yml   # Daily compatibility & security sentinel
-├── dict/                              # Localization dictionaries and retirement data
-│   ├── en-US.base.json                # Shell baseline English keys (1,384 entries)
+├── dict/                              # Localization dictionaries and platform policies
+│   ├── en-US.base.json                # Shell baseline English keys (1,225 entries)
 │   ├── zh-CN.json                     # Shell menu dictionary
 │   ├── ion-zh-CN.json                 # Web/Ion core UI & frame-shell shared dictionary
 │   ├── dynamic-zh-CN.json             # Dynamic model feature & badge dictionary
 │   ├── gated-zh-CN.json               # Main-process gated messages (1,832 secret:* keys)
 │   ├── long-docs-zh-CN.json           # Expandable third-party inference help texts
-│   ├── scoped-ui-zh-CN.json           # Anchor-scoped UI context patches (102 rules)
+│   ├── scoped-ui-zh-CN.json           # Module-scoped UI patches (102 rules)
 │   ├── deprecation-zh-CN.json         # Deprecation & server compatibility notice labels
-│   ├── ion-source-variants.json       # Exact-English overrides for reused message IDs
-│   └── catalog-retirements.json       # Archive retirement policies, extra IDs & help hashes
+│   └── catalog-policy.json            # Extra keys and active help hashes per archive
 ├── core/                              # Injection, detection, and transaction engine
 │   ├── patcher.js                     # Core patch and restore engine
 │   ├── catalogs.js                    # Catalog reader, inline source extractor & variant matcher
@@ -234,7 +240,7 @@ claude-chinese/
 │   ├── localization-state.js          # Toolkit version and dictionary digest fingerprint
 │   ├── localization-target.js         # Protected installation guard
 │   ├── first-paint.js                 # Structural first-paint priming & gated fallback patch
-│   ├── scoped-ui.js                   # Anchor-scoped patch registry and fast guard
+│   ├── scoped-ui.js                   # UI patches scoped by module and context
 │   ├── deprecation-ui.js              # Notice localization patch (preserves raw admin report)
 │   ├── shell-locale.js                # Main-process locale & gated loader registration, native fallback
 │   ├── permissions.js                 # Windows ACL inspection and cleanup
@@ -243,7 +249,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows pending-update repair helper
 │   └── windows-shortcut.js / .ps1     # Windows shortcut creator
 ├── test/                              # Automated regression suites & pruned fixtures/
-│   ├── fixtures/                      # Current 20.10192.1 and Linux 6.28899.6 snapshots
+│   ├── fixtures/                      # Desktop UI and inference help snapshots for 20.10192.1
 │   ├── verify-dict.js                 # Dictionary syntax and completeness assertions
 │   ├── test-icu.js                    # ICU syntax & installed English comparison
 │   ├── test-icu-structure.js          # Nested ICU structure checks
@@ -260,7 +266,7 @@ claude-chinese/
 │   ├── test-first-paint.js            # Structural first-paint priming test
 │   ├── test-scoped-ui.js              # Anchor-scoped UI & deprecation notice test
 │   ├── test-long-docs-safety.js       # Long-document lookup & prototype safety test
-│   ├── test-reported-localization.js  # Terminology, formatting, markup & retirement test
+│   ├── test-reported-localization.js  # Terminology, formatting, markup and platform tests
 │   ├── test-ui-coverage.js            # AST message collection & validation test
 │   ├── test-cli-safety.js             # CLI error & protected-install guards
 │   └── test-windows-launch.js         # Windows launch, repair & shortcut test

@@ -4,7 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const acorn = require('acorn');
 const { patchJsFiles, JS_LITERAL_PATCHES } = require('../core/patcher');
-const { records, scopedUiPatches, scopedSourceFiles, buildPatchGuard } = require('../core/scoped-ui');
+const { records, scopedUiPatches, buildPatchGuard } = require('../core/scoped-ui');
 const guard = buildPatchGuard([{ enGuard: 'a.b?[x]', zhGuard: '名称($)' }]);
 assert(!guard('axbxx'));
 assert(guard('prefix a.b?[x] suffix'));
@@ -19,16 +19,15 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-scoped-ui-'));
 try {
   const contexts = new Map();
   for (const [index, record] of records.entries()) {
-    for (const name of scopedSourceFiles(record)) {
-      const previous = contexts.get(name) || [];
-      // A whole menu and its individual labels must not both claim the same source.
-      for (const other of previous) {
-        assert(!other.before.includes(record.before) && !record.before.includes(other.before),
-          `Overlapping scoped rules in ${name}: ${record.english} / ${other.english}`);
-      }
-      previous.push(record);
-      contexts.set(name, previous);
+    const name = record.file;
+    const previous = contexts.get(name) || [];
+    // A whole menu and its individual labels must not both claim the same source.
+    for (const other of previous) {
+      assert(!other.before.includes(record.before) && !record.before.includes(other.before),
+        `Overlapping scoped rules in ${name}: ${record.english} / ${other.english}`);
     }
+    previous.push(record);
+    contexts.set(name, previous);
     const dir = path.join(root, String(index)); fs.mkdirSync(dir);
     const file = path.join(dir, path.posix.basename(record.file));
     const before = /^(?:[\w$]+)=/.test(record.before)
@@ -39,20 +38,16 @@ try {
     const source = `${anchorStub}\n${before}\nconst authored=${JSON.stringify(record.english)};`;
     const unrelatedSource = `${before}\nconst authored=${JSON.stringify(record.english)};`;
     fs.writeFileSync(file, source);
-    for (const extra of scopedSourceFiles(record).slice(1)) {
-      fs.writeFileSync(path.join(dir, path.posix.basename(extra)), source);
-    }
     fs.writeFileSync(path.join(dir, 'unrelated.js'), unrelatedSource);
+    fs.writeFileSync(path.join(dir, 'copy.js'), source);
     const hits = Object.fromEntries(JS_LITERAL_PATCHES.map(p => [p.id, 0]));
     const result = patchJsFiles(dir, hits, { isAsarMode: true });
     assert.equal(result.error, null);
     const translated = fs.readFileSync(file, 'utf8');
     assert(translated.includes(record.after), record.english);
-    for (const extra of scopedSourceFiles(record).slice(1)) {
-      assert.equal(fs.readFileSync(path.join(dir, path.posix.basename(extra)), 'utf8'), translated);
-    }
     assert(translated.includes(`const authored=${JSON.stringify(record.english)};`), 'Runtime/user string remains unchanged');
     assert.equal(fs.readFileSync(path.join(dir, 'unrelated.js'), 'utf8'), unrelatedSource, 'Same literal without anchor remains unchanged');
+    assert.equal(fs.readFileSync(path.join(dir, 'copy.js'), 'utf8'), source, 'A matching anchor outside its reviewed module stays untouched');
     acorn.parse(translated, { ecmaVersion: 'latest', sourceType: 'module' });
     patchJsFiles(dir, hits, { isAsarMode: true });
     assert.equal(fs.readFileSync(file, 'utf8'), translated, 'Idempotent scoped patch');
@@ -69,13 +64,6 @@ try {
   const { labels, effects } = require('../dict/deprecation-zh-CN.json');
   const zh = require('../dict/ion-zh-CN.json');
   const sample = require('./fixtures/desktop-ui-20.10192.1.json');
-  const { retiredTranslations } = require('../core/catalogs');
-  for (const version of ['19.39161.4', '20.3155.2']) {
-    for (const layer of ['shell', 'ion']) {
-      const baseline = require('../dict/catalog-retirements.json').find(x => x.clientVersion === version)[layer];
-      assert.deepEqual(retiredTranslations(layer, baseline.compatibleHeaderSha256s[0]), retiredTranslations(layer, baseline.headerSha256));
-    }
-  }
   const banner = 'NX4f230O/B';
   assert.match(sample.messages[banner].english, /some older servers/);
   assert.match(zh[banner], /自 \{date\} 起，Claude 不再支持部分旧版服务器/);

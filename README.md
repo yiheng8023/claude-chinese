@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。**v1.3.17** 适配 Windows **20.10192.1**（保留 **20.3155.2** / **20.3155.1** 历史策略兼容）。
+用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。当前适配 Windows 和 Linux x64 **20.10192.1**。如果客户端尚未升级，请继续使用[对应版本的汉化包](https://github.com/yiheng8023/claude-chinese/releases)。
 
 > **Windows 10 / 11（x64）** 请从 [Anthropic 下载 Claude Desktop Win32（Squirrel）版](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect)，然后按 [快速开始](#快速开始) 安装汉化。
 
@@ -25,7 +25,7 @@
 
 - **沿用原生 i18n**：增量挂载中文资源，保留官方英文或源码内嵌原文作为回退，不伪造缺失的 `i18n/en-US.json`。
 - **多层资源覆盖**：涵盖原生 Shell 菜单、主进程门控词库（`secret:*`）、Ion/Web 主界面、`frame-shell` 独立窗口壳层、动态模型说明与第三方推理折叠长文档。
-- **结构化与锚点匹配**：主进程语言注册、首屏词库预加载与限定界面补丁均基于稳定结构或业务内容锚点定位，减少上游构建哈希与混淆变量变更带来的失效。
+- **结构化与锚点匹配**：按代码结构定位主进程语言注册与首屏词库预加载。限定界面补丁只在已核对的模块中生效，并按需核对同一模块内的业务锚点。
 - **统一术语与校验**：区分 Diff（差异）与 Change（变更）、Branch（分支）与 Fork（分叉），保留配置键、模型 ID 和协议名；使用 ICU 解析器校验语法与占位符，并对修改后的 JS 执行语法检查。
 - **可恢复安装**：在临时目录完成准备与校验后替换目标文件，前置保存恢复记录并保留同版本原版备份；检测文件 SHA-256、工具版本与词库摘要，拒绝混用旧备份覆盖新版官方客户端。
 - **克制边界**：不创建镜像客户端，不改动 Cowork 安装资格、CC Switch 路由或官方更新机制。
@@ -75,7 +75,7 @@ bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
 
 在 Linux 上，`.deb` 解包后的资源目录通常为 `<解包目录>/usr/lib/claude-desktop/resources`。请保留同级的 `claude-desktop` 主程序并确保目录可写，退出客户端后执行脚本。补丁仅备份并修改 `app.asar` 与 `ion-dist.asar`，不修改 Linux 主程序。
 
-官方 x64 `.deb` **5.11492.5** 和 **6.28899.6** 已在 Ubuntu（WSL 2）验证安装、启动及逐字节还原；**6.28899.6** 另在 Bazzite 45（KDE Plasma Wayland）完成实机验证。[Bazzite 测试反馈](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)
+官方 x64 `.deb` **20.10192.1** 已在 Ubuntu（WSL 2）解包副本上验证安装、词库覆盖和逐字节还原。Bazzite 45（KDE Plasma Wayland）的[实机反馈](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)对应旧版 **6.28899.6**。
 
 ### 方式二：CLI 命令行
 
@@ -122,7 +122,14 @@ node cli.js restore
 
 ## 📋 版本适配说明
 
-### Windows 20.10192.1（v1.3.17）
+### 已发布版本 v1.3.18（20.10192.1）
+
+- **版本选择**　Windows 和 Linux x64 本版均适配 **20.10192.1**。仍使用 Windows **20.3155.2**、**20.3155.1** 或 Linux **6.28899.6** 的用户可继续使用 [v1.3.16](https://github.com/yiheng8023/claude-chinese/releases/tag/v1.3.16)。请保留与客户端版本匹配的原版备份。
+- **场景用词**　权限菜单的 `Plan` 显示为“计划”，订阅页显示为“套餐”。`Code` 按场景区分产品名、代码和验证码。项目讨论串、评论串、邮件会话分开处理，Git 的“贮藏”和“暂存”也各有对应操作。
+- **覆盖范围**　两端共用 **46,289** 个主界面、独立窗口与内嵌消息键。审计核对 **208** 个桌面模块中的 **18,034** 条消息，另检查 **1,832** 条主进程条件消息和 **262** 篇推理配置说明。
+- **词库维护**　移除旧版专用译文和补丁规则，复用经校验的官方简体中文外壳译文。分别校验两端原版文件的哈希，并检查缺译、过期键和安装后写入的内容。安装、覆盖和还原继续校验备份与文件完整性。
+
+### 已发布版本 v1.3.17（20.10192.1）
 
 - **外壳层**新增 2 条官方 `zh-Hans.json` 未覆盖词条（`ZsohOqOTmK`、`pL1+CmvJlk`），同步 `dict/en-US.base.json` 至 **1,384** 条。
 - **主进程门控词库与安装后英文回退修复**：新增 `dict/gated-zh-CN.json`（完整覆盖 **1,832** 条 `secret:*` 门控消息），在 `core/shell-locale.js` 注册 `zh-CN` 白名单与懒加载模块（`.vite/build/gated-zh-CN.js`），并在 `core/first-paint.js` 修复渲染进程门控词库回退导致的安装/更新后英文死锁问题。
@@ -152,7 +159,7 @@ node cli.js restore
 - **18.57950.2**：补齐原生菜单、自动压缩、浏览器预览与标注、自动模式引导与 26 篇配置说明，适配新版内置技能列表。随附 Claude Code 2.1.341。
 - **18.35363.0 / 18.35363.2**：补齐 89 条外壳文案、861 条界面文案与 18 篇配置说明，覆盖搜索、浏览器设置、HTML 预览、工具阻止计数与 SSH/WSL 连接失败状态。
 - **18.19841.1**：补齐 57 条外壳文案、683 条界面文案与 75 篇配置说明。随附 Claude Code 2.1.334。
-- **6.28899.2 / 6.28899.6**：增补 214 条外壳文案、194 条界面文案与 53 篇配置说明，覆盖产物应用、第三方推理、MCP、SSH 与托管设置；6.28899.6 为 Linux `.deb` 实机基线。
+- **6.28899.2 / 6.28899.6**：增补 214 条外壳文案、194 条界面文案与 53 篇配置说明，覆盖产物应用、第三方推理、MCP、SSH 与托管设置；当时的 Linux `.deb` 实机验证使用 6.28899.6。
 
 </details>
 
@@ -183,7 +190,7 @@ npm run test:matrix
 # 本地化一致性、折叠说明、UI 覆盖、门控词库与全量词库审计
 npm run audit
 
-# 单独校验已审阅桌面模块覆盖（20.10192.1，208 个模块 / 17,950 条消息）
+# 单独校验已审阅桌面模块覆盖（20.10192.1，208 个模块 / 18,034 条消息）
 npm run audit:ui
 
 # npm 依赖安全审计（中危及以上或查询失败返回非零）
@@ -195,7 +202,7 @@ npm run verify:client -- "<安装根目录>"
 
 `@electron/asar` 等依赖的锁定版本见 [package-lock.json](package-lock.json)。`npm run audit:deps` 依赖 npm 公告服务，若查询失败会阻断检查，并不代表发现新漏洞。
 
-- **字典完整性 (`test/verify-dict.js`)** 检查 `dict/en-US.base.json` 的 1,384 条基线和 `dict/zh-CN.json`，确保结构完整、无空值且无乱码替换字符。
+- **字典完整性 (`test/verify-dict.js`)** 检查 `dict/en-US.base.json` 的 1,225 条基线和 `dict/zh-CN.json`，确保结构完整、无空值且无乱码替换字符。
 - **ICU 语法防火墙 (`test/test-icu.js`)**：解析全部词库 ICU 语法，并在存在宿主资源时对照真实英文校验占位符与分支。
 - **生命周期与事务回归 (`test/test-restore-cycle.js` / `test/test-asar-lifecycle.js` / `test/test-asar-transaction.js`)**：验证安装、幂等重装、失败回滚、升级防旧备份降级、原生简繁保留及无 `i18n/en-US.json` + `frame-shell` 新布局。
 - **跨平台探测 (`test/test-cross-platform-live.js`)**：在 Windows / macOS / Linux 验证自动探测与散装布局注入还原。
@@ -212,17 +219,16 @@ claude-chinese/
 ├── .github/workflows/
 │   ├── ci.yml                         # 跨平台 CI 自动化测试流水线
 │   └── upstream-matrix-sentinel.yml   # 每日兼容矩阵与依赖安全巡检哨兵
-├── dict/                              # 汉化词库与退役配置
-│   ├── en-US.base.json                # 外壳层自译英文基线（1,384 条）
+├── dict/                              # 汉化词库与平台配置
+│   ├── en-US.base.json                # 外壳层自译英文基线（1,225 条）
 │   ├── zh-CN.json                     # Shell 壳层中文词典
 │   ├── ion-zh-CN.json                 # Web/Ion 核心 UI 与 frame-shell 共用词典
 │   ├── dynamic-zh-CN.json             # 动态模型特性与徽标词典
 │   ├── gated-zh-CN.json               # 主进程门控词库（1,832 条 secret:* 词条）
 │   ├── long-docs-zh-CN.json           # 第三方推理折叠长文档词典
-│   ├── scoped-ui-zh-CN.json           # 带内容锚点的限定上下文界面补丁（102 条）
+│   ├── scoped-ui-zh-CN.json           # 限定模块和上下文的界面补丁（102 条）
 │   ├── deprecation-zh-CN.json         # 配置与服务器兼容性预警译文
-│   ├── ion-source-variants.json       # 跨版本同 ID 多义词英文对照覆写表
-│   └── catalog-retirements.json       # 归档级退役策略、额外键与活跃说明哈希
+│   └── catalog-policy.json            # 按原版归档选择额外键与活跃说明哈希
 ├── core/                              # 注入、探测与事务引擎
 │   ├── patcher.js                     # 核心注入与还原引擎
 │   ├── catalogs.js                    # 英文目录读取、源码提取与变体匹配
@@ -234,7 +240,7 @@ claude-chinese/
 │   ├── localization-state.js          # 工具版本与词库摘要指纹
 │   ├── localization-target.js         # 受保护安装拦截
 │   ├── first-paint.js                 # 结构化首屏词库预加载与门控回退补丁
-│   ├── scoped-ui.js                   # 内容锚点限定补丁注册与快速守卫
+│   ├── scoped-ui.js                   # 限定模块与业务锚点的界面补丁
 │   ├── deprecation-ui.js              # 兼容性预警本地化补丁（保留原始报告）
 │   ├── shell-locale.js                # 主进程语言与门控词库加载注册、原生简体回退
 │   ├── permissions.js                 # Windows ACL 权限检查与收敛
@@ -243,7 +249,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows 官网待注册更新修复脚本
 │   └── windows-shortcut.js / .ps1     # Windows 快捷方式创建工具
 ├── test/                              # 自动化回归测试套件与精简快照（fixtures/）
-│   ├── fixtures/                      # 当前 20.10192.1 与 Linux 基线 6.28899.6 快照
+│   ├── fixtures/                      # 20.10192.1 桌面模块与推理说明快照
 │   ├── verify-dict.js                 # 字典语法与完整性断言
 │   ├── test-icu.js                    # ICU 语法与宿主英文对照校验
 │   ├── test-icu-structure.js          # 嵌套 ICU 结构校验
@@ -260,7 +266,7 @@ claude-chinese/
 │   ├── test-first-paint.js            # 首屏预加载结构化匹配测试
 │   ├── test-scoped-ui.js              # 内容锚点限定补丁与兼容性预警测试
 │   ├── test-long-docs-safety.js       # 长文档查找安全与原型隔离测试
-│   ├── test-reported-localization.js  # 核心译文、排版、富文本与退役策略回归
+│   ├── test-reported-localization.js  # 核心译文、排版、富文本与平台策略回归
 │   ├── test-ui-coverage.js            # AST 消息采集与覆盖率规则测试
 │   ├── test-cli-safety.js             # CLI 边界与受保护安装拦截测试
 │   └── test-windows-launch.js         # Windows 启动、修复与快捷方式测试

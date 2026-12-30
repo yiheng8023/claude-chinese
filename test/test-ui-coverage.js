@@ -6,6 +6,19 @@ const catalog = { known: 'Existing label' };
 const actual = collectMessages(source, catalog);
 const compiled = 'labels("run", "Run", "abcDE012+/", "server", "Started a server at", "je/IrpfQzV")';
 const partial = { 'abcDE012+/': 'Run' };
+const keyed = new Set(['abcDE012+/', 'je/IrpfQzV']);
+const namedRows = 'labels("run task", "Run", "abcDE012+/", "local:server", "Started", "je/IrpfQzV")';
+assert.deepEqual(collectMessages(namedRows, {}, keyed), { ...partial, 'je/IrpfQzV': 'Started' });
+assert.deepEqual(collectMessages(namedRows, {}, new Set()), {});
+assert.deepEqual(collectMessages('fmt(t,"Run","abcDE012+/",{count},obj.value)', {}, keyed), partial);
+assert.deepEqual(collectMessages('fn(t,"Other","xy12345678",{count},name)', {}, keyed), {});
+const cached = 'function text(){if(cold){provider=x,msg="Run",desc="Tooltip",key="abcDE012+/"}' +
+  'return fmt(provider,{defaultMessage:msg,description:desc,id:key,values:v})}';
+assert.deepEqual(collectMessages(cached, {}, keyed), partial);
+assert.deepEqual(collectMessages(cached.replace('defaultMessage:msg', 'note:msg'), {}, keyed), {});
+assert.deepEqual(collectMessages(cached.replace('return fmt', 'return () => fmt'), {}, keyed), {});
+assert.deepEqual(collectMessages('function t(){p=x,msg="Run",id="abcDE012+/";return f(p,msg,id,v)}', {}, keyed), partial);
+assert.throws(() => collectMessages(cached + 'format(t,"Stop","abcDE012+/")', {}, keyed), /Conflicting/);
 assert.deepEqual(collectMessages(compiled, partial), { ...partial, 'je/IrpfQzV': 'Started a server at' });
 assert.deepEqual(collectMessages(compiled, {}), {}, 'Unrelated argument lists are not message tables');
 assert.deepEqual(collectMessages(compiled.replace('"server"', 'userValue'), partial), partial);
@@ -106,28 +119,42 @@ const currentReview = require('./fixtures/desktop-ui-20.10192.1.json');
   // CI without a client still has to catch an installer silently dropping JS-only keys.
   const conditional = currentReview.sourceFiles.filter(r => r.conditional);
   const ids = new Set(conditional.flatMap(record => record.ids));
-  const extra = new Set(require('../dict/catalog-retirements.json')
-    .find(row => row.clientVersion === currentReview.clientVersion).ion.extraIds);
+  const extra = new Set(require('../dict/catalog-policy.json').ion.extraIds);
   assert(currentReview.requireConditionalModules);
   assert.equal(conditional.length, 43);
   assert.equal(ids.size, 2469);
   for (const id of ids) assert.equal(extra.has(id), Boolean(currentReview.messages[id].inlineOnly), id);
 }
-const currentEnglish = Object.fromEntries(Object.entries(currentReview.messages).map(([id, rec]) => [id, rec.english]));
-const { matchIonTranslations, inlineIonTranslations } = require('../core/catalogs');
-const inline = { live: '现有标签', conditional: '条件菜单', stale: '历史条目', '+MH0VdRCHz': 'Cowork' };
+const { inlineIonTranslations } = require('../core/catalogs');
+const inline = { live: '现有标签', conditional: '条件菜单', stale: '历史条目', '+MH0VdRCHz': 'Claude' };
 const active = new Set(['live', '+MH0VdRCHz']);
-const policy = { extraIds: ['conditional'], variantIds: ['+MH0VdRCHz'] };
+const policy = { extraIds: ['conditional'] };
 assert.deepEqual(inlineIonTranslations(active, inline, policy), {
   live: '现有标签', conditional: '条件菜单', '+MH0VdRCHz': 'Claude'
 });
 assert.deepEqual(inlineIonTranslations(active, inline, {}), inline);
 assert.equal(inlineIonTranslations(active, inline, { extraIds: [] }).conditional, undefined);
-assert.equal(inlineIonTranslations(active, inline, { ids: ['stale'] }).stale, undefined);
+assert.equal(inlineIonTranslations(active, inline, policy).stale, undefined);
 assert.equal(inline.stale, '历史条目');
-validateReview(currentReview, matchIonTranslations(currentEnglish, require('../dict/ion-zh-CN.json')), require('../dict/dynamic-zh-CN.json'));
-const linuxReview = require('./fixtures/desktop-ui-6.28899.6.json');
-const linuxEnglish = Object.fromEntries(Object.entries(linuxReview.messages).map(([id, rec]) => [id, rec.english]));
-validateReview(linuxReview, matchIonTranslations(linuxEnglish, require('../dict/ion-zh-CN.json')), require('../dict/dynamic-zh-CN.json'));
+const { reviewForArchive } = require('../tools/audit-ui-coverage');
+const { checkCurrentKeys } = require('../tools/audit-full-catalog');
+const { headerSha256 } = require('../dict/catalog-policy.json').ion;
+assert.throws(() => reviewForArchive('unknown'), /Unreviewed UI archive/);
+const windows = reviewForArchive(headerSha256.win32);
+const linux = reviewForArchive(headerSha256.linux);
+assert.equal(windows, currentReview);
+assert.equal(linux.messages, windows.messages);
+assert.deepEqual(windows.sourceFiles.map(r => r.ids), linux.sourceFiles.map(r => r.ids));
+const changedNames = linux.sourceFiles.filter((r, i) => r.file !== windows.sourceFiles[i].file);
+const changedHashes = linux.sourceFiles.filter((r, i) => r.sha256 !== windows.sourceFiles[i].sha256);
+assert.equal(changedNames.length, 1);
+assert.match(changedNames[0].file, /^assets\/v1\/index-/);
+assert.equal(changedHashes.length, 34);
+assert(changedHashes.every(r => r.conditional));
+for (const review of [windows, linux]) {
+  validateReview(review, require('../dict/ion-zh-CN.json'), require('../dict/dynamic-zh-CN.json'));
+}
+checkCurrentKeys('ion', { live: '有效' }, new Set(['live']));
+assert.throws(() => checkCurrentKeys('ion', { old: '过期' }, new Set(['live'])), /过期|已停用/);
 assert.equal(require('../dict/ion-zh-CN.json')['e/PjhY7W0C'], '复制到剪贴板（已脱敏）', 'Redacted export must describe secret masking, not generic editing');
 console.log('PASS: AST UI inventory catches unchanged omissions, unknown catalog IDs, regex quotes, English fallback and source drift');

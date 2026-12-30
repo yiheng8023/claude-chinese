@@ -2,82 +2,50 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const asar = require('@electron/asar');
-const acorn = require('acorn');
+const { isDeepStrictEqual } = require('node:util');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
-const { retiredTranslations, inlineIonTranslations, matchIonTranslations } = require('../core/catalogs');
-const { collectMessages, hash } = require('./ui-coverage');
+const { catalogPolicy, inlineIonTranslations, mergeTranslations, extractInlineMessages } = require('../core/catalogs');
+const { hash } = require('./ui-coverage');
+const { shellWithNativeFallback } = require('../core/shell-locale');
+const { validateDictionary } = require('./icu-validator');
 
-function staticText(node) {
-  if (node?.type === 'Literal' && typeof node.value === 'string') return node.value;
-  if (node?.type === 'TemplateLiteral' && node.expressions.length === 0) return node.quasis[0].value.cooked;
-  return null;
+// Reject stale dictionary entries on the exact reviewed builds. Other
+// versions may have a different catalog and are not pruning references.
+function checkCurrentKeys(layer, translations, active) {
+  const stale = Object.keys(translations).filter(id => !active.has(id));
+  if (stale.length) throw Error(layer + ' 已停用的词条 ' + stale.length + ': ' + stale.slice(0, 5).join(', '));
 }
 
-function walkAst(ast, visit) {
-  const stack = [ast];
-  while (stack.length) {
-    const node = stack.pop();
-    visit(node);
-    for (const value of Object.values(node)) {
-      if (Array.isArray(value)) {
-        for (const child of value) if (child && typeof child.type === 'string') stack.push(child);
-      } else if (value && typeof value.type === 'string') {
-        stack.push(value);
-      }
-    }
+// The desktop shell has its own native zh-Hans translations. Count them only
+// when the installer's fallback checks accept the exact string for this key.
+function auditShellCatalog(original, installed) {
+  const entries = new Set(asar.listPackage(original).map(f => f.replaceAll('\\', '/').replace(/^\//, '')));
+  const entry = locale => 'resources/i18n/' + locale + '.json';
+  const read = (file, locale) => JSON.parse(asar.extractFile(file, path.normalize(entry(locale))).toString('utf8'));
+  const english = read(original, 'en-US');
+  const native = entries.has(entry('zh-Hans')) ? read(original, 'zh-Hans') : {};
+  const overrides = require('../dict/zh-CN.json');
+  const ion = require('../dict/ion-zh-CN.json');
+  const policy = catalogPolicy('shell', hash(asar.getRawHeader(original).headerString));
+  if (policy.extraIds) checkCurrentKeys('外壳', overrides, new Set(Object.keys(english)));
+  const base = shellWithNativeFallback(english, native, overrides);
+  const expected = entries.has(entry('zh-CN')) ? read(original, 'zh-CN')
+    : mergeTranslations(base, overrides, policy.extraIds, ion);
+  const check = validateDictionary(english, expected);
+  const keys = Object.keys(english);
+  const absent = [...check.missing, ...check.invalid.map(row => row.key),
+    ...(policy.extraIds || []).filter(id => !expected[id])];
+  if (!keys.length || absent.length) throw Error('外壳词库缺失或 ICU 结构不符: ' + absent.slice(0, 5).join(', '));
+  const fallback = keys.filter(id => !Object.hasOwn(overrides, id) && english[id] === expected[id]);
+  const untranslated = fallback.filter(id => !/^Claude(?: Code)?$/.test(english[id])
+    && /[A-Za-z]/.test(english[id].replace(/\{\w+\}/g, '')));
+  if (untranslated.length) throw Error('外壳词条回退到英文: ' + untranslated.slice(0, 5).join(', '));
+  if (installed && !isDeepStrictEqual(read(installed, 'zh-CN'), expected)) {
+    throw Error('已安装外壳词库与原生译文、项目覆写及额外引用不符');
   }
-}
-
-function collectExtendedIds(source, knownIds) {
-  const found = new Set();
-  try {
-    for (const id of Object.keys(collectMessages(source, {}, knownIds))) found.add(id);
-  } catch {
-    // 部分包含非键控描述符的模块继续走 AST 兜底提取。
-  }
-  const ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true });
-  walkAst(ast, node => {
-    if (node.type === 'CallExpression') {
-      const args = node.arguments;
-      if (args.length >= 3 && staticText(args[0]) === null) {
-        const eng = staticText(args[1]);
-        const id = staticText(args[2]);
-        if (eng !== null && id !== null && knownIds.has(id)) found.add(id);
-      }
-      if (args.length >= 3 && args.length % 3 === 0 && args.some((a, i) => i % 3 === 2 && knownIds.has(staticText(a)))) {
-        for (let i = 2; i < args.length; i += 3) {
-          const id = staticText(args[i]);
-          const eng = staticText(args[i - 1]);
-          if (id !== null && eng !== null && knownIds.has(id)) found.add(id);
-        }
-      }
-      if (args.length >= 2) {
-        const eng = staticText(args[0]);
-        const id = staticText(args[1]);
-        if (eng !== null && id !== null && knownIds.has(id)) found.add(id);
-      }
-    }
-    if (node.type === 'VariableDeclaration') {
-      for (let i = 1; i < node.declarations.length; i++) {
-        const id = staticText(node.declarations[i].init);
-        const eng = staticText(node.declarations[i - 1].init);
-        if (id && eng !== null && knownIds.has(id) && !knownIds.has(eng)) found.add(id);
-      }
-    }
-    if (node.type === 'SequenceExpression') {
-      for (let i = 1; i < node.expressions.length; i++) {
-        const right = node.expressions[i];
-        const prev = node.expressions[i - 1];
-        if (right.type === 'AssignmentExpression' && prev.type === 'AssignmentExpression') {
-          const id = staticText(right.right);
-          const eng = staticText(prev.right);
-          if (id && eng !== null && knownIds.has(id) && !knownIds.has(eng)) found.add(id);
-        }
-      }
-    }
-  });
-  return found;
+  return { keys: keys.length, nativeTranslations: keys.filter(id => base[id] !== english[id]).length,
+    extraIds: policy.extraIds?.length ?? 0, installedChecked: Boolean(installed) };
 }
 
 function auditFullCatalog(info = getClaudeInstallation()) {
@@ -85,8 +53,12 @@ function auditFullCatalog(info = getClaudeInstallation()) {
   if (!archive || !fs.existsSync(archive)) {
     return { scope: 'no-client-installed', skipped: true };
   }
-  const source = baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath)).find(x => x.name === 'ion-dist.asar').source;
+  const originals = baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath));
+  const source = originals.find(x => x.name === 'ion-dist.asar').source;
+  const shell = originals.find(x => x.name === 'app.asar');
   asar.uncacheAll();
+  const shellCatalog = shell && auditShellCatalog(shell.source,
+    info.isPatched && !info.needsUpdate ? path.join(info.resourcesPath, 'app.asar') : null);
   const files = asar.listPackage(source).map(file => file.replaceAll('\\', '/').replace(/^\//, ''));
   const fileSet = new Set(files);
   const readJson = entry => JSON.parse(asar.extractFile(source, path.normalize(entry)).toString('utf8'));
@@ -104,64 +76,66 @@ function auditFullCatalog(info = getClaudeInstallation()) {
   const dynIds = dynRef ? Object.keys(readJson(dynRef)) : [];
   const knownIds = new Set([...mainIds, ...frameIds]);
 
-  const extractedInlineIds = new Set();
-  for (const file of files) {
-    if (!/^assets\/v1\/[^/]+\.js$/.test(file)) continue;
-    const text = asar.extractFile(source, path.normalize(file)).toString('utf8');
-    if (!text.includes('defaultMessage') && !/"[A-Za-z0-9+/]{10}"/.test(text)) continue;
-    for (const id of collectExtendedIds(text, knownIds)) {
-      if (!knownIds.has(id)) extractedInlineIds.add(id);
+  const mainEn = fileSet.has('i18n/en-US.json') ? readJson('i18n/en-US.json') : null;
+  const inline = extractInlineMessages(source, files, knownIds);
+  if (!mainIds.length || (!mainEn && !Object.keys(inline).length)) {
+    throw Error('主界面目录或内嵌英文消息为空，无法判断覆盖率。');
+  }
+  const extra = Object.keys(inline).filter(id => !knownIds.has(id));
+  const dynamicEn = dynRef ? readJson(dynRef) : {};
+  const policy = catalogPolicy('ion', hash(asar.getRawHeader(source).headerString));
+  if (policy.extraIds) {
+    checkCurrentKeys('主界面', ionZh, new Set([...knownIds, ...extra]));
+    checkCurrentKeys('动态消息', dynZh, new Set([...dynIds, ...policy.dynamicExtraIds]));
+    if (!isDeepStrictEqual(new Set(extra), new Set(policy.extraIds))) {
+      throw Error('内嵌消息键与当前原版不一致，请重新核对。');
     }
   }
-
-  const missingMain = mainIds.filter(id => !Object.hasOwn(ionZh, id));
-  const missingFrame = frameIds.filter(id => !Object.hasOwn(ionZh, id));
-  const missingInline = [...extractedInlineIds].filter(id => !Object.hasOwn(ionZh, id));
-  const missingDyn = dynIds.filter(id => !Object.hasOwn(dynZh, id));
-
-  const policy = retiredTranslations('ion', hash(asar.getRawHeader(source).headerString));
-  const expectedMerged = fileSet.has('i18n/en-US.json')
-    ? null
+  const merged = mainEn
+    ? mergeTranslations(mainEn, ionZh, policy.extraIds)
     : inlineIonTranslations(mainIds, ionZh, policy);
-  const droppedInline = expectedMerged
-    ? [...extractedInlineIds].filter(id => !Object.hasOwn(expectedMerged, id))
-    : [];
-
-  if (missingMain.length || missingFrame.length || missingInline.length || missingDyn.length || droppedInline.length) {
-    throw new Error(
-      `全量词库覆盖率未达 100%: main缺失=${missingMain.length}, frameShell缺失=${missingFrame.length}, ` +
-      `inlineOnly缺失=${missingInline.length}, inlineOnly被剔除=${droppedInline.length}, dynamic缺失=${missingDyn.length}` +
-      (missingMain.length ? ` | 示例main: ${missingMain.slice(0, 5).join(',')}` : '') +
-      (missingFrame.length ? ` | 示例frame: ${missingFrame.slice(0, 5).join(',')}` : '') +
-      (missingInline.length ? ` | 示例inline: ${missingInline.slice(0, 5).join(',')}` : '') +
-      (droppedInline.length ? ` | 示例dropped: ${droppedInline.slice(0, 5).join(',')}` : '')
-    );
+  const mergedDynamic = mergeTranslations(dynamicEn, dynZh, policy.dynamicExtraIds);
+  const missing = (ids, dict) => ids.filter(id => !Object.hasOwn(dict, id) || !dict[id]?.trim());
+  const missingMain = missing(mainIds, ionZh);
+  const missingFrame = missing(frameIds, ionZh);
+  const missingInline = missing(extra, ionZh);
+  const missingDyn = missing([...dynIds, ...(policy.dynamicExtraIds || [])], dynZh);
+  const dropped = [...mainIds, ...extra].filter(id => ionZh[id] && !Object.hasOwn(merged, id));
+  if (missingMain.length || missingFrame.length || missingInline.length || missingDyn.length || dropped.length) {
+    const sample = [...missingMain, ...missingFrame, ...missingInline, ...missingDyn, ...dropped].slice(0, 5);
+    throw Error('主界面缺少 ' + missingMain.length + '，独立窗口缺少 ' + missingFrame.length +
+      '，内嵌消息缺少 ' + missingInline.length + '，动态消息缺少 ' + missingDyn.length +
+      '，打包遗漏 ' + dropped.length + '。示例 ' + sample.join(', '));
   }
+  const checks = [
+    validateDictionary({ ...mainEn, ...inline }, ionZh),
+    validateDictionary(dynamicEn, dynZh),
+  ];
+  const invalid = checks.flatMap(r => r.invalid);
+  if (invalid.length) throw Error('ICU 结构不符: ' + invalid.slice(0, 5).map(r => r.key).join(', '));
 
   let installedChecked = false;
   if (info.isPatched && !info.needsUpdate) {
-    const installedIon = JSON.parse(asar.extractFile(archive, path.normalize('i18n/zh-CN.json')).toString('utf8'));
-    const missInstalledMain = [...mainIds, ...extractedInlineIds].filter(id => !Object.hasOwn(installedIon, id));
-    if (missInstalledMain.length) {
-      throw new Error(`已安装 i18n/zh-CN.json 缺少 ${missInstalledMain.length} 条词条: ${missInstalledMain.slice(0, 5).join(',')}`);
-    }
-    if (frameRef) {
-      const installedFrame = JSON.parse(asar.extractFile(archive, path.normalize('i18n/frame-shell/zh-CN.json')).toString('utf8'));
-      const frameLookup = matchIonTranslations({}, ionZh, policy.variantIds);
-      const missInstalledFrame = frameIds.filter(id => Object.hasOwn(frameLookup, id) && !Object.hasOwn(installedFrame, id));
-      if (missInstalledFrame.length) {
-        throw new Error(`已安装 i18n/frame-shell/zh-CN.json 缺少 ${missInstalledFrame.length} 条词条: ${missInstalledFrame.slice(0, 5).join(',')}`);
-      }
-    }
+    const verify = (entry, expected) => {
+      const actual = JSON.parse(asar.extractFile(archive, path.normalize(entry)).toString('utf8'));
+      // If the publisher supplies this catalog, installation leaves it intact.
+      const target = fileSet.has(entry) ? readJson(entry) : expected;
+      if (!isDeepStrictEqual(actual, target)) throw Error('已安装词库与目标内容不符: ' + entry);
+    };
+    verify('i18n/zh-CN.json', merged);
+    if (frameRef) verify('i18n/frame-shell/zh-CN.json', Object.fromEntries(frameIds.map(id => [id, ionZh[id]])));
+    if (dynRef) verify('i18n/dynamic/zh-CN.json', mergedDynamic);
     installedChecked = true;
   }
 
   return {
     scope: 'installed-client-full-catalog',
     clientVersion: info.version,
+    shellCatalog,
     mainIds: mainIds.length,
     frameShellIds: frameIds.length,
-    inlineOnlyIds: extractedInlineIds.size,
+    inlineOnlyIds: extra.length,
+    englishPairs: checks[0].validCount,
     dynamicIds: dynIds.length,
     missingTotal: 0,
     installedChecked,
@@ -173,4 +147,4 @@ if (require.main === module) {
   catch (error) { console.error(`全量词库检查失败: ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { auditFullCatalog, collectExtendedIds };
+module.exports = { checkCurrentKeys, auditFullCatalog, auditShellCatalog };
