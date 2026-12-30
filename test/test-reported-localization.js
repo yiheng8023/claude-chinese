@@ -307,6 +307,36 @@ for (const rule of nativeStyles) {
   assert(!hasNativeTranslation(rule, stylesSource, en, { ...zh, fP3lpE6jZm: 'Concise' }));
 }
 
+{
+  const rule = JS_LITERAL_PATCHES.find(p => p.id === 'builtin-cowork-skills-zh-description');
+  const named = 'async function c9(){return a?.getSupportedCommands?(await a.getSupportedCommands()).filter(mu):[]}function mu(e){return e.scope==="cowork"}';
+  const localized = named.replace(rule.enPattern, rule.zhSnippet);
+  assert.notEqual(localized, named);
+  assert.equal(localized.replace(rule.zhPattern, rule.restoreEn), named);
+  for (const other of [named.replace('"cowork"', '"code"'), named.replace('filter(mu)', 'filter(other)')]) {
+    assert.equal(other.replace(rule.enPattern, rule.zhSnippet), other);
+  }
+  for (const predicate of ['e=>e.scope==="cowork"', '_item7=>_item7.scope==="cowork"']) {
+    const source = '(await a.getSupportedCommands()).filter(' + predicate + ')';
+    const patched = source.replace(rule.enPattern, rule.zhSnippet);
+    assert.notEqual(patched, source);
+    assert.equal(patched.replace(rule.enPattern, rule.zhSnippet), patched);
+    assert.equal(patched.replace(rule.zhPattern, rule.restoreEn), source);
+    const render = vm.runInNewContext('items => items' + patched.slice(source.length));
+    const command = { name: 'setup-claude', scope: 'cowork', description: 'not available' };
+    const untouched = [
+      { ...command, scope: 'local' }, { ...command, scope: undefined },
+      { ...command, name: 'constructor' }, { ...command, name: '__proto__' },
+      { ...command, name: 'unknown' }, { ...command, name: ['context'] }
+    ];
+    assert.match(render([command])[0].description, /组织策略不可用/);
+    assert.match(render([{ ...command, name: 'context' }])[0].description, /上下文窗口/);
+    assert.match(render([{ ...command, description: null }])[0].description, /安装匹配的插件/);
+    render(untouched).forEach((item, index) => assert.equal(item, untouched[index]));
+    assert.equal(command.description, 'not available');
+  }
+}
+
 const skillPatch = JS_LITERAL_PATCHES.find(rule => rule.id === 'builtin-api-skills-zh-description');
 for (const titleField of ['', '...e.display_name&&{title:e.display_name},', '...e.display_name&&{title:e.display_name},...e.display_name&&{displayName:e.display_name},']) {
   const original = 'function map(e){return{skillId:e.id,skillName:e.name,' + titleField +
@@ -316,6 +346,7 @@ for (const titleField of ['', '...e.display_name&&{title:e.display_name},', '...
   const map = vm.runInNewContext(localized + '; map');
   const skill = { id: 'docx', name: 'docx', display_name: 'My skill', description: 'custom' };
   assert.equal(map(skill).skillDescription, 'custom');
+  assert.equal(map({ ...skill, name: 'constructor', creator_type: 'anthropic' }).skillDescription, 'custom');
   assert.match(map({ ...skill, creator_type: 'anthropic' }).skillDescription, /Word 文档/);
   assert.equal(map(skill).title, titleField ? skill.display_name : undefined);
   assert.equal(localized.replace(skillPatch.zhPattern, skillPatch.restoreEn), original);
@@ -329,22 +360,71 @@ assert.equal(zh.YZl5LT6OZn, '服务端自动模式检查');
   const original = 'function og(e,t){return e.skills.filter(OI).map(n=>{var r=Ky(n.name);return{label:r,description:n.description,onSelect:()=>t(gA(n.name,e.name),r,n.description,n.argumentHint)}})}';
   const localized = original.replace(popoverSkillPatch.enPattern, popoverSkillPatch.zhSnippet);
   assert.notEqual(localized, original);
-  const picked = [];
-  const og = vm.runInNewContext(`${localized}; var OI=()=>true, Ky=x=>x, gA=(a,b)=>b+":"+a; og`);
-  const rows = og({
-    name: 'anthropic',
-    skills: [
-      { name: 'frontend-design', description: 'EN frontend', argumentHint: 'arg1' },
-      { name: 'draft-design-system', description: 'EN design system', argumentHint: 'arg2' },
-      { name: 'custom-skill', description: 'EN custom', argumentHint: 'arg3' }
-    ]
-  }, (...args) => picked.push(args));
-  assert.match(rows[0].description, /视觉设计指导/);
-  assert.match(rows[1].description, /设计系统文件夹/);
-  assert.equal(rows[2].description, 'EN custom');
-  rows[0].onSelect();
-  assert.equal(picked[0][2], 'EN frontend', 'onSelect must preserve the original English description');
   assert.equal(localized.replace(popoverSkillPatch.zhPattern, popoverSkillPatch.restoreEn), original);
+  const picked = [];
+  const og = vm.runInNewContext(localized + '; og', { OI: () => true, Ky: x => x, gA: (a, b) => b + ':' + a });
+  const menu = p => og(p, (...args) => picked.push(args));
+  // The current minifier reuses the plugin's variable for the inner skill.
+  const listRule = JS_LITERAL_PATCHES.find(rule => rule.id === 'builtin-plugin-skills-zh-description');
+  const list = 'function list(e){return e.skills.map(e=>({name:e.name,description:e.description,argumentHint:e.argumentHint,source:e.source}))}';
+  const mapped = list.replace(listRule.enPattern, listRule.zhSnippet);
+  assert.notEqual(mapped, list);
+  assert.equal(mapped.replace(listRule.zhPattern, listRule.restoreEn), list);
+  const render = vm.runInNewContext(mapped + '; list');
+  const skills = ['frontend-design', 'docx', 'draft-design-system', 'custom-skill', 'constructor', 'toString', '__proto__']
+    .map(name => ({ name, description: 'Original ' + name, argumentHint: 'arg' }));
+  const official = { name: 'document-skills', marketplaceName: 'anthropic-agent-skills', marketplaceSourceVerified: true, skills };
+  const marketplace = { ...official, marketplaceName: 'claude-plugins-official' };
+  for (const plugin of [
+    { name: 'local', skills }, { name: 'anthropic', skills },
+    marketplace, { ...marketplace, author: 'Community' }, { ...official, marketplaceSourceVerified: 'false' },
+    { ...official, marketplaceSourceVerified: false }, { ...official, marketplaceName: 'community' },
+    { ...official, source: 'org' }, { ...official, skills: skills.map(s => ({ ...s, source: 'legacy-commands' })) }
+  ]) {
+    const rows = render(plugin);
+    for (const items of [rows, menu(plugin), menu({ ...plugin, skills: rows })]) {
+      assert.deepEqual(Array.from(items, r => r.description), skills.map(s => s.description));
+    }
+  }
+  for (const rows of [render(official), menu(official), render({ ...marketplace, author: { name: 'Anthropic' } }),
+    menu({ ...marketplace, author: 'Anthropic' })]) {
+    assert.match(rows[0].description, /视觉设计指导/);
+    assert.match(rows[1].description, /Word 文档/);
+    assert.match(rows[2].description, /设计系统文件夹/);
+    for (const row of rows.slice(3)) assert.equal(row.description, 'Original ' + (row.name ?? row.label));
+  }
+  menu(official)[0].onSelect();
+  assert.deepEqual(picked[0], ['document-skills:frontend-design', 'frontend-design', 'Original frontend-design', 'arg']);
+  const anchors = 'const labels=["managePlugins","browsePlugins","searchPlugins","skillCount"];';
+  const source = anchors + original;
+  const status = (...texts) => patchStatus(popoverSkillPatch, new Map(texts.map((text, i) => [i + '.js', text])));
+  assert.equal(status(original, anchors), 'DRIFTED');
+  assert.equal(status(source), 'MATCHED_UNPATCHED');
+  assert.equal(status(anchors + localized), 'ACTIVE_PATCHED');
+  assert.equal(status(source + original), 'DRIFTED');
+  assert.equal(status(source, source), 'DRIFTED');
+  assert.equal(status(source, anchors + localized), 'DRIFTED');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-popover-'));
+  try {
+    const file = path.join(dir, 'renamed.js'), other = path.join(dir, 'other.js');
+    const patch = () => patchJsFiles(dir, { [popoverSkillPatch.id]: 0 });
+    fs.writeFileSync(file, source + original);
+    assert.match(patch().error, /builtin-popover-skills/);
+    assert.equal(fs.readFileSync(file, 'utf8'), source + original);
+    fs.writeFileSync(file, source);
+    fs.writeFileSync(other, source);
+    fs.writeFileSync(other + '.orig.bak', 'old version');
+    assert.match(patch().error, /builtin-popover-skills/);
+    for (const f of [file, other]) assert.equal(fs.readFileSync(f, 'utf8'), source);
+    assert.equal(fs.readFileSync(other + '.orig.bak', 'utf8'), 'old version');
+    assert.equal(fs.existsSync(file + '.orig.bak'), false);
+    fs.writeFileSync(other, original);
+    assert.equal(patch().error, null);
+    assert.equal(fs.readFileSync(other, 'utf8'), original);
+    assert.equal(fs.readFileSync(file, 'utf8'), anchors + localized);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 

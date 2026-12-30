@@ -10,6 +10,9 @@ function localizationFingerprint() {
   }
   // Generated UI replacements include their localized labels and date formatting.
   hash.update(JSON.stringify(require('./deprecation-ui').records));
+  for (const patch of require('./skill-descriptions').skillPatches) {
+    hash.update(patch.id).update('\0').update(patch.zhSnippet).update('\0');
+  }
   return { toolkitVersion: JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, dictionaryDigest: hash.digest('hex') };
 }
 

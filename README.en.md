@@ -207,7 +207,7 @@ See [package-lock.json](package-lock.json) for resolved versions of `@electron/a
 - **Lifecycle and transactions (`test/test-restore-cycle.js`, `test/test-asar-lifecycle.js`, `test/test-asar-transaction.js`)**: checks install, idempotence, rollback, upgrade protection, native Chinese shell preservation, and the `19.56994.1+` layout without `i18n/en-US.json`.
 - **Cross-platform probing (`test/test-cross-platform-live.js`)**: validates auto-detection and loose-layout patching/restoration across Windows, macOS, and Linux.
 - **AST syntax firewall (`test/test-ast-syntax.js`)**: runs `node --check` in ESM mode on all modified renderer JS bundles.
-- **Compatibility matrix (`tools/upstream-compatibility-matrix.js`)**: tests minification mutations and checks active patches plus main-process locale registration.
+- **Compatibility matrix (`tools/upstream-compatibility-matrix.js`)**: tests minification mutations and checks active patches plus main-process locale registration. When an installed ASAR localization needs updating and has a complete hash manifest, the matrix and JS drift scanner use verified originals and identify the source in their reports.
 - **Consistency audit (`tools/ultimate-consistency-audit.js`)**: checks Effort, permission modes, action verbs, Fork/Branch and Diff/Change isolation, ICU variables, HTML tag symmetry, and state-machine enums.
 
 ---
@@ -241,6 +241,7 @@ claude-chinese/
 │   ├── localization-target.js         # Protected installation guard
 │   ├── first-paint.js                 # Structural first-paint priming & gated fallback patch
 │   ├── scoped-ui.js                   # UI patches scoped by module and context
+│   ├── skill-descriptions.js          # Built-in skill descriptions and source checks
 │   ├── deprecation-ui.js              # Notice localization patch (preserves raw admin report)
 │   ├── shell-locale.js                # Main-process locale & gated loader registration, native fallback
 │   ├── permissions.js                 # Windows ACL inspection and cleanup

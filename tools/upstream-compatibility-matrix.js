@@ -7,7 +7,7 @@ const path = require('path');
 const os = require('os');
 const { applyPatch, restorePatch, JS_LITERAL_PATCHES, safeTest } = require('../core/patcher');
 const { getClaudeInstallation } = require('../core/msix-detector');
-const { readJsModules, patchStatus } = require('./native-translation');
+const { readJsModules, patchStatus, verifiedOriginals } = require('./native-translation');
 
 function runCompatibilityMatrix(options = {}) {
   console.log('====================================================');
@@ -25,11 +25,12 @@ function runCompatibilityMatrix(options = {}) {
 
   const info = getClaudeInstallation(options.customPath);
   const resDir = info.resourcesPath;
-  report.sourceScope = resDir ? 'installed-client' : 'synthetic-fixtures';
+  const originals = verifiedOriginals(info);
+  report.sourceScope = originals ? 'verified-originals' : resDir ? 'installed-client' : 'synthetic-fixtures';
   if (resDir && fs.existsSync(path.join(resDir, 'app.asar'))) {
     const asar = require('@electron/asar');
     const { patchShellLocale, patchGatedMessagesLocale } = require('../core/shell-locale');
-    const app = path.join(resDir, 'app.asar');
+    const app = originals?.['app.asar'] ?? path.join(resDir, 'app.asar');
     let maps = 0;
     let hasGatedMessagesModule = false;
     let gatedMatches = 0;
@@ -57,13 +58,15 @@ function runCompatibilityMatrix(options = {}) {
 
   if (!resDir || !fs.existsSync(resDir)) {
     console.log('🧪 [MODE: SYNTHETIC_MOCK] 未检测到本地真实安装客户端，进入合成仿真模式执行拓扑抗混淆变异测试。\n');
+  } else if (originals) {
+    console.log('本机汉化待更新，使用已校验的原版备份检查上游兼容性。');
   } else {
     console.log('📡 [MODE: REAL_UPSTREAM] 检测到本地真实安装客户端，执行真实上游版本拓扑匹配扫描。\n');
   }
 
   // 1. 测试真实或沙盒环境中的 JS 硬编码补丁抗混淆拓扑命中
   console.log('【阶段 1】JS 硬编码补丁拓扑命中率矩阵 (Patch Hit Rate Matrix)');
-  const modules = readJsModules(resDir);
+  const modules = readJsModules(resDir, originals);
   const ionZhPath = path.join(__dirname, '../dict/ion-zh-CN.json');
   const ionZh = fs.existsSync(ionZhPath) ? JSON.parse(fs.readFileSync(ionZhPath, 'utf8')) : {};
   const official = require('../core/catalogs').readOfficialCatalog(info);
@@ -168,7 +171,10 @@ function runCompatibilityMatrix(options = {}) {
       const effortFuzzPassed = patchedEffort.includes('"low":"低"');
       const langPickerFuzzPassed = patchedLangPicker.includes('"zh-CN":{name:"Chinese (China)",localName:"中文（中国）"}') &&
         patchedLangPicker.includes('"zh-Hans":{name:"Chinese (Simplified)"');
-      const builtinSkillsFuzzPassed = patchedBuiltinSkills.includes('"consolidate-memory"') && patchedBuiltinSkills.includes('_sm[_item7.name]') && patchedBuiltinSkills.includes('[_s8.name]') && patchedBuiltinSkills.includes('_k3.creator_type==="anthropic"') && patchedBuiltinSkills.includes('[_k3.name]');
+      const skillRules = ['cowork', 'plugin', 'api'].map(channel =>
+        JS_LITERAL_PATCHES.find(rule => rule.id === `builtin-${channel}-skills-zh-description`));
+      const builtinSkillsFuzzPassed = skillRules.every(rule => rule && safeTest(rule.zhPattern, patchedBuiltinSkills)) &&
+        skillRules.reduce((source, rule) => source.replace(rule.zhPattern, rule.restoreEn), patchedBuiltinSkills) === mutatedBuiltinSkillsJs;
 
       console.log(`  ${fuzz1Passed ? '✅' : '❌'} 长文档声明式变异抗混淆拓扑命中: ${fuzz1Passed ? 'PASS' : 'FAIL'}`);
       console.log(`  ${fuzz2Passed ? '✅' : '❌'} 长文档箭头函数变异抗混淆拓扑命中: ${fuzz2Passed ? 'PASS' : 'FAIL'}`);

@@ -21,7 +21,8 @@ const { localizationTargetError } = require('./localization-target');
 const { localizationFingerprint } = require('./localization-state');
 const { renderGatedModule, catalogPolicy, mergeTranslations, inlineIonTranslations } = require('./catalogs');
 const { validatePair, validateSyntax } = require('../tools/icu-validator');
-const { scopedUiPatches, matchesFile, buildPatchGuard } = require('./scoped-ui');
+const { skillPatches } = require('./skill-descriptions');
+const { scopedUiPatches, matchesFile, buildPatchGuard, countPatchMatches } = require('./scoped-ui');
 
 const getHash = (str) => crypto.createHash('sha256').update(str).digest('hex');
 
@@ -342,65 +343,7 @@ const JS_LITERAL_PATCHES = [
     restoreEn: '"en-US":{name:"English (United States)",localName:"English (United States)"}',
     intlKey: null
   },
-  {
-    id: 'builtin-cowork-skills-zh-description',
-    description: '内置技能列表 (consolidate-memory/context/explain-usage/schedule/setup-claude/docx/pdf/pptx/xlsx/frontend-design) 前端中文简介无损映射',
-    enGuard: 'getSupportedCommands',
-    zhGuard: 'getSupportedCommands',
-    enPattern: /(?:async function ([a-zA-Z0-9_$]+)\(\)\{return ([a-zA-Z0-9_$]+)\?\.getSupportedCommands\?\(await \2\.getSupportedCommands\(\)\)\.filter\(([a-zA-Z0-9_$]+)\):\[\]\}|\(await ([a-zA-Z0-9_$]+)\.getSupportedCommands\(\)\)\.filter\(([a-zA-Z0-9_$]+)=>\5\.scope==="cowork"\))(?!\.map\()/g,
-    zhSnippet: (match, p1, p2, p3, p4, p5) => {
-      const dictStr = '{"consolidate-memory":"回顾并整理您的记忆文件——合并重复项、修正过期信息、精简索引。","context":"显示当前上下文窗口的占用情况","explain-usage":"使用通俗语言和简洁图表解释本会话的 Token 消耗去向。","schedule":"创建或更新自动运行的定时任务（例如每天、每天早上或指定时间自动执行）。","setup-claude":"引导式设置——安装匹配的插件、体验技能并连接工具。","setup-cowork":"引导式设置——安装匹配的插件、体验技能并连接工具。","design":"使用 Claude Design (claude.ai/design)：创建、导入、导出、同步与登录","docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}';
-      if (p1 && p2 && p3) {
-        return `async function ${p1}(){return ${p2}?.getSupportedCommands?(await ${p2}.getSupportedCommands()).filter(${p3}).map(${p3}=>{var _sm=${dictStr};var _d=${p3}.description&&${p3}.description.includes("not available")?"引导式设置——根据您的组织策略不可用。":_sm[${p3}.name];return _d?{...${p3},description:_d}:${p3}}):[]}`;
-      } else if (p4 && p5) {
-        return `(await ${p4}.getSupportedCommands()).filter(${p5}=>${p5}.scope==="cowork").map(${p5}=>{var _sm=${dictStr};var _d=${p5}.description&&${p5}.description.includes("not available")?"引导式设置——根据您的组织策略不可用。":_sm[${p5}.name];return _d?{...${p5},description:_d}:${p5}})`;
-      }
-      return match;
-    },
-    zhPattern: /(?:async function ([a-zA-Z0-9_$]+)\(\)\{return ([a-zA-Z0-9_$]+)\?\.getSupportedCommands\?\(await \2\.getSupportedCommands\(\)\)\.filter\(([a-zA-Z0-9_$]+)\)\.map\(|\(await ([a-zA-Z0-9_$]+)\.getSupportedCommands\(\)\)\.filter\(([a-zA-Z0-9_$]+)=>\4\.scope==="cowork"\)\.map\()/g,
-    restoreEn: (match, p1, p2, p3, p4) => {
-      if (p1 && p2 && p3) {
-        return `async function ${p1}(){return ${p2}?.getSupportedCommands?(await ${p2}.getSupportedCommands()).filter(${p3}):[]}`;
-      } else if (p4) {
-        return `(await ${p4}.getSupportedCommands()).filter(_item7=>_item7.scope==="cowork")`;
-      }
-      return match;
-    },
-    intlKey: null
-  },
-  {
-    id: 'builtin-plugin-skills-zh-description',
-    description: '内置打包插件技能 (docx/frontend-design/pdf/pdf-reading/pptx/xlsx) 前端中文简介无损映射',
-    enGuard: '.skills.map',
-    zhGuard: '.skills.map',
-    enPattern: /([a-zA-Z0-9_$]+)\.skills\.map\(([a-zA-Z0-9_$]+)=>\(\{name:\2\.name,description:\2\.description,argumentHint:\2\.argumentHint,/g,
-    zhSnippet: '$1.skills.map($2=>({name:$2.name,description:({"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}[$2.name]||$2.description),argumentHint:$2.argumentHint,',
-    zhPattern: /([a-zA-Z0-9_$]+)\.skills\.map\(([a-zA-Z0-9_$]+)=>\(\{name:\2\.name,description:\(\{"docx":"[^"]+",[^}]+\}\[\2\.name\]\|\|\2\.description\),argumentHint:\2\.argumentHint,/g,
-    restoreEn: '$1.skills.map($2=>({name:$2.name,description:$2.description,argumentHint:$2.argumentHint,',
-    intlKey: null
-  },
-  {
-    id: 'builtin-api-skills-zh-description',
-    description: '官方云端/组织内置技能列表 (creator_type=anthropic) 前端中文简介无损映射',
-    enGuard: 'creator_type',
-    zhGuard: 'creator_type',
-    enPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{(?:title|displayName):\1\.display_name\},){0,2})skillDescription:\1\.description,creatorType:\1\.creator_type,/g,
-    zhSnippet: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:($1.creator_type==="anthropic"&&{"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}[$1.name])||$1.description,creatorType:$1.creator_type,',
-    zhPattern: /return\{skillId:([a-zA-Z0-9_$]+)\.id,skillName:\1\.name,((?:\.\.\.\1\.display_name&&\{(?:title|displayName):\1\.display_name\},){0,2})skillDescription:\(\1\.creator_type==="anthropic"&&\{"docx":"[^"]+",[^}]+\}\[\1\.name\]\)\|\|\1\.description,creatorType:\1\.creator_type,/g,
-    restoreEn: 'return{skillId:$1.id,skillName:$1.name,$2skillDescription:$1.description,creatorType:$1.creator_type,',
-    intlKey: null
-  },
-  {
-    id: 'builtin-popover-skills-zh-description',
-    description: '侧边会话插件弹窗内置技能简介中文映射',
-    enGuard: '.skills.filter(',
-    zhGuard: '.skills.filter(',
-    enPattern: /([a-zA-Z0-9_$]+)\.skills\.filter\(([a-zA-Z0-9_$]+)\)\.map\(([a-zA-Z0-9_$]+)=>\{var ([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\(\3\.name\);return\{label:\4,description:\3\.description,onSelect:\(\)=>([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+)\(\3\.name,\1\.name\),\4,\3\.description,\3\.argumentHint\)\}\}\)/g,
-    zhSnippet: '$1.skills.filter($2).map($3=>{var $4=$5($3.name);return{label:$4,description:({"docx":"创建、读取、编辑或处理 Word 文档 (.docx) 与模板 (.dotx)——支持提取或重组内容、插入图片、查找替换、处理修订批注及生成精美文档。","frontend-design":"在构建新 UI 或重构现有界面时提供独具匠心的视觉设计指导，协助把控美学方向与排版布局，避免千篇一律的模板化设计。","pdf":"处理各类 PDF 文件——涵盖读取或提取文本与表格、合并或拆分页面、旋转、添加水印、创建 PDF、填写表单、加解密及扫描件 OCR 识别。","pdf-reading":"从磁盘读取、检查或提取 PDF 文件内容——涵盖内容盘点、文本提取、页面光栅化视觉检查、提取内嵌图片/表格/表单字段及文档读取策略选择。","pptx":"创建、读取、编辑或处理 PowerPoint (.pptx / .potx) 演示文稿——涵盖制作幻灯片与路演文稿、提取文本、合并拆分页面及管理母版版式与备注。","xlsx":"创建、读取、编辑或处理电子表格 (.xlsx / .xlsm / .csv / .tsv)——涵盖添加列、公式计算、格式美化、绘制图表、清洗杂乱数据及格式转换。","draft-design-system":"根据品牌自有素材（Logo、字体、配色、规范或代码库）起草设计系统文件夹，涵盖品牌手册、设计令牌、字体与组件。"}[$3.name]||$3.description),onSelect:()=>$6($7($3.name,$1.name),$4,$3.description,$3.argumentHint)}})',
-    zhPattern: /([a-zA-Z0-9_$]+)\.skills\.filter\(([a-zA-Z0-9_$]+)\)\.map\(([a-zA-Z0-9_$]+)=>\{var ([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\(\3\.name\);return\{label:\4,description:\(\{"docx":"[^"]+",[^}]+\}\[\3\.name\]\|\|\3\.description\),onSelect:\(\)=>([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+)\(\3\.name,\1\.name\),\4,\3\.description,\3\.argumentHint\)\}\}\)/g,
-    restoreEn: '$1.skills.filter($2).map($3=>{var $4=$5($3.name);return{label:$4,description:$3.description,onSelect:()=>$6($7($3.name,$1.name),$4,$3.description,$3.argumentHint)}})',
-    intlKey: null
-  },
+  ...skillPatches,
   {
     id: 'effort-slider-recommended-badge',
     description: '模型推理强度滑块刻度 Recommended 徽标汉化 (Recommended ➔ 推荐)',
@@ -449,6 +392,9 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
   const zFnAssignRegex = /function\s+([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{return\s+Object\.assign\(\{text:\2\},\3\)\}/g;
 
   let jsPatchedCount = 0;
+  const uniqueHits = new Set();
+  const refreshBackups = [];
+  const pending = [];
   for (const file of jsFiles) {
     const activePatches = filePatches.get(file) || globalPatches;
     scopedFiles.add(file);
@@ -479,8 +425,7 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
                            });
 
       if (getCurrentHash() !== bakHash && !isOurPatched) {
-        fs.copyFileSync(fullPath, bakPath);
-        content = current;
+        refreshBackups.push({ fullPath, bakPath });
       } else {
         content = bak;
       }
@@ -513,6 +458,14 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
         continue;
       }
 
+      if (patch.unique) {
+        const hits = countPatchMatches(patch, newContent);
+        if (!hits) continue;
+        if (hits > 1 || uniqueHits.has(patch.id)) {
+          return { count: jsPatchedCount, error: `补丁 ${patch.id} 匹配到多处，已停止注入 (${file})` };
+        }
+        uniqueHits.add(patch.id);
+      }
       if (hasEnGuard && safeTest(patch.enPattern, newContent)) {
         newContent = newContent.replace(patch.enPattern, patch.zhSnippet);
         if (patchHits[patch.id] !== undefined) patchHits[patch.id]++;
@@ -559,21 +512,24 @@ function patchJsFiles(assetsDirectory, patchHits, options = {}) {
         };
       }
 
-      if (!isAsarMode) {
-        if (!fs.existsSync(bakPath)) {
-          fs.copyFileSync(fullPath, bakPath);
-        }
-        fileManifest[file] = {
-          originalHash: getHash(content),
-          patchedHash: getHash(newContent)
-        };
+      // ASAR writes already target an isolated transaction. Hold loose files
+      // until all modules have passed syntax and uniqueness checks.
+      if (isAsarMode) {
+        fs.writeFileSync(fullPath, newContent, 'utf8');
+        jsPatchedCount++;
+      } else {
+        pending.push({ file, fullPath, bakPath, originalHash: getHash(content), newContent });
       }
-
-      fs.writeFileSync(fullPath, newContent, 'utf8');
-      jsPatchedCount++;
     }
   }
 
+  for (const { fullPath, bakPath } of refreshBackups) fs.copyFileSync(fullPath, bakPath);
+  for (const { file, fullPath, bakPath, originalHash, newContent } of pending) {
+    if (!fs.existsSync(bakPath)) fs.copyFileSync(fullPath, bakPath);
+    fileManifest[file] = { originalHash, patchedHash: getHash(newContent) };
+    fs.writeFileSync(fullPath, newContent, 'utf8');
+    jsPatchedCount++;
+  }
   return { count: jsPatchedCount, error: null };
 }
 

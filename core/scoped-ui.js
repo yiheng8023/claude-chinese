@@ -33,4 +33,19 @@ function buildPatchGuard(patches) {
   return text => pattern.test(text);
 }
 
-module.exports = { records, scopedUiPatches, matchesFile, buildPatchGuard };
+// Count occurrences, not just files. An original and an already localized
+// copy in one bundle are also ambiguous. Do not reuse a global RegExp cursor.
+function countPatchMatches(patch, source) {
+  if (patch.anchors && !patch.anchors.every(anchor => source.includes(anchor))) return 0;
+  let count = 0;
+  for (const [guard, pattern] of [[patch.enGuard, patch.enPattern], [patch.zhGuard, patch.zhPattern]]) {
+    if (guard && !source.includes(guard)) continue;
+    const re = new RegExp(pattern);
+    for (const match of source.matchAll(re)) {
+      if (++count > 1) return count;
+    }
+  }
+  return count;
+}
+
+module.exports = { records, scopedUiPatches, matchesFile, buildPatchGuard, countPatchMatches };

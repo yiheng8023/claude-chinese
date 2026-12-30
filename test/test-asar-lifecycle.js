@@ -116,6 +116,16 @@ try {
   // 验证状态判定
   const installStatus = getClaudeInstallation(appDir);
   assert.strictEqual(installStatus.isPatched, true, '注入后 isPatched 必须判定为 true！');
+  const { readJsModules, verifiedOriginals } = require('../tools/native-translation');
+  assert.strictEqual(verifiedOriginals(installStatus), null);
+  assert.strictEqual(readJsModules(resDir).get('bundle-1.js'), jsInAsar);
+  const stale = { ...installStatus, needsUpdate: true };
+  const originals = verifiedOriginals(stale);
+  assert.strictEqual(readJsModules(resDir, originals).get('bundle-1.js'), sampleJsContent);
+  const originalBytes = fs.readFileSync(asarBakPath);
+  fs.appendFileSync(asarBakPath, 'corruption');
+  assert.throws(() => verifiedOriginals(stale), /原版备份校验失败/);
+  fs.writeFileSync(asarBakPath, originalBytes);
   console.log('  ✅ 注入后 getClaudeInstallation().isPatched === true 判定通过');
 
   // -------------------------------------------------------------

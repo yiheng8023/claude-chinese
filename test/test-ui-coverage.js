@@ -136,7 +136,18 @@ assert.deepEqual(inlineIonTranslations(active, inline, {}), inline);
 assert.equal(inlineIonTranslations(active, inline, { extraIds: [] }).conditional, undefined);
 assert.equal(inlineIonTranslations(active, inline, policy).stale, undefined);
 assert.equal(inline.stale, '历史条目');
-const { reviewForArchive } = require('../tools/audit-ui-coverage');
+const { reviewForArchive, reviewedIonCatalog } = require('../tools/audit-ui-coverage');
+{
+  const english = { label: 'Label', fallback: 'English' };
+  const translations = { label: '标签', extra: '额外', stale: '过期' };
+  const policy = { extraIds: ['extra', 'missing'] };
+  const known = new Set(['label']);
+  assert.deepEqual(reviewedIonCatalog(english, known, translations, policy),
+    { label: '标签', fallback: 'English', extra: '额外' });
+  assert.deepEqual(reviewedIonCatalog({}, known, translations, policy), { extra: '额外' });
+  assert.deepEqual(reviewedIonCatalog(null, known, translations, policy), { label: '标签', extra: '额外' });
+  assert.deepEqual(english, { label: 'Label', fallback: 'English' });
+}
 const { checkCurrentKeys } = require('../tools/audit-full-catalog');
 const { headerSha256 } = require('../dict/catalog-policy.json').ion;
 assert.throws(() => reviewForArchive('unknown'), /Unreviewed UI archive/);

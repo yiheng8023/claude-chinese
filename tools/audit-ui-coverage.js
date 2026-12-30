@@ -25,6 +25,14 @@ function reviewForArchive(header) {
   return { ...snapshot, sourceFiles };
 }
 
+// A missing English catalog selects the inline renderer. An empty catalog
+// still has a policy-controlled merge, with English as the fallback.
+function reviewedIonCatalog(english, knownIds, translations, policy) {
+  return english == null
+    ? inlineIonTranslations(knownIds || [], translations, policy)
+    : mergeTranslations(english, translations, policy.extraIds);
+}
+
 function auditUiCoverage(info = getClaudeInstallation()) {
   const archivePath = info.resourcesPath && path.join(info.resourcesPath, 'ion-dist.asar');
   const hasSource = archivePath && fs.existsSync(archivePath);
@@ -88,9 +96,7 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   let installedCatalogChecked = false;
   let conditionalFilesChecked = 0;
   if (policy.extraIds) {
-    const merged = hasEnglishCatalog
-      ? mergeTranslations(english, translated, policy.extraIds)
-      : inlineIonTranslations(knownIds || [], translated, policy);
+    const merged = reviewedIonCatalog(hasEnglishCatalog ? english : null, knownIds, translated, policy);
     const dynamicEn = JSON.parse(read('i18n/dynamic/en-US.json'));
     const mergedDynamic = mergeTranslations(dynamicEn, dynamic, policy.dynamicExtraIds);
     validateReview(review, merged, mergedDynamic);
@@ -133,4 +139,4 @@ if (require.main === module) {
   try { console.log(JSON.stringify(auditUiCoverage(), null, 2)); }
   catch (error) { console.error(`UI coverage: ${error.message}`); process.exitCode = 1; }
 }
-module.exports = { auditUiCoverage, reviewForArchive };
+module.exports = { auditUiCoverage, reviewForArchive, reviewedIonCatalog };

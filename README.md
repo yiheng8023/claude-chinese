@@ -207,7 +207,7 @@ npm run verify:client -- "<安装根目录>"
 - **生命周期与事务回归 (`test/test-restore-cycle.js` / `test/test-asar-lifecycle.js` / `test/test-asar-transaction.js`)**：验证安装、幂等重装、失败回滚、升级防旧备份降级、原生简繁保留及无 `i18n/en-US.json` + `frame-shell` 新布局。
 - **跨平台探测 (`test/test-cross-platform-live.js`)**：在 Windows / macOS / Linux 验证自动探测与散装布局注入还原。
 - **AST 语法防火墙 (`test/test-ast-syntax.js`)**：对修改后的前端 JS 执行严格的 `node --check` ESM 语法检查。
-- **兼容矩阵与变异测试 (`tools/upstream-compatibility-matrix.js`)**：模拟混淆变异并核查活跃补丁与主进程语言注册匹配状态。
+- **兼容矩阵与变异测试 (`tools/upstream-compatibility-matrix.js`)**：模拟混淆变异并核查活跃补丁与主进程语言注册匹配状态。若本机 ASAR 汉化待更新且有完整的哈希清单，兼容矩阵和 JS 漂移扫描会使用经校验的原版备份，并标明检查来源。
 - **全维度一致性审计 (`tools/ultimate-consistency-audit.js`)**：检查 Effort、审批模式、高频动词、Fork/Branch 与 Diff/Change 隔离、ICU 变量、HTML 标签对称性与状态机枚举。
 
 ---
@@ -241,6 +241,7 @@ claude-chinese/
 │   ├── localization-target.js         # 受保护安装拦截
 │   ├── first-paint.js                 # 结构化首屏词库预加载与门控回退补丁
 │   ├── scoped-ui.js                   # 限定模块与业务锚点的界面补丁
+│   ├── skill-descriptions.js          # 内置技能简介与来源判定
 │   ├── deprecation-ui.js              # 兼容性预警本地化补丁（保留原始报告）
 │   ├── shell-locale.js                # 主进程语言与门控词库加载注册、原生简体回退
 │   ├── permissions.js                 # Windows ACL 权限检查与收敛

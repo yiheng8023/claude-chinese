@@ -7,7 +7,7 @@ const path = require('path');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { JS_LITERAL_PATCHES } = require('../core/patcher');
 
-const { readJsModules, patchStatus } = require('./native-translation');
+const { readJsModules, patchStatus, verifiedOriginals } = require('./native-translation');
 
 function runDriftDetection(customEnPath = null, options = {}) {
   const { readOfficialCatalog } = require('../core/catalogs');
@@ -43,10 +43,11 @@ function runDriftDetection(customEnPath = null, options = {}) {
 
   // 2. JS 硬编码特征漂移检测 (JS Literal Drift Guard)
   const jsPatchesStatus = [];
+  const originals = resourcesDir && verifiedOriginals(info);
   if (resourcesDir) {
     const dynamicEn = readOfficialCatalog(info, 'dynamic')?.dictionary || {};
     const dynamicZh = require('../dict/dynamic-zh-CN.json');
-    const modules = readJsModules(resourcesDir);
+    const modules = readJsModules(resourcesDir, originals);
     for (const patch of JS_LITERAL_PATCHES) {
       const status = patchStatus(patch, modules, upstreamDict, zhDict, dynamicEn, dynamicZh);
       jsPatchesStatus.push({ id: patch.id, description: patch.description, status, healthy: status !== 'DRIFTED' });
@@ -57,6 +58,7 @@ function runDriftDetection(customEnPath = null, options = {}) {
     timestamp: new Date().toISOString(),
     sourceFile: targetEnPath,
     sourceScope,
+    jsSource: originals ? 'verified-originals' : resourcesDir ? 'installed-client' : null,
     totalUpstreamKeys: upstreamKeys.length,
     totalZhKeys: zhKeys.length,
     matchedKeysCount: matchedKeys.length,
@@ -74,6 +76,9 @@ function runDriftDetection(customEnPath = null, options = {}) {
 if (require.main === module) {
   console.log('=== Claude 客户端版本漂移检测 (Drift Detection) ===\n');
   const report = runDriftDetection(process.argv[2]);
+  if (report.jsSource === 'verified-originals') {
+    console.log('本机汉化待更新，使用已校验的原版备份检查 JS 补丁。');
+  }
 
   console.log(`📡 目标源文件: ${report.sourceFile}`);
   console.log(`📊 官方词条总量: ${report.totalUpstreamKeys}`);
