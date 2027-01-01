@@ -4,10 +4,10 @@ const { isDeepStrictEqual } = require('node:util');
 const asar = require('@electron/asar');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
-const { hash, validateReview, validateSources, isConditionalModule } = require('./ui-coverage');
+const { hash, validateReview, validateSources, validateNoticeEffects, isConditionalModule } = require('./ui-coverage');
 const { records: scoped } = require('../core/scoped-ui');
 const { mergeTranslations, catalogPolicy, inlineIonTranslations } = require('../core/catalogs');
-const snapshot = require('../test/fixtures/desktop-ui-20.10192.1.json');
+const snapshot = require('../test/fixtures/desktop-ui-20.12914.0.json');
 const translated = require('../dict/ion-zh-CN.json');
 const dynamic = require('../dict/dynamic-zh-CN.json');
 
@@ -39,8 +39,8 @@ function auditUiCoverage(info = getClaudeInstallation()) {
   if (hasSource && info.version !== snapshot.clientVersion) {
     throw Error('No UI review for installed client ' + (info.version || '(unknown version)'));
   }
-  const source = hasSource && baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath))
-    .find(x => x.name === 'ion-dist.asar').source;
+  const originals = hasSource && baselineArtifacts(info.resourcesPath, readMeta(info.resourcesPath));
+  const source = originals && originals.find(x => x.name === 'ion-dist.asar').source;
   asar.uncacheAll();
   const header = source && hash(asar.getRawHeader(source).headerString);
   const review = source ? reviewForArchive(header) : snapshot;
@@ -54,6 +54,9 @@ function auditUiCoverage(info = getClaudeInstallation()) {
     byFile.get(file).push(record);
   }
   if (!source) return { scope: 'reviewed-fixture-only', ...counts, installedSourceChecked: false };
+  const app = originals.find(x => x.name === 'app.asar').source;
+  const schema = asar.extractFile(app, path.join('.vite', 'build', 'managedConfigSchemas.js'));
+  const noticeEffects = validateNoticeEffects(schema.toString('utf8'), require('../dict/deprecation-zh-CN.json'));
   const installed = info.isPatched && !info.needsUpdate && path.join(info.resourcesPath, 'ion-dist.asar');
   const seenScoped = new Set();
   let installedLiteralsChecked = 0;
@@ -132,7 +135,7 @@ function auditUiCoverage(info = getClaudeInstallation()) {
       installedCatalogChecked = true;
     }
   }
-  return { scope: 'reviewed-desktop-modules', ...counts, clientVersion: info.version,
+  return { scope: 'reviewed-desktop-modules', ...counts, noticeEffects, clientVersion: info.version,
     installedSourceChecked: true, installedCatalogChecked, installedLiteralsChecked, conditionalFilesChecked };
 }
 if (require.main === module) {

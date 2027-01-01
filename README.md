@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。当前适配 Windows 和 Linux x64 **20.10192.1**。如果客户端尚未升级，请继续使用[对应版本的汉化包](https://github.com/yiheng8023/claude-chinese/releases)。
+用于 Anthropic **Claude Desktop** 的可恢复中文汉化工具包。当前适配 Windows 和 Linux x64 **20.12914.0**。如果客户端尚未升级，请继续使用[对应版本的汉化包](https://github.com/yiheng8023/claude-chinese/releases)。
 
 > **Windows 10 / 11（x64）** 请从 [Anthropic 下载 Claude Desktop Win32（Squirrel）版](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect)，然后按 [快速开始](#快速开始) 安装汉化。
 
@@ -75,7 +75,7 @@ bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
 
 在 Linux 上，`.deb` 解包后的资源目录通常为 `<解包目录>/usr/lib/claude-desktop/resources`。请保留同级的 `claude-desktop` 主程序并确保目录可写，退出客户端后执行脚本。补丁仅备份并修改 `app.asar` 与 `ion-dist.asar`，不修改 Linux 主程序。
 
-官方 x64 `.deb` **20.10192.1** 已在 Ubuntu（WSL 2）解包副本上验证安装、词库覆盖和逐字节还原。Bazzite 45（KDE Plasma Wayland）的[实机反馈](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)对应旧版 **6.28899.6**。
+官方 x64 `.deb` **20.12914.0** 已在 Ubuntu（WSL 2）解包副本上验证安装、词库覆盖和逐字节还原。Bazzite 45（KDE Plasma Wayland）的[实机反馈](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765)对应旧版 **6.28899.6**。
 
 ### 方式二：CLI 命令行
 
@@ -121,6 +121,12 @@ node cli.js restore
 ---
 
 ## 📋 版本适配说明
+
+### 已发布版本 v1.3.19（20.12914.0）
+
+- **覆盖范围**　Windows 和 Linux x64 共用 **46,408** 个界面消息键。审计核对 **268** 个桌面模块中的 **25,580** 条消息、**1,912** 条主进程条件消息和 **269** 篇推理配置说明。
+- **场景用语**　明确项目回复能否自动继续、权限适用的会话范围，以及保留期限对文件的影响。保留官方简体和繁体中文外壳资源。
+- **维护**　限定内置技能说明的翻译范围，保留自定义名称。输出风格改用宿主消息键，清理重复的外壳词条和过期的配置警告。
 
 ### 已发布版本 v1.3.18（20.10192.1）
 
@@ -190,7 +196,7 @@ npm run test:matrix
 # 本地化一致性、折叠说明、UI 覆盖、门控词库与全量词库审计
 npm run audit
 
-# 单独校验已审阅桌面模块覆盖（20.10192.1，208 个模块 / 18,034 条消息）
+# 单独校验已审阅桌面模块覆盖（20.12914.0，268 个模块 / 25,580 条消息）
 npm run audit:ui
 
 # npm 依赖安全审计（中危及以上或查询失败返回非零）
@@ -202,7 +208,7 @@ npm run verify:client -- "<安装根目录>"
 
 `@electron/asar` 等依赖的锁定版本见 [package-lock.json](package-lock.json)。`npm run audit:deps` 依赖 npm 公告服务，若查询失败会阻断检查，并不代表发现新漏洞。
 
-- **字典完整性 (`test/verify-dict.js`)** 检查 `dict/en-US.base.json` 的 1,225 条基线和 `dict/zh-CN.json`，确保结构完整、无空值且无乱码替换字符。
+- **字典完整性 (`test/verify-dict.js`)** 检查 `dict/en-US.base.json` 的 1,216 条基线和 `dict/zh-CN.json`，确保结构完整、无空值且无乱码替换字符。
 - **ICU 语法防火墙 (`test/test-icu.js`)**：解析全部词库 ICU 语法，并在存在宿主资源时对照真实英文校验占位符与分支。
 - **生命周期与事务回归 (`test/test-restore-cycle.js` / `test/test-asar-lifecycle.js` / `test/test-asar-transaction.js`)**：验证安装、幂等重装、失败回滚、升级防旧备份降级、原生简繁保留及无 `i18n/en-US.json` + `frame-shell` 新布局。
 - **跨平台探测 (`test/test-cross-platform-live.js`)**：在 Windows / macOS / Linux 验证自动探测与散装布局注入还原。
@@ -220,11 +226,11 @@ claude-chinese/
 │   ├── ci.yml                         # 跨平台 CI 自动化测试流水线
 │   └── upstream-matrix-sentinel.yml   # 每日兼容矩阵与依赖安全巡检哨兵
 ├── dict/                              # 汉化词库与平台配置
-│   ├── en-US.base.json                # 外壳层自译英文基线（1,225 条）
+│   ├── en-US.base.json                # 外壳层自译英文基线（1,216 条）
 │   ├── zh-CN.json                     # Shell 壳层中文词典
 │   ├── ion-zh-CN.json                 # Web/Ion 核心 UI 与 frame-shell 共用词典
 │   ├── dynamic-zh-CN.json             # 动态模型特性与徽标词典
-│   ├── gated-zh-CN.json               # 主进程门控词库（1,832 条 secret:* 词条）
+│   ├── gated-zh-CN.json               # 主进程门控词库（1,912 条 secret:* 词条）
 │   ├── long-docs-zh-CN.json           # 第三方推理折叠长文档词典
 │   ├── scoped-ui-zh-CN.json           # 限定模块和上下文的界面补丁（102 条）
 │   ├── deprecation-zh-CN.json         # 配置与服务器兼容性预警译文
@@ -250,7 +256,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows 官网待注册更新修复脚本
 │   └── windows-shortcut.js / .ps1     # Windows 快捷方式创建工具
 ├── test/                              # 自动化回归测试套件与精简快照（fixtures/）
-│   ├── fixtures/                      # 20.10192.1 桌面模块与推理说明快照
+│   ├── fixtures/                      # 20.12914.0 桌面模块与推理说明快照
 │   ├── verify-dict.js                 # 字典语法与完整性断言
 │   ├── test-icu.js                    # ICU 语法与宿主英文对照校验
 │   ├── test-icu-structure.js          # 嵌套 ICU 结构校验
@@ -282,7 +288,7 @@ claude-chinese/
 │   ├── audit-full-catalog.js          # 渲染进程全量主词库、frame-shell 与 inlineOnly 覆盖审计
 │   ├── ui-coverage.js                 # AST 消息采集与校验核心库
 │   ├── icu-validator.js               # ICU 解析与对比校验器
-│   ├── native-translation.js          # 上游标准化补丁判定辅助
+│   ├── native-translation.js          # 原版资源校验与补丁命中判定
 │   ├── verify-client.js               # 已安装客户端字节级核验
 │   └── compile-zh-dict.js             # 外壳词库编译校验脚本
 ├── docs/assets/sponsoring/            # 赞助二维码资源

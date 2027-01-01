@@ -15,7 +15,7 @@
   <a href="README.md">简体中文</a> | <a href="README.en.md">English</a>
 </p>
 
-A reversible Chinese localization toolkit for Anthropic **Claude Desktop**. This release targets **20.10192.1** on Windows and Linux x64. For an older client, keep using the [matching toolkit release](https://github.com/yiheng8023/claude-chinese/releases).
+A reversible Chinese localization toolkit for Anthropic **Claude Desktop**. This release targets **20.12914.0** on Windows and Linux x64. For an older client, keep using the [matching toolkit release](https://github.com/yiheng8023/claude-chinese/releases).
 
 > **Windows 10 / 11 (x64)**: [Download Claude Desktop Win32 (Squirrel) from Anthropic](https://releases.claude.com/api/desktop/win32/x64/exe/latest/redirect), then follow [Quick Start](#quick-start) to install the localization.
 
@@ -75,7 +75,7 @@ bash ./uninstall.sh --path "/path/to/Claude Desktop/resources"
 
 On Linux, the extracted `.deb` resource directory is typically `<extraction dir>/usr/lib/claude-desktop/resources`. Keep the sibling `claude-desktop` executable intact, ensure the directory is writable, and quit the client first. Only `app.asar` and `ion-dist.asar` are backed up and modified; the Linux executable stays untouched.
 
-We checked installation, catalog coverage and byte-for-byte restoration on a copy of the official **20.10192.1** x64 `.deb` extracted under Ubuntu (WSL 2). The [Bazzite 45 test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765) covers the older **6.28899.6** build on KDE Plasma Wayland.
+We checked installation, catalog coverage and byte-for-byte restoration on a copy of the official **20.12914.0** x64 `.deb` extracted under Ubuntu (WSL 2). The [Bazzite 45 test report](https://github.com/yiheng8023/claude-chinese/issues/2#issuecomment-7301434765) covers the older **6.28899.6** build on KDE Plasma Wayland.
 
 ### Method 2: CLI
 
@@ -121,6 +121,12 @@ node cli.js restore
 ---
 
 ## 📋 Release Adaptation Notes
+
+### Published v1.3.19 (20.12914.0)
+
+- **Coverage** — Windows and Linux x64 share **46,408** interface keys. The audit checks **25,580** messages across **268** desktop modules, **1,912** conditional messages and **269** inference help texts.
+- **Context** — Clarified when project replies resume, which sessions a permission covers and how retention settings affect files. Kept the original Simplified and Traditional Chinese shell resources intact.
+- **Maintenance** — Scoped skill translations to built-in descriptions and preserved custom names. Output styles now use the host’s message keys. Removed redundant shell entries and obsolete configuration warnings.
 
 ### Published v1.3.18 (20.10192.1)
 
@@ -190,7 +196,7 @@ npm run test:matrix
 # Consistency, expandable help, UI coverage, gated messages, and full catalog audits
 npm run audit
 
-# Reviewed desktop module coverage check (20.10192.1, 208 modules / 18,034 messages)
+# Reviewed desktop module coverage check (20.12914.0, 268 modules / 25,580 messages)
 npm run audit:ui
 
 # npm dependency advisory audit (fails on moderate+ or query error)
@@ -202,7 +208,7 @@ npm run verify:client -- "<installation root>"
 
 See [package-lock.json](package-lock.json) for resolved versions of `@electron/asar` and transitive dependencies. `npm run audit:deps` requires access to the npm advisory service; query errors fail closed and do not by themselves indicate a vulnerability.
 
-- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,225 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
+- **Dictionary integrity (`test/verify-dict.js`)** checks the 1,216 baseline keys in `dict/en-US.base.json` and the entries in `dict/zh-CN.json` for completeness, non-empty strings and replacement characters.
 - **ICU firewall (`test/test-icu.js`)**: parses every ICU message and compares against the installed English catalogs when available.
 - **Lifecycle and transactions (`test/test-restore-cycle.js`, `test/test-asar-lifecycle.js`, `test/test-asar-transaction.js`)**: checks install, idempotence, rollback, upgrade protection, native Chinese shell preservation, and the `19.56994.1+` layout without `i18n/en-US.json`.
 - **Cross-platform probing (`test/test-cross-platform-live.js`)**: validates auto-detection and loose-layout patching/restoration across Windows, macOS, and Linux.
@@ -220,11 +226,11 @@ claude-chinese/
 │   ├── ci.yml                         # Cross-platform CI test pipeline
 │   └── upstream-matrix-sentinel.yml   # Daily compatibility & security sentinel
 ├── dict/                              # Localization dictionaries and platform policies
-│   ├── en-US.base.json                # Shell baseline English keys (1,225 entries)
+│   ├── en-US.base.json                # Shell baseline English keys (1,216 entries)
 │   ├── zh-CN.json                     # Shell menu dictionary
 │   ├── ion-zh-CN.json                 # Web/Ion core UI & frame-shell shared dictionary
 │   ├── dynamic-zh-CN.json             # Dynamic model feature & badge dictionary
-│   ├── gated-zh-CN.json               # Main-process gated messages (1,832 secret:* keys)
+│   ├── gated-zh-CN.json               # Main-process gated messages (1,912 secret:* keys)
 │   ├── long-docs-zh-CN.json           # Expandable third-party inference help texts
 │   ├── scoped-ui-zh-CN.json           # Module-scoped UI patches (102 rules)
 │   ├── deprecation-zh-CN.json         # Deprecation & server compatibility notice labels
@@ -250,7 +256,7 @@ claude-chinese/
 │   ├── windows-official-repair.ps1    # Windows pending-update repair helper
 │   └── windows-shortcut.js / .ps1     # Windows shortcut creator
 ├── test/                              # Automated regression suites & pruned fixtures/
-│   ├── fixtures/                      # Desktop UI and inference help snapshots for 20.10192.1
+│   ├── fixtures/                      # Desktop UI and inference help snapshots for 20.12914.0
 │   ├── verify-dict.js                 # Dictionary syntax and completeness assertions
 │   ├── test-icu.js                    # ICU syntax & installed English comparison
 │   ├── test-icu-structure.js          # Nested ICU structure checks
@@ -282,7 +288,7 @@ claude-chinese/
 │   ├── audit-full-catalog.js          # Full main, frame-shell & inlineOnly catalog coverage audit
 │   ├── ui-coverage.js                 # AST message extraction & validation library
 │   ├── icu-validator.js               # ICU parser and comparator
-│   ├── native-translation.js          # Upstream-standardized patch helper
+│   ├── native-translation.js          # Original archive and patch checks
 │   ├── verify-client.js               # Byte-level client verifier
 │   └── compile-zh-dict.js             # Shell dictionary compiler check
 ├── docs/assets/sponsoring/            # Sponsorship QR assets

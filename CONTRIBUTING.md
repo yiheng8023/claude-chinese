@@ -9,8 +9,8 @@
 ### 1. 提交新词条或校对翻译
 
 - **词库结构说明**：
-  - `dict/en-US.base.json` 保存桌面外壳自译词条逐键对应的英文基线（1,225 条）。
-  - `dict/zh-CN.json`：Electron Shell 原生菜单、托盘与虚拟机会话等词条（切勿将官方 `zh-Hans.json` 译文复制入库）。
+  - `dict/en-US.base.json` 保存桌面外壳自译词条逐键对应的英文基线（1,216 条）。
+  - `dict/zh-CN.json`：Electron Shell 原生菜单、托盘与虚拟机会话等词条。以同一消息键的英文原文和实际界面为准，可参考官方 `zh-Hans.json` 和 `zh-Hant.json` 辨义。简体译文采用中国大陆常用术语，核对权限主体、否定条件、作用范围和 ICU 结构。不要机械转简或整批复制官译。
   - `dict/ion-zh-CN.json`：Web/Ion 核心界面、设置、文件预览、右键菜单与 `frame-shell` 独立窗口壳层共用词条。
   - `dict/dynamic-zh-CN.json`：模型思考（Thinking）、推理强度徽标等动态特性词条。
   - `dict/gated-zh-CN.json`：主进程门控消息（`secret:*`）中文词典。
@@ -50,7 +50,7 @@ npm run scan:drift
 
 宿主更新后，先检查未打补丁的客户端在当前账户模式下提供哪些语言。再用 `node cli.js status` 分别核对外壳和主界面。外壳的 `zh-Hans`、`zh-Hant`、Chromium 语言包及语言名称表都不能单独证明用户能选中文。核对补丁时请确认原有语言文件逐字节保留，且安装、还原都不会覆盖原版简体中文主界面词库。
 
-`test/fixtures/` 保存 Windows 与 Linux `20.10192.1` 共用的 `desktop-ui-<版本>.json` 和 `inference-help-<版本>.json`。当两端模块的消息键相同但文件名或哈希不同时，用 `linuxFile` 或 `linuxSha256` 记录差异，并按原版归档头选择对应的平台。请从原版归档中提取英文消息并与现有英文词库交叉核对。缺少 `i18n/en-US.json` 时，使用 `tools/ui-coverage.js` 的 `collectMessages` 读取 `assets/v1/*.js` 内的 `defaultMessage`、三元组表、2 至 5 参数调用和间接引用。核对源码指纹、`literalSources`、`requireSharedModules`、`noticeSources` 与 `anchor`，检查条件分支和同文异义，再运行回归测试及安装副本校验。
+`test/fixtures/` 保存 Windows 与 Linux `20.12914.0` 共用的 `desktop-ui-<版本>.json` 和 `inference-help-<版本>.json`。当两端模块的消息键相同但文件名或哈希不同时，用 `linuxFile` 或 `linuxSha256` 记录差异，并按原版归档头选择对应的平台。两端均需补入的内嵌消息放在 `ion.extraIds`，仅 Windows 需要补入的放在 `ion.win32ExtraIds`。请从原版归档中提取英文消息并与现有英文词库交叉核对。缺少 `i18n/en-US.json` 时，使用 `tools/ui-coverage.js` 的 `collectMessages` 读取 `assets/v1/*.js` 内的 `defaultMessage`、三元组表、2 至 5 参数调用和间接引用。核对源码指纹、`literalSources`、`requireSharedModules`、`noticeSources` 与 `anchor`，检查条件分支和同文异义，再运行回归测试及安装副本校验。
 
 对按需加载的模块启用 `requireConditionalModules`。使用 `isConditionalModule` 遍历原版资源，对含界面消息的模块只登记 `conditional: true`、内容 SHA-256 和完整键列表。消息正文与其他模块去重，缺少官方主词库对应项的键要标注 `inlineOnly` 并核对当版 `ion.extraIds`。仅含变量或符号的原文需给出 `retainReason`。不要将功能开关配置写入快照。装到独立副本后，核对 `audit:ui` 的源码和安装词库检查结果，并确认按需加载的脚本与原版逐字节相同。
 

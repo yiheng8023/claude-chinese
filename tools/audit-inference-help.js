@@ -7,7 +7,7 @@ const acorn = require('acorn');
 const { getClaudeInstallation } = require('../core/msix-detector');
 const { baselineArtifacts, readMeta } = require('../core/asar-transaction');
 const { catalogPolicy } = require('../core/catalogs');
-const fixture = require('../test/fixtures/inference-help-20.10192.1.json');
+const fixture = require('../test/fixtures/inference-help-20.12914.0.json');
 const translations = require('../dict/long-docs-zh-CN.json');
 const hashText = text => crypto.createHash('sha256').update(text).digest('hex');
 const byHash = new Map(Object.keys(translations).map(text => [hashText(text), text]));
@@ -162,6 +162,15 @@ function extractHelpDocuments(source, imports = new Map(), ast = acorn.parse(sou
   const oneArgWrappers = new Map();
   const helpPropWrappers = new Map();
   walkAst(ast, n => {
+    // Retention settings use a shared preamble with one literal per policy.
+    const arrow = n.type === 'VariableDeclarator' && n.init;
+    if (n.id?.type === 'Identifier' && arrow?.type === 'ArrowFunctionExpression' &&
+        arrow.params.length === 1 && arrow.params[0].type === 'Identifier' &&
+        arrow.body.type === 'CallExpression' && arrow.body.callee.name === helperName &&
+        arrow.body.arguments[0]?.type === 'TemplateLiteral' &&
+        arrow.body.arguments[0].expressions.some(e => e.type === 'Identifier' && e.name === arrow.params[0].name)) {
+      oneArgWrappers.set(n.id.name, { param: arrow.params[0].name, args: [], body: arrow.body, literalOnly: true });
+    }
     if (n.type === 'FunctionDeclaration' && n.id?.name) {
       const fnName = n.id.name;
       if (n.params.length === 1 && n.params[0].type === 'Identifier') {
@@ -192,9 +201,11 @@ function extractHelpDocuments(source, imports = new Map(), ast = acorn.parse(sou
   walkAst(ast, n => {
     if (n.type === 'CallExpression' && n.callee?.type === 'Identifier') {
       const fnName = n.callee.name;
-      if (oneArgWrappers.has(fnName) && n.arguments.length === 1) {
-        const val = staticText(n.arguments[0]);
-        if (val !== null) oneArgWrappers.get(fnName).args.push(val);
+      const wrapper = oneArgWrappers.get(fnName);
+      if (wrapper) {
+        const val = n.arguments.length === 1 ? staticText(n.arguments[0]) : null;
+        if (val !== null) wrapper.args.push(val);
+        else if (wrapper.literalOnly) throw Error('无法静态求值的折叠说明参数: ' + fnName);
       }
       if (helpPropWrappers.has(fnName) && n.arguments.length === 1 && n.arguments[0].type === 'ObjectExpression') {
         const prop = n.arguments[0].properties.find(p => p.type === 'Property' && !p.computed && p.key?.name === 'help');

@@ -266,50 +266,11 @@ function closeClaude(info) {
   }
 }
 
-// The output style picker and the two session menus can share one label map.
-const outputStyleMessages = {
-  '7Aqe2/LqFL': 'Default', fP3lpE6jZm: 'Concise', PU7g6ODOnN: 'Explanatory',
-  '8oYUR2OjUo': 'Learning', UVxHtW9jAk: 'Proactive'
-};
-
 /**
  * 官方未暴露 i18n key 的硬编码 UI 字符串补丁注册表
  * 配备可感知命中统计 (Hit Counter) 与漂移告警 (Drift Alert) 机制
  */
 const JS_LITERAL_PATCHES = [
-  {
-    id: 'output-style-labels-mapping',
-    description: 'Code 模式输出风格下拉选项 (简洁/详尽/启发/主动)',
-    enGuard: 'builtIns',
-    zhGuard: 'zhLabels=',
-    enPattern: /for\(let ([a-zA-Z0-9_$]+) of\[\.\.\.([a-zA-Z0-9_$]+)(?:\?\.builtIns\?\?\[\])?,\.\.\.([a-zA-Z0-9_$]+)(?:\?\.customs\?\?\[\])?\]\)\{let ([a-zA-Z0-9_$]+)=\1\.toLowerCase\(\);\1\.length===0\|\|([a-zA-Z0-9_$]+)\.has\(\4\)\|\|\(\5\.add\(\4\),([a-zA-Z0-9_$]+)\.push\(\{value:\1,label:\1\}\)\)\}/g,
-    zhSnippet: 'for(let $1 of[...$2,...$3]){let $4=$1.toLowerCase();if($1.length!==0&&!$5.has($4)){$5.add($4);let zhLabels={"default":"默认","concise":"简洁","explanatory":"详尽","learning":"启发","proactive":"主动"};let lbl=zhLabels[$4]||$1;$6.push({value:$1,label:lbl})}}',
-    zhPattern: /zhLabels=\{"default":"默认","concise":"简洁"/g,
-    restoreEn: 'for(let $1 of[...$2,...$3]){let $4=$1.toLowerCase();$1.length===0||$5.has($4)||($5.add($4),$6.push({value:$1,label:$1}))}',
-    intlMessages: outputStyleMessages
-  },
-  {
-    id: 'submenu-output-style-label-mapping',
-    description: '会话右上角与各级子菜单输出风格项名称汉化',
-    enGuard: 'checkedRole:"radio"',
-    zhGuard: 'checkedRole:"radio"',
-    enPattern: /([\w$]+)\.map\(\(([\w$]+),([\w$]+)\)=>([\w$]+)\(([\w$]+)\.Item,\{(labelDir:"auto",)?checked:\2\.checked,checkedRole:"radio",onClick:\(\)=>\{([\w$]+)\(\),\2\.onSelect\(\)\},children:\2\.label\},\3\)\)/g,
-    zhSnippet: '$1.map(($2,$3)=>$4($5.Item,{$6checked:$2.checked,checkedRole:"radio",onClick:()=>{$7(),$2.onSelect()},children:(function(l){var m={"default":"默认","Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"};return m[l]||l;})($2.label)},$3))',
-    zhPattern: /([\w$]+)\.map\(\(([\w$]+),([\w$]+)\)=>([\w$]+)\(([\w$]+)\.Item,\{(labelDir:"auto",)?checked:\2\.checked,checkedRole:"radio",onClick:\(\)=>\{([\w$]+)\(\),\2\.onSelect\(\)\},children:\(function\(l\)\{var m=\{"default":"默认","Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"\};return m\[l\]\|\|l;\}\)\(\2\.label\)\},\3\)\)/g,
-    restoreEn: '$1.map(($2,$3)=>$4($5.Item,{$6checked:$2.checked,checkedRole:"radio",onClick:()=>{$7(),$2.onSelect()},children:$2.label},$3))',
-    intlMessages: outputStyleMessages
-  },
-  {
-    id: 'session-async-output-style-mapping',
-    description: '会话右上角动态异步输出风格项构造函数 (items 列表) 名称汉化',
-    enGuard: '7Aqe2/LqFL',
-    zhGuard: '7Aqe2/LqFL',
-    enPattern: /function ([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{if\(\2!=="default"\)return \2;let ([a-zA-Z0-9_$]+)=\3\.formatMessage\(\{defaultMessage:"Default",id:"7Aqe2\/LqFL"\}\);/g,
-    zhSnippet: 'function $1($2,$3,$4){var _osm={"Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"};if($2!=="default")return _osm[$2]||$2;let $5=$3.formatMessage({defaultMessage:"Default",id:"7Aqe2/LqFL"});',
-    zhPattern: /function ([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\)\{var _osm=\{"Concise":"简洁","Explanatory":"详尽","Learning":"启发","Proactive":"主动"\};if\(\2!=="default"\)return _osm\[\2\]\|\|\2;let ([a-zA-Z0-9_$]+)=\3\.formatMessage\(\{defaultMessage:"Default",id:"7Aqe2\/LqFL"\}\);/g,
-    restoreEn: 'function $1($2,$3,$4){if($2!=="default")return $2;let $5=$3.formatMessage({defaultMessage:"Default",id:"7Aqe2/LqFL"});',
-    intlMessages: outputStyleMessages
-  },
   {
     id: 'activity-token-books-mapping',
     description: '活动热力图阅读量对比世界名著书名汉化 (Moby-Dick 等)',
@@ -318,8 +279,7 @@ const JS_LITERAL_PATCHES = [
     enPattern: /\{name:"The Little Prince",tokens:22e3\},(?:.*?)\{name:"War and Peace",tokens:73e4\}/g,
     zhSnippet: '{name:"小王子",tokens:22e3},{name:"老人与海",tokens:35e3},{name:"圣诞颂歌",tokens:37e3},{name:"动物庄园",tokens:39e3},{name:"华氏 451 度",tokens:6e4},{name:"了不起的盖茨比",tokens:62e3},{name:"五号屠场",tokens:64e3},{name:"美丽新世界",tokens:83e3},{name:"麦田里的守望者",tokens:95e3},{name:"哈利·波特与魔法石",tokens:103e3},{name:"霍比特人",tokens:123e3},{name:"1984",tokens:123e3},{name:"杀死一只知更鸟",tokens:13e4},{name:"傲慢与偏见",tokens:156e3},{name:"沙丘",tokens:244e3},{name:"白鲸",tokens:268e3},{name:"罪与罚",tokens:274e3},{name:"权力的游戏",tokens:381e3},{name:"安娜·卡列尼娜",tokens:468e3},{name:"堂吉诃德",tokens:52e4},{name:"魔戒",tokens:576e3},{name:"基督山伯爵",tokens:603e3},{name:"悲惨世界",tokens:689e3},{name:"战争与和平",tokens:73e4}',
     zhPattern: /name:"白鲸",tokens:268e3/g,
-    restoreEn: '{name:"The Little Prince",tokens:22e3},{name:"The Old Man and the Sea",tokens:35e3},{name:"A Christmas Carol",tokens:37e3},{name:"Animal Farm",tokens:39e3},{name:"Fahrenheit 451",tokens:6e4},{name:"The Great Gatsby",tokens:62e3},{name:"Slaughterhouse-Five",tokens:64e3},{name:"Brave New World",tokens:83e3},{name:"The Catcher in the Rye",tokens:95e3},{name:"Harry Potter and the Philosopher\\u2019s Stone",tokens:103e3},{name:"The Hobbit",tokens:123e3},{name:"1984",tokens:123e3},{name:"To Kill a Mockingbird",tokens:13e4},{name:"Pride and Prejudice",tokens:156e3},{name:"Dune",tokens:244e3},{name:"Moby-Dick",tokens:268e3},{name:"Crime and Punishment",tokens:274e3},{name:"A Game of Thrones",tokens:381e3},{name:"Anna Karenina",tokens:468e3},{name:"Don Quixote",tokens:52e4},{name:"The Lord of the Rings",tokens:576e3},{name:"The Count of Monte Cristo",tokens:603e3},{name:"Les Mis\\u00E9rables",tokens:689e3},{name:"War and Peace",tokens:73e4}',
-    intlKey: 'activityBooks'
+    restoreEn: '{name:"The Little Prince",tokens:22e3},{name:"The Old Man and the Sea",tokens:35e3},{name:"A Christmas Carol",tokens:37e3},{name:"Animal Farm",tokens:39e3},{name:"Fahrenheit 451",tokens:6e4},{name:"The Great Gatsby",tokens:62e3},{name:"Slaughterhouse-Five",tokens:64e3},{name:"Brave New World",tokens:83e3},{name:"The Catcher in the Rye",tokens:95e3},{name:"Harry Potter and the Philosopher\\u2019s Stone",tokens:103e3},{name:"The Hobbit",tokens:123e3},{name:"1984",tokens:123e3},{name:"To Kill a Mockingbird",tokens:13e4},{name:"Pride and Prejudice",tokens:156e3},{name:"Dune",tokens:244e3},{name:"Moby-Dick",tokens:268e3},{name:"Crime and Punishment",tokens:274e3},{name:"A Game of Thrones",tokens:381e3},{name:"Anna Karenina",tokens:468e3},{name:"Don Quixote",tokens:52e4},{name:"The Lord of the Rings",tokens:576e3},{name:"The Count of Monte Cristo",tokens:603e3},{name:"Les Mis\\u00E9rables",tokens:689e3},{name:"War and Peace",tokens:73e4}'
   },
   {
     id: 'thinking-effort-options-mapping',
@@ -329,8 +289,7 @@ const JS_LITERAL_PATCHES = [
     enPattern: /return\{value:([a-zA-Z0-9_$]+),label:([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\.meta\.optionLabels\?\.\[\1\]\)\?\?\1,disabled:/g,
     zhSnippet: 'return{value:$1,label:$2($3,$4.meta.optionLabels?.[$1])??({"low":"低","medium":"中","high":"高","xhigh":"极高","max":"最大"}[$1])??$1,disabled:',
     zhPattern: /(?:var _em=\{"low":"低","medium":"中","high":"高","xhigh":"极高","max":"最大"\};)?return\{value:([a-zA-Z0-9_$]+),label:([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),([a-zA-Z0-9_$]+)\.meta\.optionLabels\?\.\[\1\]\)\?\?(?:_em\[\1\]|\(\{"low":"低","medium":"中","high":"高","xhigh":"极高","max":"最大"\}\[\1\]\))\?\?\1,disabled:/g,
-    restoreEn: 'return{value:$1,label:$2($3,$4.meta.optionLabels?.[$1])??$1,disabled:',
-    intlKey: 'effortOptionsMap'
+    restoreEn: 'return{value:$1,label:$2($3,$4.meta.optionLabels?.[$1])??$1,disabled:'
   },
   {
     id: 'language-picker-zh-cn-display',
@@ -340,8 +299,7 @@ const JS_LITERAL_PATCHES = [
     enPattern: /(?<!"zh-CN":\{name:"Chinese \(China\)",localName:"[^"]+"\},)(?:"zh-CN":\{name:"Chinese \(Simplified\)",localName:"(?:\\u4E2D\\u6587\\uFF08\\u7B80\\u4F53\\uFF09|中文（简体）)"\},)?"en-US":\{name:"English \(United States\)",localName:"English \(United States\)"\}/g,
     zhSnippet: '"zh-CN":{name:"Chinese (China)",localName:"中文（中国）"},"en-US":{name:"English (United States)",localName:"English (United States)"}',
     zhPattern: /"zh-CN":\{(?:name:"Chinese \(China\)",localName:"中文（中国）"|name:"Chinese \(Simplified\)",localName:"(?:\\u4E2D\\u6587\\uFF08\\u7B80\\u4F53\\uFF09|中文（简体）)")\},"en-US":\{name:"English \(United States\)",localName:"English \(United States\)"\}/g,
-    restoreEn: '"en-US":{name:"English (United States)",localName:"English (United States)"}',
-    intlKey: null
+    restoreEn: '"en-US":{name:"English (United States)",localName:"English (United States)"}'
   },
   ...skillPatches,
   {
@@ -352,8 +310,7 @@ const JS_LITERAL_PATCHES = [
     enPattern: /([\w$]+)=([\w$]+)\[([\w$]+)\]\?\.badge\?\.message(?=,[\w$]+=(?:J4\(|[\w$]+\([^;]{0,150}?"effortLevelBadged")|\?\?"",\w+=\2\[\3\]\?\.name\?\?""[^;]{0,120}?"effortLevelBadged")/g,
     zhSnippet: '$1=(function(m){return m==="Recommended"?"推荐":m})($2[$3]?.badge?.message)',
     zhPattern: /\(function\(m\)\{return m==="Recommended"\?"推荐":m\}\)\(([a-zA-Z0-9_$]+)\[([a-zA-Z0-9_$]+)\]\?\.badge\?\.message\)/g,
-    restoreEn: '$1[$2]?.badge?.message',
-    intlKey: null
+    restoreEn: '$1[$2]?.badge?.message'
   }
 ];
 JS_LITERAL_PATCHES.push(...scopedUiPatches);
@@ -978,7 +935,7 @@ function applyPatchDirect(options, stagedAsar = false) {
     const warnings = [];
     for (const patch of JS_LITERAL_PATCHES) {
       if (patch.files && !patch.files.some(file => scopedFiles.has(file))) continue;
-      if (patchHits[patch.id] === 0 && !patch.intlKey && !patch.intlMessages) {
+      if (patchHits[patch.id] === 0) {
         warnings.push(`[硬编码补丁未命中] ${patch.id} (${patch.description}): 上游代码结构可能已发生变更`);
       }
     }

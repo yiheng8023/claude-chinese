@@ -114,7 +114,7 @@ const plural = { sourceFiles: [{ ...review.sourceFiles[0], ids: ['plural'] }], m
 validateReview(plural, { plural: '{count, plural, other {# 个文件}}' });
 const pluralLinks = { ...plural, messages: { plural: { english: '{count, plural, one {<link>one file</link>} other {<link># files</link>}}' } } };
 validateReview(pluralLinks, { plural: '{count, plural, other {<link># 个文件</link>}}' });
-const currentReview = require('./fixtures/desktop-ui-20.10192.1.json');
+const currentReview = require('./fixtures/desktop-ui-20.12914.0.json');
 {
   // CI without a client still has to catch an installer silently dropping JS-only keys.
   const conditional = currentReview.sourceFiles.filter(r => r.conditional);

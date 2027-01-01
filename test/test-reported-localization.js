@@ -5,14 +5,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
 const { patchJsFiles, packAsarSync, JS_LITERAL_PATCHES } = require('../core/patcher');
-const { catalogPolicy, mergeTranslations } = require('../core/catalogs');
-const { hasNativeTranslation, patchStatus } = require('../tools/native-translation');
+const { catalogPolicy, mergeTranslations, inlineIonTranslations } = require('../core/catalogs');
+const { patchStatus } = require('../tools/native-translation');
 const { auditInferenceHelp, resolveFixtureDocuments, extractHelpDocuments, exportedBindings } = require('../tools/audit-inference-help');
 const zh = require('../dict/ion-zh-CN.json');
 const shellZh = require('../dict/zh-CN.json');
 const translatedDocs = require('../dict/long-docs-zh-CN.json');
-const currentHelpFixture = require('./fixtures/inference-help-20.10192.1.json');
-const currentUiFixture = require('./fixtures/desktop-ui-20.10192.1.json');
+const currentHelpFixture = require('./fixtures/inference-help-20.12914.0.json');
+const currentUiFixture = require('./fixtures/desktop-ui-20.12914.0.json');
 const currentPolicy = require('../dict/catalog-policy.json');
 
 function protectedParts(text) {
@@ -219,10 +219,18 @@ assert.equal(currentPolicy.clientVersion, currentUiFixture.clientVersion);
   const { shell, ion } = currentPolicy;
   for (const os of ['win32', 'linux']) {
     assert.deepEqual(catalogPolicy('shell', shell.headerSha256[os]), shell);
-    assert.deepEqual(catalogPolicy('ion', ion.headerSha256[os]), ion);
+    const active = catalogPolicy('ion', ion.headerSha256[os]);
+    assert.deepEqual(active.extraIds, os === 'win32' ? [...ion.extraIds, ...ion.win32ExtraIds] : ion.extraIds);
+    assert.equal(new Set(active.extraIds).size, active.extraIds.length);
+    const inline = inlineIonTranslations([], zh, active);
+    const shipped = inlineIonTranslations(ion.win32ExtraIds, zh, active);
+    for (const id of ion.win32ExtraIds) {
+      assert.equal(Object.hasOwn(inline, id), os === 'win32', id);
+      assert.equal(shipped[id], zh[id], id);
+    }
     assert.deepEqual(catalogPolicy('ion', shell.headerSha256[os]), {});
   }
-  for (const id of [...ion.extraIds, ...shell.extraIds]) assert(zh[id]?.trim(), id);
+  for (const id of [...ion.extraIds, ...ion.win32ExtraIds, ...shell.extraIds]) assert(zh[id]?.trim(), id);
   const merged = mergeTranslations({ title: 'Title' }, { title: '标题', stale: '历史' }, shell.extraIds, zh);
   assert.deepEqual(Object.keys(merged).sort(), ['title', ...shell.extraIds].sort());
   assert.equal(merged.title, '标题');
@@ -246,7 +254,7 @@ assert.equal(shellZh['sNotLv3TK+'], 'Code');
 // requirements, for example, name Cowork in one source and Claude's workspace in the other.
 for (const id of [
   'kdoUubpNNW', '7lU62JULDn', 'ZJVy4R7mdx', 'Z0+Y9JZBAP', 'V79eYmgxZF', 'RaZ/cp/eey',
-  'HoZQmASaw3', 'cA+mQH5u1i', 'Ilyg1edCS2', 'qvHiiashCY', 'wEUySq25ek'
+  'HoZQmASaw3', 'cA+mQH5u1i', 'Ilyg1edCS2', 'qvHiiashCY', 'wEUySq25ek', 'Bd9fUXrWP2'
 ]) {
   assert.ok(zh[id], id);
   assert.equal(shellZh[id], zh[id], id);
@@ -287,24 +295,27 @@ assert.match(zh.PkGjvwHRs8, /仅收件邮箱/);
 assert.match(zh.HbdDAwMMY9, /无法确定.*先检查已发送/);
 assert.match(zh['2pqeRjDRRQ'], /mac \{Command\+Z\} other \{Ctrl\+Z\}/);
 for (const [id, record] of Object.entries(currentUiFixture.messages)) {
-  if (/\bin a minute\b/.test(record.english)) assert.match(zh[id], /(?:1|一)\s*分钟/, id);
+  if (/\bin a minute or two\b/.test(record.english)) assert.match(zh[id], /一两分钟/, id);
+  else if (/\bin a minute\b/.test(record.english)) assert.match(zh[id], /(?:1|一)\s*分钟/, id);
 }
 assert.equal(currentUiFixture.messages['dgh7u/rfl7'].english, 'Search');
 assert.equal(zh['dgh7u/rfl7'], '搜索');
 assert.equal(shellZh['675jx5G/tk'], '保存 {count, plural, other {# 个文件}}，共 {size}');
 assert.equal(zh.bSwtKn04os, '创建产物');
 
-const nativeStyles = JS_LITERAL_PATCHES.filter(patch => patch.intlMessages);
-assert.equal(nativeStyles.length, 3);
-const stylesSource = '{default:{defaultMessage:"Default",id:"7Aqe2/LqFL"},Concise:{defaultMessage:"Concise",id:"fP3lpE6jZm"},Explanatory:{defaultMessage:"Explanatory",id:"PU7g6ODOnN"},Learning:{defaultMessage:"Learning",id:"8oYUR2OjUo"},Proactive:{defaultMessage:"Proactive",id:"UVxHtW9jAk"}}';
-for (const rule of nativeStyles) {
-  const en = rule.intlMessages;
-  assert(hasNativeTranslation(rule, stylesSource, en, zh));
-  const compiled = 'M7(cy("default","Default","7Aqe2/LqFL","Concise","Concise","fP3lpE6jZm","Explanatory","Explanatory","PU7g6ODOnN","Learning","Learning","8oYUR2OjUo","Proactive","Proactive","UVxHtW9jAk"))';
-  assert(hasNativeTranslation(rule, compiled, en, zh));
-  assert(!hasNativeTranslation(rule, compiled.replace('fP3lpE6jZm', 'unknown'), en, zh));
-  assert(!hasNativeTranslation(rule, stylesSource.replace('Concise:', 'Other:'), en, zh));
-  assert(!hasNativeTranslation(rule, stylesSource, en, { ...zh, fP3lpE6jZm: 'Concise' }));
+// The current host supplies output styles as localized message IDs.
+// Custom style names must never be rewritten by a generic menu patch.
+for (const [id, english, label] of [
+  ['7Aqe2/LqFL', 'Default', '默认'], ['fP3lpE6jZm', 'Concise', '简洁'],
+  ['PU7g6ODOnN', 'Explanatory', '详尽'], ['8oYUR2OjUo', 'Learning', '启发'],
+  ['UVxHtW9jAk', 'Proactive', '主动']
+]) {
+  assert.equal(currentUiFixture.messages[id].english, english);
+  assert.equal(zh[id], label);
+}
+const customStyles = 'for(let s of[...options.builtIns,...options.customs]){let k=s.toLowerCase();s.length===0||seen.has(k)||(seen.add(k),out.push({value:s,label:s}))}';
+for (const rule of JS_LITERAL_PATCHES) {
+  assert.equal(customStyles.replace(rule.enPattern, rule.zhSnippet), customStyles, rule.id);
 }
 
 {
@@ -463,7 +474,17 @@ assert.match(zh.eFQ43ljdFt, /已发布.*无法发送给 Claude/);
   ].join('\n'), imports);
   assert.equal(result.references, 2);
   assert.deepEqual(result.hashes, ['First', 'Second'].map(x => crypto.createHash('sha256').update(x).digest('hex')).sort());
-  assert.equal(currentHelpFixture.helpReferences, 262);
+  assert.equal(currentHelpFixture.helpReferences, 269);
+  const retention = [
+    'import{t as h}from"./schema.js"',
+    'const policy=e=>h(`Keep: ${e}`), a=policy("pinned"), b=policy(`idle`)',
+    'const setting={long:h("General")}'
+  ].join(';');
+  const scan = extractHelpDocuments(retention, imports);
+  assert.equal(scan.references, 3);
+  assert.deepEqual(scan.hashes, ['General', 'Keep: pinned', 'Keep: idle']
+    .map(x => crypto.createHash('sha256').update(x).digest('hex')).sort());
+  assert.throws(() => extractHelpDocuments(retention + ';policy(unknown)', imports), /无法静态求值/);
 }
 {
   // All anchors and the original or translated literal must occur in the
@@ -488,9 +509,19 @@ try {
   assert.equal(result.error, null);
   const context = vm.createContext({});
   vm.runInContext(fs.readFileSync(path.join(root, 'factory.js'), 'utf8'), context);
-  assert.equal(resolveFixtureDocuments(currentHelpFixture).length, 262);
-  // 20.10192.1 user-reported gated messages, dynamic help docs, and filter menu labels
+  assert.equal(resolveFixtureDocuments(currentHelpFixture).length, 269);
+  // 20.12914.0 reused these IDs with different permission and project scopes.
   const gatedZh = require('../dict/gated-zh-CN.json');
+  assert.match(gatedZh['secret:1nxq9zh'], /任何对话或 Code 会话.*计划模式.*撤销/);
+  assert.match(gatedZh['secret:nwsiqa'], /只读.*中断的回复不会自动继续/);
+  assert.match(gatedZh['secret:zif8w9'], /互发消息/);
+  assert.match(gatedZh['secret:xyxbo4'], /无法更改.*发送消息.*重试/);
+  assert.match(gatedZh['secret:144ic2q'], /无法恢复.*本次会话.*子文件夹/);
+  assert.equal(gatedZh['secret:7kp455'], '尚未推送的更改不会一并移入');
+  assert.equal(zh['l8d/kqu5H9'], '近期触发记录');
+  assert.match(zh.gbjODrs8YH, /除非.*下次运行前取消归档/);
+  assert.match(zh.SeqjylVaE9, /整个会话.*文件内容和命令输出.*Anthropic.*无法撤回/);
+  assert.match(shellZh.aWkjW9CA7y, /\{count, plural,.*# 项设置.*登录位置.*发送目标/);
   assert.equal(gatedZh['secret:hkc1yt'], '自动压缩阈值');
   assert.equal(gatedZh['secret:1bfqde1'], '自动');
   assert.equal(gatedZh['secret:z8lhaf'], '会立即压缩');
@@ -585,6 +616,6 @@ try {
   fs.mkdirSync(resources, { recursive: true });
   fs.writeFileSync(schema, '// Upstream help changed after the recorded review.\n');
   packAsarSync(changedSource, path.join(resources, 'ion-dist.asar'));
-  assert.throws(() => auditInferenceHelp({ resourcesPath: resources, version: '20.10192.2' }), /源码.*不一致/, 'Changed installed help must require a new review instead of passing an old snapshot');
+  assert.throws(() => auditInferenceHelp({ resourcesPath: resources, version: '20.12914.1' }), /源码.*不一致/, 'Changed installed help must require a new review instead of passing an old snapshot');
   console.log('PASS: scoped labels, inference help, and platform policies match the reviewed catalogs');
 } finally { fs.rmSync(root, { recursive: true, force: true }); }

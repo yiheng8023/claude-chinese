@@ -295,4 +295,23 @@ function validateSources(review, readSource, catalog, files, knownIds = null) {
     }
   }
 }
-module.exports = { collectMessages, validateReview, validateSources, hash, isConditionalModule };
+// The renderer receives these messages from app.asar. Several settings
+// share an effect, so compare distinct strings, not the number of notices.
+function validateNoticeEffects(source, { labels, effects }) {
+  const seen = new Set();
+  walk(acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module' }), node => {
+    if (node.type !== 'ObjectExpression') return;
+    const fields = new Map(node.properties.filter(p => p.type === 'Property' && !p.computed)
+      .map(p => [p.key.name ?? p.key.value, staticText(p.value)]));
+    if (!['behavior', 'setting'].includes(fields.get('kind')) || !fields.has('effect')) return;
+    const use = fields.get('use');
+    const effect = fields.get('effect');
+    if (!use || !Object.hasOwn(labels, use)) throw Error('Unknown notice replacement: ' + use);
+    if (!effect || !Object.hasOwn(effects, effect)) throw Error('Unknown notice effect: ' + effect);
+    seen.add(effect);
+  });
+  if (!seen.size || seen.size !== Object.keys(effects).length) throw Error('Stale notice effects or missing schema');
+  return seen.size;
+}
+
+module.exports = { collectMessages, validateReview, validateSources, validateNoticeEffects, hash, isConditionalModule };

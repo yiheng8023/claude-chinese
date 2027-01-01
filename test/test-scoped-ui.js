@@ -62,8 +62,15 @@ try {
   const vm = require('node:vm');
   const [date, details, language] = require('../core/deprecation-ui').records;
   const { labels, effects } = require('../dict/deprecation-zh-CN.json');
+  const { validateNoticeEffects } = require('../tools/ui-coverage');
+  const schema = 'const notices = [{kind:"behavior",use:"A",effect:"Same"},{kind:"setting",use:"B",effect:"Same"},{effect:"deny"}]';
+  const sampleDict = { labels: { A: '甲', B: '乙' }, effects: { Same: '相同' } };
+  assert.equal(validateNoticeEffects(schema, sampleDict), 1);
+  assert.throws(() => validateNoticeEffects(schema.replace('Same', 'New'), sampleDict), /Unknown notice effect/);
+  assert.throws(() => validateNoticeEffects(schema.replace('"A"', '"C"'), sampleDict), /Unknown notice replacement/);
+  assert.throws(() => validateNoticeEffects(schema, { ...sampleDict, effects: { Same: '相同', Old: '旧' } }), /Stale/);
   const zh = require('../dict/ion-zh-CN.json');
-  const sample = require('./fixtures/desktop-ui-20.10192.1.json');
+  const sample = require('./fixtures/desktop-ui-20.12914.0.json');
   const banner = 'NX4f230O/B';
   assert.match(sample.messages[banner].english, /some older servers/);
   assert.match(zh[banner], /自 \{date\} 起，Claude 不再支持部分旧版服务器/);
@@ -84,7 +91,7 @@ try {
   assert.equal(showDate('en-US', day, alternate).date, alternate.date);
   const old = Object.keys(labels).find(s => s.startsWith('Server with only'));
   const replacement = Object.keys(labels).find(s => s.startsWith('one with ECDHE'));
-  const warning = Object.keys(effects).find(s => s.startsWith('commands in chats'));
+  const warning = Object.keys(effects).find(s => s.includes('vs-ssh.visualstudio.com'));
   const ssh = Object.keys(effects).find(s => s.startsWith('Claude will not connect unless'));
   const raw = {
     groups: [{
@@ -113,7 +120,7 @@ try {
   assert.match(group.source, /本设备/);
   assert.match(group.items[0].path, /服务器/);
   assert.match(group.items[0].use, /HTTPS.*ECDHE/);
-  assert.match(group.items[0].consequence, /命令将无法连接.*dev\.azure\.com/);
+  assert.match(group.items[0].consequence, /命令将无法连接.*vs-ssh\.visualstudio\.com.*dev\.azure\.com/);
   assert.match(group.items[1].consequence, /^Recent, example\.org: SSH 服务器/);
   assert.equal(group.items[2].path, raw.groups[0].items[2].path);
   assert.equal(group.items[2].use, 'autoModeEnabled');

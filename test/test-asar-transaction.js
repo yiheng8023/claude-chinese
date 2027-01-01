@@ -232,7 +232,7 @@ try {
     fs.mkdirSync(path.join(modernIon, 'assets', 'v1'), { recursive: true });
     fs.mkdirSync(path.join(modernApp, 'resources', 'i18n'), { recursive: true });
     fs.mkdirSync(path.join(modernApp, '.vite', 'build'), { recursive: true });
-    fs.writeFileSync(path.join(modernApp, 'package.json'), JSON.stringify({ version: '20.10192.1' }));
+    fs.writeFileSync(path.join(modernApp, 'package.json'), JSON.stringify({ version: '20.12914.0' }));
     fs.writeFileSync(path.join(modernIon, 'i18n', 'ja-JP.json'), JSON.stringify({ '0tdTmF40hs': '1M', '09snYUm2u1': 'Auto' }));
     fs.writeFileSync(path.join(modernIon, 'i18n', 'dynamic', 'en-US.json'), JSON.stringify({ XPiJIxyAVt: 'Recommended' }));
     fs.writeFileSync(path.join(modernIon, 'i18n', 'frame-shell', 'ja-JP.json'), JSON.stringify({ '0tdTmF40hs': '1M' }));

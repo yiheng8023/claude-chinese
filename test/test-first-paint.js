@@ -36,8 +36,8 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
 }
 
 (async () => {
-  const file = bootstrapFiles.get('20.10192.1');
-  assert.equal(file, 'shared-32-C-qa5qCI.js');
+  const file = bootstrapFiles.get('20.12914.0');
+  assert.equal(file, 'shared-32-DluG1NKo.js');
   const patched = patchFirstPaint(file, source);
   const cold = { url: 'app://localhost/epitaxy?coldLaunch=1', hidden: true, elapsed: 650 };
   assert.deepEqual(await render(source, 'zh-CN', 'armed', cold), ['New session', 0]);
@@ -69,7 +69,7 @@ async function render(code, locale, gate, { desktop = true, preload, fail, url, 
   // Gated catalog locale comparator must accept en-US fallback for zh-CN without relaxing other locales.
   const variants = [
     {
-      label: '20.10192.1',
+      label: '20.12914.0',
       source:
         'var Nh=["en-US","de-DE","ja-JP","zh-CN"];function ndk(e){return Nh.includes(e)}' +
         'function cG(){return!0}function _R(e,t){return e===t||!ndk(t)&&e==="en-US"}' +

@@ -10,7 +10,12 @@ const policy = require('../dict/catalog-policy.json');
 function catalogPolicy(layer, headerSha256) {
   const rule = policy[layer];
   if (!headerSha256 || !rule?.headerSha256) return {};
-  return Object.values(rule.headerSha256).includes(headerSha256) ? rule : {};
+  if (!Object.values(rule.headerSha256).includes(headerSha256)) return {};
+  // Some messages ship inline on Windows but in the locale files on Linux.
+  if (rule.win32ExtraIds && rule.headerSha256.win32 === headerSha256) {
+    return { ...rule, extraIds: [...rule.extraIds, ...rule.win32ExtraIds] };
+  }
+  return rule;
 }
 
 // Preserve native fallback text. With a reviewed archive only include keys

@@ -1,7 +1,7 @@
 // Desktop builds skip the HTML catalog preload when desktop bindings are present.
 // Prime the existing catalog loader and let the bounded render gate observe its
 // promise even on routes without a signed-in web account.
-const bootstrapFiles = new Map([['20.10192.1', 'shared-32-C-qa5qCI.js']]);
+const bootstrapFiles = new Map([['20.12914.0', 'shared-32-DluG1NKo.js']]);
 const localApp = '(window.location?.protocol==="app:"&&window.location.hostname==="localhost")';
 
 // Match the structural contract anchored on __I18N_CATALOG_PRELOAD__ and i18n:catalog_gate.

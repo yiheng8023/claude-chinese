@@ -1,7 +1,7 @@
 // Only the display props are localized. Claude also serializes the original
 // report for administrators, and uses the original paths as dismissal keys.
 const dictionary = require('../dict/deprecation-zh-CN.json');
-const file = 'assets/v1/ccee75a7a-DHNN0OxL.js';
+const file = 'assets/v1/ccee75a7a-CKiFUNMo.js';
 const anchor = ['sendToHostManager', 'config-deprecation-list'];
 
 // The desktop passes both YYYY-MM-DD deadlines and UTC instants. Preserve

@@ -67,22 +67,14 @@ function runCompatibilityMatrix(options = {}) {
   // 1. 测试真实或沙盒环境中的 JS 硬编码补丁抗混淆拓扑命中
   console.log('【阶段 1】JS 硬编码补丁拓扑命中率矩阵 (Patch Hit Rate Matrix)');
   const modules = readJsModules(resDir, originals);
-  const ionZhPath = path.join(__dirname, '../dict/ion-zh-CN.json');
-  const ionZh = fs.existsSync(ionZhPath) ? JSON.parse(fs.readFileSync(ionZhPath, 'utf8')) : {};
-  const official = require('../core/catalogs').readOfficialCatalog(info);
-  const ionEn = official?.dictionary || {};
-  const dynamicEn = require('../core/catalogs').readOfficialCatalog(info, 'dynamic')?.dictionary || {};
-  const dynamicZh = require('../dict/dynamic-zh-CN.json');
 
   let activeHits = 0;
-  let standardizedCount = 0;
   let missingCount = 0;
   let outOfScopeCount = 0;
 
   for (const patch of JS_LITERAL_PATCHES) {
-    let status = modules.size ? patchStatus(patch, modules, ionEn, ionZh, dynamicEn, dynamicZh) : 'NOT_CHECKED';
+    let status = modules.size ? patchStatus(patch, modules) : 'NOT_CHECKED';
     if (status === 'OUTSIDE_MODULE_SCOPE') outOfScopeCount++;
-    if (status === 'UPSTREAM_STANDARDIZED') standardizedCount++;
     if (status === 'MATCHED_UNPATCHED' || status === 'ACTIVE_PATCHED') {
       if (status === 'MATCHED_UNPATCHED') status = 'ACTIVE_READY';
       activeHits++;
@@ -97,7 +89,7 @@ function runCompatibilityMatrix(options = {}) {
       status
     };
 
-    const icon = status === 'MISSING_UNMATCHED' ? '❌' : (['UPSTREAM_STANDARDIZED', 'NOT_CHECKED', 'OUTSIDE_MODULE_SCOPE'].includes(status) ? 'ℹ️' : '✅');
+    const icon = status === 'MISSING_UNMATCHED' ? '❌' : (['NOT_CHECKED', 'OUTSIDE_MODULE_SCOPE'].includes(status) ? 'ℹ️' : '✅');
     console.log(`  ${icon} [${patch.id}]: ${patch.description} -> ${status}`);
   }
 
@@ -207,8 +199,8 @@ function runCompatibilityMatrix(options = {}) {
 
   // 4. 统计与终审报告
   console.log('\n====================================================');
-  console.log(`兼容矩阵测试完成: 活跃补丁命中 ${activeHits} | 上游标准化 ${standardizedCount} | 其他平台的限定模块 ${outOfScopeCount} | 脱靶未命中 ${missingCount}`);
-  report.metrics = { activeHits, standardizedCount, outOfScopeCount, missingCount };
+  console.log(`兼容矩阵测试完成: 活跃补丁命中 ${activeHits} | 其他平台的限定模块 ${outOfScopeCount} | 脱靶未命中 ${missingCount}`);
+  report.metrics = { activeHits, outOfScopeCount, missingCount };
   console.log(`综合健康判定: ${report.allPassed ? (modules.size ? '通过' : '合成测试通过，未检查真实客户端') : '⚠️ 存在需要适配的变动'}`);
   console.log('====================================================\n');
 

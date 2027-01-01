@@ -45,11 +45,9 @@ function runDriftDetection(customEnPath = null, options = {}) {
   const jsPatchesStatus = [];
   const originals = resourcesDir && verifiedOriginals(info);
   if (resourcesDir) {
-    const dynamicEn = readOfficialCatalog(info, 'dynamic')?.dictionary || {};
-    const dynamicZh = require('../dict/dynamic-zh-CN.json');
     const modules = readJsModules(resourcesDir, originals);
     for (const patch of JS_LITERAL_PATCHES) {
-      const status = patchStatus(patch, modules, upstreamDict, zhDict, dynamicEn, dynamicZh);
+      const status = patchStatus(patch, modules);
       jsPatchesStatus.push({ id: patch.id, description: patch.description, status, healthy: status !== 'DRIFTED' });
     }
   }
